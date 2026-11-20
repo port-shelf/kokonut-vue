@@ -61,6 +61,38 @@ export function validateSteps(slug: string, steps: unknown): string[] {
   return errors
 }
 
+/** 检查步骤文件导出的 options，返回问题列表。 */
+export function validateStepOptions(slug: string, options: unknown): string[] {
+  if (options === undefined)
+    return []
+  if (!options || typeof options !== 'object' || Array.isArray(options))
+    return [`${slug}：options 要是对象（用 defineStepOptions）`]
+  const errors: string[] = []
+  const record = options as Record<string, unknown>
+  for (const key of Object.keys(record)) {
+    if (key !== 'syncStart')
+      errors.push(`${slug}：options 里不认识的字段 ${key}（可用：syncStart）`)
+  }
+  const sync = record.syncStart
+  if (sync !== undefined) {
+    if (!sync || typeof sync !== 'object') {
+      errors.push(`${slug}：syncStart 要是对象`)
+    }
+    else {
+      const { ready, maxMs, sliceMs, ...rest } = sync as Record<string, unknown>
+      if (typeof ready !== 'function')
+        errors.push(`${slug}：syncStart.ready 要是函数`)
+      for (const [name, value] of [['maxMs', maxMs], ['sliceMs', sliceMs]] as const) {
+        if (value !== undefined && !(typeof value === 'number' && Number.isFinite(value) && value > 0))
+          errors.push(`${slug}：syncStart.${name} 要是大于 0 的数字`)
+      }
+      for (const key of Object.keys(rest))
+        errors.push(`${slug}：syncStart 里不认识的字段 ${key}（可用：ready、maxMs、sliceMs）`)
+    }
+  }
+  return errors
+}
+
 export interface StepsSelection { slugs: string[], errors: string[] }
 
 /**

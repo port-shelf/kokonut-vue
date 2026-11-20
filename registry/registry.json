@@ -581,6 +581,264 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "type-writer",
+      "type": "registry:component",
+      "title": "Typing Text",
+      "description": "Typewriter text that makes the odd typo and corrects it, erases by selecting, and blinks its caret only when idle, built with React and Motion.",
+      "dependencies": [
+        "motion-v"
+      ],
+      "files": [
+        {
+          "path": "components/kokonut-vue/TypeWriter/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/TypeWriter/defaults.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/TypeWriter/typewriter.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/TypeWriter/TypeWriter.vue",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "dynamic-text",
+      "type": "registry:component",
+      "title": "Dynamic Text",
+      "description": "Morphing text where shared letters travel, old ones fall and new ones land, with decode and cycle modes.",
+      "files": [
+        {
+          "path": "components/kokonut-vue/DynamicText/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/DynamicText/defaults.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/DynamicText/dynamic-text.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/DynamicText/DecodeLayer.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/DynamicText/MorphLayer.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/DynamicText/DynamicText.vue",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "glitch-text",
+      "type": "registry:component",
+      "title": "Glitch Text",
+      "description": "Flat text that cuts into hard-shifted bands with a thin red/cyan split, on idle, hover or text change.",
+      "files": [
+        {
+          "path": "components/kokonut-vue/GlitchText/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/GlitchText/glitch-text.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/GlitchText/LayerText.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/GlitchText/GlitchText.vue",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "swoosh-text",
+      "type": "registry:component",
+      "title": "Extruded Text",
+      "description": "Zinc 3D extruded text lit by your pointer, with letters that press in like keycaps.",
+      "files": [
+        {
+          "path": "components/kokonut-vue/SwooshText/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/SwooshText/swoosh-text.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/SwooshText/SwooshLetter.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/SwooshText/SwooshText.vue",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "plucked-text",
+      "type": "registry:component",
+      "title": "Plucked Text",
+      "description": "A headline sitting on a string you can pluck, strum and let ring, built with React and real string physics.",
+      "files": [
+        {
+          "path": "components/kokonut-vue/PluckedText/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/PluckedText/plucked-text.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/PluckedText/PluckedText.vue",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "cradle-text",
+      "type": "registry:component",
+      "title": "Cradle Text",
+      "description": "A headline hung like a Newton's cradle, so a knock on one letter clacks through the word, built with React and pendulum physics.",
+      "files": [
+        {
+          "path": "components/kokonut-vue/CradleText/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/CradleText/cradle-text.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/CradleText/CradleText.vue",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "spoiler-text",
+      "type": "registry:component",
+      "title": "Spoiler Text",
+      "description": "Inline text hidden under drifting specks, like a chat spoiler. A click blows the specks away from the point you touched.",
+      "files": [
+        {
+          "path": "components/kokonut-vue/SpoilerText/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/SpoilerText/spoiler-text.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/SpoilerText/Spoiler.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/SpoilerText/SpoilerText.vue",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "marker-text",
+      "type": "registry:component",
+      "title": "Marker Text",
+      "description": "Hand-drawn highlights, underlines, circles, boxes and strikes that draw themselves in reading order when the text comes into view.",
+      "dependencies": [
+        "@lucide/vue"
+      ],
+      "files": [
+        {
+          "path": "components/kokonut-vue/MarkerText/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/MarkerText/marker-text.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/MarkerText/Mark.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/MarkerText/MarkerLayer.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/MarkerText/MarkerText.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/MarkerText/MarkerTextDemo.vue",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "shadow-text",
+      "type": "registry:component",
+      "title": "Shadow Text",
+      "description": "A headline that works as a sundial. Each letter casts a long, soft shadow set by the reader's clock, and bringing the pointer close turns it into a lamp.",
+      "files": [
+        {
+          "path": "components/kokonut-vue/ShadowText/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/ShadowText/shadow-text.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/ShadowText/ShadowText.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/ShadowText/ShadowTextDemo.vue",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "split-flap-text",
+      "type": "registry:component",
+      "title": "Split Flap Text",
+      "description": "Departure-board lettering for headlines and status lines. Each tile flips only as far as its new letter, on a hinge, a beat after its neighbour.",
+      "files": [
+        {
+          "path": "components/kokonut-vue/SplitFlapText/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/SplitFlapText/split-flap-text.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/SplitFlapText/SplitFlapHalf.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/SplitFlapText/SplitFlapTile.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/SplitFlapText/SplitFlapText.vue",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }

@@ -1,0 +1,7 @@
+export { default as Mark } from './Mark.vue'
+export type { MarkProps } from './Mark.vue'
+export type { MarkType } from './marker-text'
+export { default as MarkerText } from './MarkerText.vue'
+export type { MarkerTextProps } from './MarkerText.vue'
+export { default as MarkerTextDemo } from './MarkerTextDemo.vue'
+export type { MarkerTextDemoProps } from './MarkerTextDemo.vue'

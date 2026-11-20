@@ -36,10 +36,14 @@ export interface StepContext {
  * 让进出场动画在截图前真正结束，两边落在同一个状态：
  * motion 的透明度、位移动画走 Web Animations，在假时钟下不会自己往前走；Playwright 截图时虽然会把它们快进到终点，
  * 但上游（motion/react）要等动画结束回调里才写入最终值，于是截到的上游还停在起点、我们已经在终点。
- * 这里先把页面上所有动画 finish()，等一段真实时间让回调跑完，再推进一点假时钟。用在进出场动画之后的 strict 步骤里。
+ * 这里先把页面上所有有终点的动画 finish()（无限循环的动画，如光标闪烁，会被跳过），等一段真实时间让回调跑完，再推进一点假时钟。用在进出场动画之后的 strict 步骤里。
  */
 export async function finishAnimations(page: Page, realWaitMs = 600): Promise<void> {
-  await page.evaluate(() => document.getAnimations().forEach(animation => animation.finish()))
+  // 无限循环的动画（比如光标闪烁）没有终点，finish() 会抛错，跳过。
+  await page.evaluate(() => document.getAnimations().forEach((animation) => {
+    if (Number.isFinite(animation.effect?.getComputedTiming().endTime))
+      animation.finish()
+  }))
   await page.waitForTimeout(realWaitMs)
   await advanceClock(page, 100)
 }
@@ -49,6 +53,47 @@ export async function advanceClock(page: Page, ms: number, slice = 50): Promise<
     await page.clock.runFor(Math.min(slice, left))
     await new Promise(done => setTimeout(done, 4))
   }
+}
+
+/** 步骤文件可选导出的 options（用 defineStepOptions 包一层），不导出就和以前完全一样。 */
+export interface StepOptions {
+  /**
+   * 自动播放的组件（打字机、循环轮播……）的同步起点。
+   * 默认做法是页面加载时假时钟按真实时间走、加载完再快进到同一时刻，自动播放的组件两边开始的时间不同（取决于各自的加载耗时），
+   * 快进后停在循环的不同位置。开启后：假时钟在导航前暂停，加载期间不走假时间；加载完后每侧用 advanceClock 一小段一小段往前推，
+   * 直到 ready(ctx) 为 true，这一刻对这一侧就是 t=0，之后两边执行同样的步骤。
+   * ready 应该检查组件自己的标志性状态（比如打出第一个字的瞬间），而不是“页面加载完”；上限 maxMs（默认 10000 假毫秒），超过报错。
+   */
+  syncStart?: {
+    ready: (ctx: StepContext) => Promise<boolean>
+    /** 最多推进多少假毫秒，默认 10000。 */
+    maxMs?: number
+    /** 每次推进多少假毫秒，默认 50。 */
+    sliceMs?: number
+  }
+}
+
+export function defineStepOptions(options: StepOptions): StepOptions {
+  return options
+}
+
+/**
+ * 同步起点的推进循环：先检查一次，再每次推进 sliceMs 直到 ready；到上限仍未就绪就抛错。
+ * 推进函数和检查函数由调用方传入（真实运行时是 advanceClock 和步骤文件的 ready），所以可以用假的实现单测。
+ */
+export async function advanceUntilReady(
+  ready: () => Promise<boolean>,
+  advance: (ms: number) => Promise<void>,
+  { maxMs = 10_000, sliceMs = 50 }: { maxMs?: number, sliceMs?: number } = {},
+): Promise<number> {
+  let elapsed = 0
+  while (!(await ready())) {
+    if (elapsed >= maxMs)
+      throw new Error(`同步起点：推进 ${elapsed}ms（假时钟）后组件仍未就绪`)
+    await advance(sliceMs)
+    elapsed += sliceMs
+  }
+  return elapsed
 }
 
 export interface Step {

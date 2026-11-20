@@ -1,6 +1,7 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest'
-import { formatStepsReport, judgeStep, selectStepSlugs, stepImageBase, stepLimit, stepsFailed, stepSlug, validateSteps } from './steps-report'
+import { advanceUntilReady } from './step'
+import { formatStepsReport, judgeStep, selectStepSlugs, stepImageBase, stepLimit, stepsFailed, stepSlug, validateStepOptions, validateSteps } from './steps-report'
 
 const base = { slug: 'a', scheme: 'light' as const, index: 0, name: 'open', check: 'strict' as const, capture: 'box' as const, advance: 0, limit: 0.01 }
 
@@ -91,5 +92,47 @@ describe('validateSteps 的字段检查', () => {
     const errors = validateSteps('demo', [{ name: 'a', info: true }])
     expect(errors).toEqual([expect.stringContaining('不认识的字段 info')])
     expect(validateSteps('demo', [{ name: 'a', check: 'info', advance: 10 }])).toEqual([])
+  })
+})
+
+describe('validateStepOptions', () => {
+  const ready = async (): Promise<boolean> => true
+  it('没有 options 或合法的 syncStart 没问题', () => {
+    expect(validateStepOptions('demo', undefined)).toEqual([])
+    expect(validateStepOptions('demo', { syncStart: { ready } })).toEqual([])
+    expect(validateStepOptions('demo', { syncStart: { ready, maxMs: 5000, sliceMs: 25 } })).toEqual([])
+  })
+
+  it('不认识的字段、缺 ready、非法数字都报错', () => {
+    expect(validateStepOptions('demo', { sync: {} })).toEqual([expect.stringContaining('不认识的字段 sync')])
+    expect(validateStepOptions('demo', { syncStart: {} })).toEqual([expect.stringContaining('ready 要是函数')])
+    expect(validateStepOptions('demo', { syncStart: { ready, maxMs: 0 } })).toEqual([expect.stringContaining('maxMs')])
+    expect(validateStepOptions('demo', { syncStart: { ready, slice: 1 } })).toEqual([expect.stringContaining('不认识的字段 slice')])
+    expect(validateStepOptions('demo', [])).toHaveLength(1)
+  })
+})
+
+describe('advanceUntilReady', () => {
+  it('已经就绪时不推进', async () => {
+    const advances: number[] = []
+    const advance = async (ms: number): Promise<void> => {
+      advances.push(ms)
+    }
+    expect(await advanceUntilReady(async () => true, advance)).toBe(0)
+    expect(advances).toEqual([])
+  })
+
+  it('每次推进一个切片，直到就绪，返回推进的总毫秒数', async () => {
+    let now = 0
+    const advance = async (ms: number): Promise<void> => {
+      now += ms
+    }
+    const elapsed = await advanceUntilReady(async () => now >= 230, advance)
+    expect(now).toBe(250)
+    expect(elapsed).toBe(250)
+  })
+
+  it('超过上限仍未就绪时抛出清楚的错误', async () => {
+    await expect(advanceUntilReady(async () => false, async () => {}, { maxMs: 200, sliceMs: 50 })).rejects.toThrow('推进 200ms')
   })
 })

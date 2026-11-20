@@ -168,5 +168,47 @@
       },
       "checkedAt": "2026-11-20"
     }
+  ],
+  "spoiler-text": [
+    {
+      "where": "聊天消息的时间戳（21:04 等）",
+      "file": "components/kokonut-vue/SpoilerText/SpoilerText.vue",
+      "upstream": "text-zinc-400 tabular-nums dark:text-zinc-500",
+      "ours": "text-zinc-500 tabular-nums dark:text-zinc-400",
+      "contrast": {
+        "light": {
+          "background": "white",
+          "before": 2.56,
+          "after": 4.83
+        },
+        "dark": {
+          "background": "zinc-950",
+          "before": 4.12,
+          "after": 7.76
+        }
+      },
+      "checkedAt": "2026-11-20"
+    }
+  ],
+  "shadow-text": [
+    {
+      "where": "演示卡片左下角的 “Shadows set for …” 时间文字",
+      "file": "components/kokonut-vue/ShadowText/ShadowTextDemo.vue",
+      "upstream": "text-zinc-500 tabular-nums",
+      "ours": "text-zinc-600 tabular-nums dark:text-zinc-400",
+      "contrast": {
+        "light": {
+          "background": "#f2efe9",
+          "before": 4.21,
+          "after": 6.74
+        },
+        "dark": {
+          "background": "zinc-900",
+          "before": 3.67,
+          "after": 6.91
+        }
+      },
+      "checkedAt": "2026-11-20"
+    }
   ]
 }

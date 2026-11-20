@@ -2,15 +2,15 @@
 import type { Buffer } from 'node:buffer'
 import type { Browser, Page } from 'playwright'
 import type { Scheme } from './report.ts'
-import type { Side, Step } from './step.ts'
+import type { Side, Step, StepOptions } from './step.ts'
 import type { StepJudged, StepResult } from './steps-report.ts'
 import { mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { compareImages, sideBySide } from './image.ts'
 import { BOX, openDemo, SELECTORS, VIEWPORT, VIEWPORT_CLASS } from './page.ts'
-import { advanceClock, createContext } from './step.ts'
-import { judgeStep, stepImageBase, stepLimit, validateSteps } from './steps-report.ts'
+import { advanceClock, advanceUntilReady, createContext } from './step.ts'
+import { judgeStep, stepImageBase, stepLimit, validateStepOptions, validateSteps } from './steps-report.ts'
 
 export const STEPS_DIR = resolve(import.meta.dirname, 'steps')
 
@@ -19,12 +19,14 @@ export function listStepFiles(): string[] {
   return readdirSync(STEPS_DIR).filter(file => file.endsWith('.ts')).map(file => file.slice(0, -3)).sort()
 }
 
-export async function loadSteps(slug: string): Promise<Step[]> {
-  const mod = await import(pathToFileURL(join(STEPS_DIR, `${slug}.ts`)).href) as { default?: unknown }
-  const errors = validateSteps(slug, mod.default)
+export interface LoadedSteps { steps: Step[], options: StepOptions }
+
+export async function loadSteps(slug: string): Promise<LoadedSteps> {
+  const mod = await import(pathToFileURL(join(STEPS_DIR, `${slug}.ts`)).href) as { default?: unknown, options?: unknown }
+  const errors = [...validateSteps(slug, mod.default), ...validateStepOptions(slug, mod.options)]
   if (errors.length)
     throw new Error(errors.join('\n'))
-  return mod.default as Step[]
+  return { steps: mod.default as Step[], options: (mod.options ?? {}) as StepOptions }
 }
 
 async function snap(page: Page, step: Step): Promise<Buffer> {
@@ -45,12 +47,21 @@ async function snap(page: Page, step: Step): Promise<Buffer> {
 }
 
 /** 一侧的所有步骤：每步一张截图，某一步出错后后面的步骤状态不可信，都记成同一个错误。 */
-async function playSide(browser: Browser, steps: Step[], url: string, side: Side, scheme: Scheme): Promise<Array<Buffer | string>> {
+async function playSide(browser: Browser, steps: Step[], options: StepOptions, url: string, side: Side, scheme: Scheme): Promise<Array<Buffer | string>> {
   const context = await browser.newContext({ viewport: VIEWPORT, deviceScaleFactor: 1, colorScheme: scheme, reducedMotion: 'no-preference', locale: 'en-US' })
   const shots: Array<Buffer | string> = []
   try {
-    const page = await openDemo(context, url, SELECTORS[side], scheme)
+    const sync = options.syncStart
+    const page = await openDemo(context, url, SELECTORS[side], scheme, { syncStart: !!sync })
     const ctx = createContext(page, page.locator(SELECTORS[side]).first(), side)
+    if (sync) {
+      try {
+        await advanceUntilReady(() => sync.ready(ctx), ms => advanceClock(page, ms), { maxMs: sync.maxMs, sliceMs: sync.sliceMs })
+      }
+      catch (error) {
+        throw new Error(`${side}：${error instanceof Error ? error.message : String(error)}`)
+      }
+    }
     let broken: string | undefined
     for (const step of steps) {
       if (broken) {
@@ -93,14 +104,14 @@ export interface StepsOptions {
 export async function runSteps({ browser, out, slugs, schemes, upstreamUrl, oursUrl, log }: StepsOptions): Promise<StepJudged[]> {
   const judged: StepJudged[] = []
   for (const slug of slugs) {
-    const steps = await loadSteps(slug)
+    const { steps, options } = await loadSteps(slug)
     const dir = join(out, slug, 'steps')
     rmSync(dir, { recursive: true, force: true })
     mkdirSync(dir, { recursive: true })
     for (const scheme of schemes) {
       const [upstream, ours] = [
-        await playSide(browser, steps, upstreamUrl(slug), 'upstream', scheme),
-        await playSide(browser, steps, oursUrl(slug), 'ours', scheme),
+        await playSide(browser, steps, options, upstreamUrl(slug), 'upstream', scheme),
+        await playSide(browser, steps, options, oursUrl(slug), 'ours', scheme),
       ]
       steps.forEach((step, index) => {
         const base: Omit<StepResult, 'ratio'> = {

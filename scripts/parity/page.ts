@@ -9,6 +9,8 @@ export const BOX = { width: 720, height: 400 }
 export const START = Date.parse('2026-01-01T00:00:00Z')
 /** 加载完后统一快进到的时刻（假时钟），要比页面加载用的时间长。 */
 export const SETTLE_AT = START + 15_000
+/** 快进到 SETTLE_AT 之后再逐帧推进的帧数（每帧 16ms），见 openDemo。 */
+const SETTLE_FRAMES = 4
 const BACKGROUND: Record<Scheme, string> = { light: '#ffffff', dark: '#000000' }
 
 /** 两边的演示容器：上游是 Preview 组件里的 .preview-surface，我们是组件页的 .stage。 */
@@ -52,11 +54,21 @@ export async function launch(): Promise<Browser> {
   }
 }
 
-/** 打开演示页：假时钟在加载前装好，加载完等字体和容器，套上统一的盒子，再快进到 SETTLE_AT 暂停。 */
-export async function openDemo(context: BrowserContext, url: string, selector: string, scheme: Scheme): Promise<Page> {
+export interface OpenDemoOptions {
+  /**
+   * 同步起点（steps 文件的 options.syncStart）：假时钟在导航前就暂停，加载期间不走假时间，
+   * 也不快进到 SETTLE_AT；之后由调用方一点点推进假时钟直到组件就绪。
+   */
+  syncStart?: boolean
+}
+
+/** 打开演示页：假时钟在加载前装好，加载完等字体和容器，套上统一的盒子，再快进到 SETTLE_AT 暂停（syncStart 时不快进，见 OpenDemoOptions）。 */
+export async function openDemo(context: BrowserContext, url: string, selector: string, scheme: Scheme, { syncStart = false }: OpenDemoOptions = {}): Promise<Page> {
   const page = await context.newPage()
   try {
     await page.clock.install({ time: START })
+    if (syncStart)
+      await page.clock.pauseAt(START + 1)
     await page.addInitScript(SEEDED_RANDOM)
     const response = await page.goto(url, { waitUntil: 'networkidle', timeout: 60_000 })
     if (!response?.ok())
@@ -64,14 +76,20 @@ export async function openDemo(context: BrowserContext, url: string, selector: s
     await page.evaluate(() => document.fonts.ready)
     await page.waitForSelector(selector, { state: 'attached' })
     const now = await page.evaluate(() => Date.now())
-    if (now >= SETTLE_AT)
+    if (!syncStart && now >= SETTLE_AT)
       throw new Error(`页面加载用了 ${now - START}ms（假时钟），超过了快进点，调大 SETTLE_AT`)
     await page.addStyleTag({ content: boxCss(selector, scheme) })
     await page.evaluate((attr) => {
       for (const child of document.body.children)
         child.setAttribute(attr, '')
     }, PAGE_ATTR)
-    await page.clock.pauseAt(SETTLE_AT)
+    if (!syncStart) {
+      await page.clock.pauseAt(SETTLE_AT)
+      // pauseAt 跳过去时每个到期的计时器只触发一次，回调里新排的 rAF（比如“隔两帧再开始过渡”）不会跟着跑。
+      // 再逐帧推进几帧，让这类连环 rAF 走完。
+      for (let i = 0; i < SETTLE_FRAMES; i++)
+        await page.clock.runFor(16)
+    }
     return page
   }
   catch (error) {

@@ -259,6 +259,134 @@
       }
     ]
   },
+  "cradle-text": {
+    "props": [
+      {
+        "name": "text",
+        "type": "string",
+        "default": "'Momentum'",
+        "required": false,
+        "description": "The line of letters hung from the rail. Keep it to one line."
+      },
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": "Classes for the root element."
+      },
+      {
+        "name": "intro",
+        "type": "boolean",
+        "default": "true",
+        "required": false,
+        "description": "Lift the first letter and let it go once, the first time it's seen."
+      },
+      {
+        "name": "bounce",
+        "type": "number",
+        "default": "0.97",
+        "required": false,
+        "description": "How much speed a collision keeps, 0 to 1. Steel is about 0.95."
+      }
+    ],
+    "events": [],
+    "slots": []
+  },
+  "dynamic-text": {
+    "props": [
+      {
+        "name": "mode",
+        "type": "'morph' | 'decode' | 'cycle'",
+        "default": "'morph'",
+        "required": false,
+        "description": "`morph`: letters travel, fall and land. `decode`: monospace cells scramble and lock left to right. `cycle`: morphs through `words` with a greeting rhythm (a long first word, faster middle words, a hold on the last)."
+      },
+      {
+        "name": "text",
+        "type": "string",
+        "required": false,
+        "description": "The string to show. Change it to animate. When set, `words` is ignored."
+      },
+      {
+        "name": "words",
+        "type": "(string | Greeting)[]",
+        "required": false,
+        "description": "Words to rotate through when `text` is not set."
+      },
+      {
+        "name": "interval",
+        "type": "number",
+        "required": false,
+        "description": "Milliseconds each word holds. In `cycle` mode this is the first word's hold; the middle words speed up from there."
+      },
+      {
+        "name": "loop",
+        "type": "boolean",
+        "required": false,
+        "description": "Start over after the last word. Defaults to true, except in `cycle`."
+      },
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": "Classes for the root element."
+      }
+    ],
+    "events": [
+      {
+        "name": "complete",
+        "description": "Called once the last word is shown. Never emitted when looping."
+      }
+    ],
+    "slots": []
+  },
+  "glitch-text": {
+    "props": [
+      {
+        "name": "text",
+        "type": "string",
+        "default": "'Signal Text'",
+        "required": false,
+        "description": "Text to render. Changing it glitches over to the new text."
+      },
+      {
+        "name": "trigger",
+        "type": "'idle' | 'hover' | 'change'",
+        "default": "'idle'",
+        "required": false,
+        "description": "What starts a burst. Defaults to `idle`."
+      },
+      {
+        "name": "intensity",
+        "type": "'medium' | 'subtle' | 'strong'",
+        "default": "'medium'",
+        "required": false,
+        "description": "Band count, displacement and channel split. Defaults to `medium`."
+      },
+      {
+        "name": "accent",
+        "type": "string",
+        "default": "DEFAULT_ACCENT",
+        "required": false,
+        "description": "Color of the leading channel during a burst. The other one is cyan."
+      },
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": "Classes for the root element."
+      },
+      {
+        "name": "as",
+        "type": "'div' | 'p' | 'span' | 'h1' | 'h2' | …",
+        "default": "'span'",
+        "required": false,
+        "description": "Root element. A span by default, so it also fits inside a heading."
+      }
+    ],
+    "events": [],
+    "slots": []
+  },
   "gradient-button": {
     "props": [
       {
@@ -418,6 +546,48 @@
       {
         "name": "complete",
         "description": "Label once the hold completes. Replaces `completeLabel`."
+      }
+    ]
+  },
+  "marker-text": {
+    "props": [
+      {
+        "name": "show",
+        "type": "boolean",
+        "required": false,
+        "description": "Controlled. `true` draws the marks, `false` hides them. Leave it out and they draw once, the first time the text is mostly on screen."
+      },
+      {
+        "name": "gap",
+        "type": "number",
+        "default": "140",
+        "required": false,
+        "description": "Milliseconds between one mark finishing and the next one starting."
+      },
+      {
+        "name": "as",
+        "type": "string | Component",
+        "default": "'div'",
+        "required": false,
+        "description": "The element or component to render as the root."
+      },
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": "Classes for the root element."
+      }
+    ],
+    "events": [
+      {
+        "name": "drawn",
+        "description": "Called after the last mark lands."
+      }
+    ],
+    "slots": [
+      {
+        "name": "default",
+        "description": "The text, with `Mark` around the phrases to mark."
       }
     ]
   },
@@ -670,6 +840,39 @@
       }
     ]
   },
+  "plucked-text": {
+    "props": [
+      {
+        "name": "text",
+        "type": "string",
+        "default": "'Good vibrations'",
+        "required": false,
+        "description": "The line of text that sits on the string. Keep it to one line."
+      },
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": "Classes for the root element."
+      },
+      {
+        "name": "tension",
+        "type": "number",
+        "default": "1",
+        "required": false,
+        "description": "How taut the string is. Higher rings faster and settles sooner."
+      },
+      {
+        "name": "strum",
+        "type": "boolean",
+        "default": "true",
+        "required": false,
+        "description": "Strum the string when the cursor sweeps across it, not only on drag."
+      }
+    ],
+    "events": [],
+    "slots": []
+  },
   "pull-cord": {
     "props": [
       {
@@ -759,6 +962,51 @@
       }
     ],
     "slots": []
+  },
+  "shadow-text": {
+    "props": [
+      {
+        "name": "as",
+        "type": "string | Component",
+        "default": "'p'",
+        "required": false,
+        "description": "Element to render, e.g. \"h2\" for a heading."
+      },
+      {
+        "name": "clock",
+        "type": "boolean",
+        "default": "true",
+        "required": false,
+        "description": "Light the letters like a sundial: the sun rises on the left at 6am, stands high at noon and sets on the right at 8pm, by the reader's clock. With false the light rests just after noon."
+      },
+      {
+        "name": "interactive",
+        "type": "boolean",
+        "default": "true",
+        "required": false,
+        "description": "Let the pointer take over as the light while it's near the text."
+      },
+      {
+        "name": "reach",
+        "type": "number",
+        "default": "1.1",
+        "required": false,
+        "description": "The longest a shadow gets, in em."
+      },
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": "Classes for the root element."
+      }
+    ],
+    "events": [],
+    "slots": [
+      {
+        "name": "default",
+        "description": "The text to light. Plain text only."
+      }
+    ]
   },
   "slide-text-button": {
     "props": [
@@ -938,6 +1186,62 @@
     ],
     "slots": []
   },
+  "split-flap-text": {
+    "props": [
+      {
+        "name": "text",
+        "type": "string",
+        "required": false,
+        "description": "Show this text. Leave out to cycle through `words`."
+      },
+      {
+        "name": "words",
+        "type": "string[]",
+        "default": "['NOW BOARDING', 'GATE 12', 'ON TIME', 'LAST CALL']",
+        "required": false,
+        "description": "Lines to cycle through when `text` isn't set."
+      },
+      {
+        "name": "interval",
+        "type": "number",
+        "default": "3800",
+        "required": false,
+        "description": "Time each word stays up, in ms."
+      },
+      {
+        "name": "length",
+        "type": "number",
+        "required": false,
+        "description": "Tiles always shown, so the board doesn't change width. Defaults to the longest word."
+      },
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": "Classes for the root element."
+      },
+      {
+        "name": "tileClassName",
+        "type": "string",
+        "required": false,
+        "description": "Classes for each tile, to recolor the board."
+      }
+    ],
+    "events": [],
+    "slots": []
+  },
+  "spoiler-text": {
+    "props": [
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": "Classes for the root element."
+      }
+    ],
+    "events": [],
+    "slots": []
+  },
   "switch-button": {
     "props": [
       {
@@ -999,6 +1303,52 @@
         "description": "Native click. Call `preventDefault()` on the event to keep the theme as it is."
       }
     ],
+    "slots": []
+  },
+  "swoosh-text": {
+    "props": [
+      {
+        "name": "text",
+        "type": "string",
+        "default": "'Extruded'",
+        "required": false,
+        "description": "Text to render."
+      },
+      {
+        "name": "as",
+        "type": "'div' | 'p' | 'span' | 'h1' | 'h2' | …",
+        "default": "'div'",
+        "required": false,
+        "description": "Element to render, e.g. \"h1\" for a heading."
+      },
+      {
+        "name": "depth",
+        "type": "number",
+        "default": "12",
+        "required": false,
+        "description": "Stacked layers behind each letter (clamped to 6-16)."
+      },
+      {
+        "name": "length",
+        "type": "number",
+        "default": "0.2",
+        "required": false,
+        "description": "Total extrusion length, in em."
+      },
+      {
+        "name": "accent",
+        "type": "string",
+        "required": false,
+        "description": "Optional color for the deepest layer only, e.g. \"#f97316\"."
+      },
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": "Classes for the root element."
+      }
+    ],
+    "events": [],
     "slots": []
   },
   "tear-button": {
@@ -1071,6 +1421,115 @@
         "description": "Icon shown in the round chip until the stub is torn. Without this slot a trash can is shown; passing the slot empty (`<template #icon />`) shows no icon."
       }
     ]
+  },
+  "type-writer": {
+    "props": [
+      {
+        "name": "sequences",
+        "type": "TypewriterSequence[]",
+        "default": "DEFAULT_SEQUENCES",
+        "required": false,
+        "description": "The phrases to type, in order."
+      },
+      {
+        "name": "typingSpeed",
+        "type": "number",
+        "default": "50",
+        "required": false,
+        "description": "Milliseconds per typed character."
+      },
+      {
+        "name": "startDelay",
+        "type": "number",
+        "default": "200",
+        "required": false,
+        "description": "Milliseconds to wait before the first character."
+      },
+      {
+        "name": "autoLoop",
+        "type": "boolean",
+        "default": "true",
+        "required": false,
+        "description": "Start again from the first phrase after the last one."
+      },
+      {
+        "name": "loopDelay",
+        "type": "number",
+        "default": "1000",
+        "required": false,
+        "description": "Milliseconds to wait before looping back to the first phrase."
+      },
+      {
+        "name": "deleteSpeed",
+        "type": "number",
+        "default": "30",
+        "required": false,
+        "description": "Milliseconds per erased character in `\"backspace\"` mode."
+      },
+      {
+        "name": "pauseBeforeDelete",
+        "type": "number",
+        "default": "1000",
+        "required": false,
+        "description": "Milliseconds a finished phrase stays before it is erased."
+      },
+      {
+        "name": "naturalVariance",
+        "type": "boolean",
+        "default": "true",
+        "required": false,
+        "description": "Vary the typing rhythm with hesitations and bursts."
+      },
+      {
+        "name": "deleteMode",
+        "type": "'backspace' | 'select'",
+        "default": "'backspace'",
+        "required": false,
+        "description": "How a phrase is erased. `\"backspace\"` removes it one character at a time; `\"select\"` highlights it right to left, as with Shift+Home, then cuts it in one go."
+      },
+      {
+        "name": "typos",
+        "type": "number | boolean",
+        "default": "false",
+        "required": false,
+        "description": "Hit a neighbouring key now and then, pause, backspace and correct it. `true` is about a 4% chance per letter; a number sets the chance."
+      },
+      {
+        "name": "seed",
+        "type": "number",
+        "default": "7",
+        "required": false,
+        "description": "Seed for the variance and typos, so every visit types the same way."
+      },
+      {
+        "name": "paused",
+        "type": "boolean",
+        "default": "false",
+        "required": false,
+        "description": "Stops the typing where it is. Wire it to a pause control to let users stop the endless loop (WCAG 2.2.2). It also pauses while off screen."
+      },
+      {
+        "name": "as",
+        "type": "'div' | 'p' | 'span' | 'h1' | 'h2' | 'h3'",
+        "default": "'div'",
+        "required": false,
+        "description": "Element to render, e.g. `h1` when it is the page title."
+      },
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": "Classes for the wrapper. Its width sets the font size."
+      },
+      {
+        "name": "textClassName",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": "Classes for the text itself, e.g. to fix the font size."
+      }
+    ],
+    "events": [],
+    "slots": []
   },
   "undo-button": {
     "props": [

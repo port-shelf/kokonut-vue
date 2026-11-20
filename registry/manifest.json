@@ -24,6 +24,21 @@
     "upstreamBlob": "a3f17fbcc8d335ce5ad9f6caaefc2a2dcc52f4e3",
     "status": "ported"
   },
+  "cradle-text": {
+    "upstreamPath": "components/kokonutui/cradle-text.tsx",
+    "upstreamBlob": "dccbcb49324653822bcf5c8172d0cf69ce13383d",
+    "status": "ported"
+  },
+  "dynamic-text": {
+    "upstreamPath": "components/kokonutui/dynamic-text.tsx",
+    "upstreamBlob": "70f8d75b492b70e24ddcf7d2dfe471564b4ea0ea",
+    "status": "ported"
+  },
+  "glitch-text": {
+    "upstreamPath": "components/kokonutui/glitch-text.tsx",
+    "upstreamBlob": "5b9970b69170179c834cf991d97d9134053127d2",
+    "status": "ported"
+  },
   "gradient-button": {
     "upstreamPath": "components/kokonutui/gradient-button.tsx",
     "upstreamBlob": "dbe62857fadcb72c07d135230909ac3b56321381",
@@ -37,6 +52,11 @@
   "hold-button": {
     "upstreamPath": "components/kokonutui/hold-button.tsx",
     "upstreamBlob": "aa27ee1aea10b3caf0af92d5186806e0a9df9af3",
+    "status": "ported"
+  },
+  "marker-text": {
+    "upstreamPath": "components/kokonutui/marker-text.tsx",
+    "upstreamBlob": "4f332e2f2d82ae3f791886aebcc5a61f967c0410",
     "status": "ported"
   },
   "morph-popover": {
@@ -59,6 +79,11 @@
     "upstreamBlob": "4794c7669e9a6b6e8536e09f8fa4c81c82e15a53",
     "status": "ported"
   },
+  "plucked-text": {
+    "upstreamPath": "components/kokonutui/plucked-text.tsx",
+    "upstreamBlob": "7104caf976b98207767fc52842ca8a20963db787",
+    "status": "ported"
+  },
   "pull-cord": {
     "upstreamPath": "components/kokonutui/pull-cord.tsx",
     "upstreamBlob": "502e267d88b3e16beb2ca2034206010671ee8339",
@@ -67,6 +92,11 @@
   "save-button": {
     "upstreamPath": "components/kokonutui/save-button.tsx",
     "upstreamBlob": "90f68be512c9dc4c6be99167031a8dcc37adcca8",
+    "status": "ported"
+  },
+  "shadow-text": {
+    "upstreamPath": "components/kokonutui/shadow-text.tsx",
+    "upstreamBlob": "37254ae460ee61d33cc4127f364acb7979d7e402",
     "status": "ported"
   },
   "slide-text-button": {
@@ -84,14 +114,34 @@
     "upstreamBlob": "2fe4106a39f47c8c9c32ba8c64e686e469ba34fa",
     "status": "ported"
   },
+  "split-flap-text": {
+    "upstreamPath": "components/kokonutui/split-flap-text.tsx",
+    "upstreamBlob": "8d09a4bc2dbb0a8f95c530539746ddaa1a9885c7",
+    "status": "ported"
+  },
+  "spoiler-text": {
+    "upstreamPath": "components/kokonutui/spoiler-text.tsx",
+    "upstreamBlob": "d509b95f1004749d9e5b3424a6a71984797d0129",
+    "status": "ported"
+  },
   "switch-button": {
     "upstreamPath": "components/kokonutui/switch-button.tsx",
     "upstreamBlob": "aaaa83e2c1edb56f3d0ad86950c328d286dd9a58",
     "status": "ported"
   },
+  "swoosh-text": {
+    "upstreamPath": "components/kokonutui/swoosh-text.tsx",
+    "upstreamBlob": "f251136b466283e5161808a6a4d680e302c9163c",
+    "status": "ported"
+  },
   "tear-button": {
     "upstreamPath": "components/kokonutui/tear-button.tsx",
     "upstreamBlob": "3dc47362ce4f8d51df83de474e23b1498292d5ed",
+    "status": "ported"
+  },
+  "type-writer": {
+    "upstreamPath": "components/kokonutui/type-writer.tsx",
+    "upstreamBlob": "710edb59f5762bfb42614202c4a301e080d69128",
     "status": "ported"
   },
   "undo-button": {

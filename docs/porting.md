@@ -16,10 +16,15 @@
 - 上游按 `children` 的类型分支（比如纯文字才加渐变）时，在渲染时调用 `useSlots().default?.()` 检查 vnode 类型（Text、Comment、只含文字的 Fragment 算纯文字）。
 - 上游先调用 `onClick?.(e)` 再看 `e.defaultPrevented` 时，在 `defineEmits` 里声明 `click`，否则用户的监听会在我们之后才执行。View Transition 回调里的 `flushSync` 换成 `await nextTick()`。
 - 用来区分受控和非受控的可选 boolean 属性（如 `checked`），在 `withDefaults` 里写 `default: undefined`，否则 Vue 会把它转成 `false`。受控值加回调写成 `xxxChange` 和 `update:xxx` 两个 emit，`v-model:xxx` 也能用。
-- 带清理的 `useEffect` 对应 `watch(源, (值, 旧值, onCleanup) => …)`，读 DOM 时加 `{ flush: 'post' }`。同一个元素既绑 `:style` 又被命令式改样式时，绑定的键和命令式改的键不能重叠。
+- 带清理的 `useEffect` 对应 `watch(源, (值, 旧值, onCleanup) => …)`，读 DOM 时加 `{ flush: 'post' }`。同一个元素既绑 `:style` 又被命令式改样式时，绑定的键和命令式改的键不能重叠：Vue 每次重新渲染都会把绑定的键写回去，盖掉命令式写的值；实在要绑，就让会引起重新渲染的属性也重启效果（例：swoosh-text 的 `accent`）。返回清理函数的 rAF 模拟写成 `setup(el, opts) => cleanup`，用 `onMounted` 启动，再用 `flush: 'post'` 的 `watch` 盯同样的依赖重启；可以拆出内部子组件缩小重新渲染的范围。效果里的异步回调（如 `document.fonts.ready.then`）用清理时置位的 `disposed` 标记挡住，卸载后不再执行。
 - 类型是组件的属性（如图标 `LucideIcon`）默认值要写成工厂函数 `() => Archive`，否则 Vue 会把函数默认值当工厂调用。上游用 `useRef` 存“最新回调”的写法在 Vue 里不需要，emit 总是调用当前的监听。
 - `withDefaults` 会被提升，默认值里既不能引用 script setup 里的常量，也不能引用里面定义的函数；放到同目录 `.ts` 里导入，或者写成内联表达式。
 - 别写以分号开头的语句（`;(expr).method()`），`pnpm lint:fix` 会把它改坏；先赋给一个 `const`。
+- Tailwind 的 `animate-[名字_…]` 需要的 `@keyframes` 放在 SFC 的非 scoped `<style>` 块里，名字和上游一样；不要在模板里渲染 `<style>` 元素。
+- `whitespace-pre` 的容器里，Vue 的空白压缩会在 `v-if` 片段和插值旁边多出或少掉字符：文字、光标、`v-if` 片段紧挨着写，中间不留空白，HTML 注释挪到这一段外面。
+- React 在渲染时根据属性派生状态（`if (prev !== prop) setState(…)`）对应 Vue 里对该属性的 `watch`（默认 pre flush），保证新值不会先以旧状态画出来。
+- 上游的 `children: string` 要拆成字或词来排版时，用默认插槽，从插槽 vnode 里取出纯文字并 `trim()`：JSX 会去掉首尾空白，Vue 模板不会，多出的空词会让整行偏移（例：shadow-text）。
+- 拆出的内部子组件要替代上游通过 `cn` 覆盖默认类的 `className`（例：split-flap-text 的 `tileClassName`）时，给子组件声明 `class` 属性并用 `cn` 合并；属性透传只会把类拼起来，冲突的类不会被覆盖。
 - 根元素就是原生按钮时直接用属性透传；只有根元素是包装层时才需要下面这条。
 - **常被漏掉**：上游任何 ReactNode 属性（`children`、`icon` 等）支持传 `null` 表示不显示时，按规格 FR-2 用对应插槽是否存在（`$slots.default`、`$slots.icon`……）来判断，不用插槽的后备内容：没传插槽显示上游的默认内容，传了（哪怕是空的 `<template #icon />`）就照传入的渲染，空的就什么都不显示。做了这种判断的组件，要在 `registry/components/empty-slots.test.ts` 里加一条测试。
 - registry 里的普通 `.ts` 文件，导出的函数都要写返回类型（lint 规则 `ts/explicit-function-return-type`）。
@@ -27,6 +32,8 @@
 - 属性名、默认值、上游的英文 JSDoc 保持不变；Vue 化后新出现的属性、事件、插槽也写一句英文 JSDoc（属性表里不能有空说明）。
 - 不为文档站的环境往组件里加上游没有的类；对比对不上时先怀疑环境，报告出来。
   - 典型的环境差异：上游文档站自带的 shadcn 基础组件（`.upstream/kokonutui/components/ui/*`）和我们 `apps/docs/src/vendor/ui/` 里的不一样时，改 vendor 让它和上游一致（见 `apps/docs/src/vendor/README.md`，button 已经这样处理）；这属于环境改动，先报告，不要自己改。
+  - 同理，不为对比工具改组件的时序（例：上游“隔两帧再开始过渡”就保持两层 `requestAnimationFrame`，不要换成 `nextTick` + 强制重排）。对比工具截不到正确状态时报告出来，修工具。
+  - 模板里的 SVG 属性：`maskUnits` 这类本身是驼峰的属性照写驼峰，`stroke-dasharray`、`fill-opacity` 这类写短横线。
   - 也不要在演示里加 class 来抵消环境差异：演示的 class 会最后合并，盖掉组件按状态切换的类（比如错误态的颜色），而且会出现在代码标签里。
 - 上游本身有真实的无障碍问题（不是误报，上游同一位置也报）时，按 WCAG AA 做最小调整，记进 `registry/a11y-adjustments.json`：配色对比度写前后对比度；可访问名称这类 ARIA 问题用 `kind: "aria"`，写 axe 规则 id 和原因（格式见 `registry/a11y-adjustments.test.ts`）。不要为这类问题加误报条目。 上游用 `text-<颜色>/<透明度>` 做次要文字时，先算出达到 4.5:1 的最小透明度再改（例：red-600 上的白字只能是不透明白色，4.77:1）。 修可访问名称时要让读出来的话和屏幕上一致（例：switch-button 显示标签时名称是 “Light theme” / “Dark theme”），不要拼出只为过检查的名称；`ours` 要是文件里原样出现的一行。编辑这个 JSON 时只追加或改自己的条目。
 
@@ -40,17 +47,21 @@
 
 1. `pnpm build`，然后 `pnpm -s parity <slug>`：亮色、暗色的差异都 ≤ 1%，a11y 没有 serious / critical。必须亲自打开 `parity-out/<slug>/{light,dark}-side.png`（上游 | 我们 | 差异）看一眼，确认两边都真的渲染出了组件；0.00% 也可能是两边都没渲染出来。
    - a11y 报错先看上游同一位置是不是也报；确认是误报（有计算依据）才写进 `registry/a11y-false-positives.json`。
-   - `registry/parity-exceptions.json` 只在证明无法稳定对比时使用，写明原因。
+   - `registry/parity-exceptions.json` 只在证明无法稳定对比时使用，写明原因。典型情况：静止状态里就有按 `Math.random` 和时间生成的图案（例：spoiler-text 的斑点）。上游是线上页面，生成图案之前消耗的随机数个数和我们不同，固定种子也对不上；先确认差异像素全部落在随机图案里，再写例外，交互步骤里随机层消失后的状态仍用 strict。
+   - 行内元素的插槽文字：`pnpm lint:fix` 会把很长的 `<X>文字</X>` 拆成多行，Vue 会把多出的空白渲染成真实的空格。这种文字用插值（`{{ TEXT }}`）写。步骤里点击跨两行的行内元素时，点第一行矩形里的点，不要点包围盒中心。
 2. 写交互步骤 `scripts/parity/steps/<slug>.ts`（API 见 `scripts/parity/step.ts`，照已有步骤文件写）：覆盖组件的主要交互，静止状态用 `strict`，动画中途用 `info`；浮层 Teleport 到 body 的用 `capture: 'viewport'`；选择器限定在 `root` 里。然后 `pnpm -s parity --steps <slug>`，strict 步骤全部通过。
    - 假时钟只管 JS 计时器和 rAF，CSS 过渡走真实时间（比如按键时键帽下沉的 transition）。推进假时钟之后如果还有 CSS 过渡在播，strict 步骤要在 `run` 末尾再等一段真实时间（几百毫秒），别截到过渡中途。上游依赖 `transitionend` 的行为（比如 vaul 关闭后才还焦点）要在 `run` 里额外 `await page.waitForTimeout(…)` 等真实时间，否则两边截到的是不同阶段。
    - 进出场动画（motion 的 AnimatePresence、initial/exit）之后的 strict 步骤，在 `run` 末尾调用 `finishAnimations(page)`（`step.ts`）：Web Animations 在假时钟下不会自己走完，上游 motion/react 又要在结束回调里才写最终值，不这样做两边会截到不同状态。按钮名有包含关系时用 `{ name: 'Save', exact: true }`。步骤文件要过 `style/max-statements-per-line`，多条语句写成辅助函数。
    - 推进假时钟一律用 `advanceClock`（50ms 切片），不要直接 `page.clock.runFor`，否则上游 React 的渲染插不进去。按住连发的步骤，松开前要推进到最后一次触发之后足够久（如 900ms），让两边的滚动和提示都播完。
+   - 自动播放或循环的组件，启动时间取决于各自页面的真实加载时间，快进之后两边会停在循环的不同位置。在步骤文件里 `export const options = defineStepOptions({ syncStart: { ready } })`：页面加载期间假时钟暂停，之后每边以 50ms 切片推进直到 `ready(ctx)` 为真，这一刻是两边共同的起点。`ready` 用组件自己的状态做标记（例：type-writer 打出第一个字），不要用“页面加载完”。 `ready` 里只用不会等待的判断（`locator.count()`、`:text-is()` 过滤），不要用 `textContent()` 这类会等元素出现的调用：时钟暂停时上游的演示还没渲染，它会卡 30 秒后报错。 标记最好选第一次状态变化之后才出现的东西（例：glitch-text 的旧文字层），这样上游还没水合的页面不会被误判为已就绪。注意：截图会把 Web Animations 直接跳到终点，靠它做的爆闪、抖动只能比较落定后的状态。
+   - 进入视口时自动播一下的组件（例：plucked-text 的问候拨弦），开始时间取决于各自页面的加载，第一个 strict 步骤要推进到足够久（plucked-text 用 8 秒），并把 `--steps` 连跑三次确认稳定在 0%；数字在阈值附近晃动说明还没静止，不算通过。
+   - `finishAnimations` 会跳过无限循环的动画（比如闪烁的光标），只结束有限时长的动画。
    - 拖动类组件注意速度阈值：10 帧 × 16ms 拖 150px 约 940px/s，会被当成甩动直接提交；要测“提前松手回弹”就放慢（如 40ms 一帧）。
    - 根元素是链接的组件，步骤里用 `getByRole('link')`；松开鼠标前先把指针移出元素，否则会点到链接跳走，两边就对不上了。
    - 步骤字段只有 name、run、advance、capture、check、limit；写错会直接报错。
 3. `pnpm lint:fix`，再 `pnpm check`，必须通过。
-4. ESLint 的 `regexp/no-unused-capturing-group` 不接受 `(,|\/)` 这类分组，用字符类 `[,/]`。这个环境里 `sed -i` 不可用，改文件用编辑工具。
-5. `pnpm lint:fix` 和 `pnpm build` 不要同时跑（lint 会撞上构建的临时目录）。
+4. ESLint 的 `regexp/no-unused-capturing-group` 不接受 `(,|\/)` 这类分组，用字符类 `[,/]`。这个环境里改文件一律用编辑工具：`sed -i` 不可用，用 Python 脚本改文件可能被权限检查拦下。
+5. `pnpm lint:fix` 和 `pnpm build` 不要同时跑（lint 会撞上构建的临时目录）。`pnpm parity` 没有 `--help`，不认识的参数会直接开始全量对比并清空 `parity-out/`；用法看 `scripts/parity/run.ts` 开头的注释。
 6. 不留临时文件、不留后台进程；不提交；不改上面没提到的文件（文档站界面、脚本、vendor、规格、依赖）——需要改就停下来报告。
 
 ## 4. 汇报
