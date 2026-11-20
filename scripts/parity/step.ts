@@ -32,6 +32,18 @@ export interface StepContext {
  * 不切的话 runFor 是同步跑完的，React 调度器（MessageChannel，不受假时钟控制）来不及渲染，
  * 渲染里注册的定时器会晚好几百毫秒才开始计时，上游就会比我们慢。
  */
+/**
+ * 让进出场动画在截图前真正结束，两边落在同一个状态：
+ * motion 的透明度、位移动画走 Web Animations，在假时钟下不会自己往前走；Playwright 截图时虽然会把它们快进到终点，
+ * 但上游（motion/react）要等动画结束回调里才写入最终值，于是截到的上游还停在起点、我们已经在终点。
+ * 这里先把页面上所有动画 finish()，等一段真实时间让回调跑完，再推进一点假时钟。用在进出场动画之后的 strict 步骤里。
+ */
+export async function finishAnimations(page: Page, realWaitMs = 600): Promise<void> {
+  await page.evaluate(() => document.getAnimations().forEach(animation => animation.finish()))
+  await page.waitForTimeout(realWaitMs)
+  await advanceClock(page, 100)
+}
+
 export async function advanceClock(page: Page, ms: number, slice = 50): Promise<void> {
   for (let left = ms; left > 0; left -= slice) {
     await page.clock.runFor(Math.min(slice, left))

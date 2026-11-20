@@ -13,6 +13,7 @@ import { cn } from '@/registry/kokonut-vue/lib/utils'
 import { holdButtonVariants } from '.'
 
 export interface HoldButtonProps {
+  /** Colour and default wording: red (delete), green (archive), blue (send), orange (sign out) or grey (block). */
   variant?: HoldButtonVariant
   /** How long (ms) the button has to be held. */
   holdDuration?: number
@@ -22,8 +23,11 @@ export interface HoldButtonProps {
   completeLabel?: string
   /** How long (ms) the complete state shows before resetting. 0 keeps it. */
   resetAfter?: number
+  /** Disables the button; holding does nothing. */
   disabled?: boolean
+  /** Native `type` of the button element. */
   type?: 'button' | 'submit' | 'reset'
+  /** Extra classes merged onto the root element. */
   class?: HTMLAttributes['class']
 }
 
@@ -43,7 +47,9 @@ const emit = defineEmits<{
 defineSlots<{
   /** Idle label. Defaults to a verb that matches the variant. */
   default?: () => unknown
+  /** Label while holding. Replaces `holdingLabel`. */
   holding?: () => unknown
+  /** Label once the hold completes. Replaces `completeLabel`. */
   complete?: () => unknown
 }>()
 

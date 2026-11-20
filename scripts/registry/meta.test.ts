@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { items } from '../../registry/items.ts'
-import { emitDescriptions, isStale, mainComponentFile, normalizeDefault, normalizePayload, normalizeSlotProps, normalizeType, PROPS_FILE, serializeProps, splitUnion } from './meta.ts'
+import { emitDescriptions, fillModelEventDescriptions, isStale, mainComponentFile, normalizeDefault, normalizePayload, normalizeSlotProps, normalizeType, PROPS_FILE, serializeProps, splitUnion } from './meta.ts'
 
 describe('normalizeType', () => {
   it('去掉可选属性自带的 undefined，双引号改单引号', () => {
@@ -104,5 +104,24 @@ describe('props.json', () => {
       expect(data[component.name]?.props.length, component.name).toBeGreaterThan(0)
     }
     expect(Object.keys(data).sort()).toEqual(components.map(component => component.name).sort())
+  })
+})
+
+describe('fillModelEventDescriptions', () => {
+  const props = [{ name: 'open', description: 'Whether it is open.' }, { name: 'empty', description: '' }]
+
+  it('update:<x> 没有自己的说明时沿用同名 prop 的说明', () => {
+    const [event] = fillModelEventDescriptions([{ name: 'update:open', description: '' }], props)
+    expect(event.description).toBe('Whether it is open.')
+  })
+
+  it('已有说明、非 update 事件、找不到 prop 或 prop 无说明时保持原样', () => {
+    const events = [
+      { name: 'update:open', description: 'Own doc.' },
+      { name: 'open', description: '' },
+      { name: 'update:missing', description: '' },
+      { name: 'update:empty', description: '' },
+    ]
+    expect(fillModelEventDescriptions(events, props)).toEqual(events)
   })
 })

@@ -14,6 +14,7 @@ export interface MorphPopoverProps {
   label?: string
   /** Text shown in place of the default chat icon. Use the `icon` slot for anything richer. */
   icon?: string
+  /** Placeholder of the message textarea. */
   placeholder?: string
   /** Shown in the small pill after sending. */
   sentLabel?: string
@@ -23,6 +24,7 @@ export interface MorphPopoverProps {
   align?: 'start' | 'end'
   /** Panel width in px. */
   width?: number
+  /** Extra classes merged onto the root element. */
   class?: HTMLAttributes['class']
 }
 
@@ -38,6 +40,11 @@ const props = withDefaults(defineProps<MorphPopoverProps>(), {
   align: 'start',
   width: 340,
 })
+
+defineSlots<{
+  /** Icon before the label, on the button and in the open panel. Replaces the `icon` text and the default chat icon. */
+  icon?: () => unknown
+}>()
 
 const MORPH = { type: 'spring', duration: 0.42, bounce: 0.14 } as const
 const FADE = { duration: 0.2, ease: [0.23, 1, 0.32, 1] } as const

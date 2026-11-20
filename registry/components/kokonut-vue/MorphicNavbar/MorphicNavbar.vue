@@ -33,6 +33,7 @@ export interface MorphicNavbarProps {
    * chevron that opens it again.
    */
   compact?: boolean
+  /** Extra classes merged onto the root element. */
   class?: HTMLAttributes['class']
 }
 

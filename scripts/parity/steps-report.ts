@@ -14,6 +14,9 @@ export function stepImageBase(scheme: Scheme, index: number, name: string): stri
 }
 
 /** 检查一个步骤文件导出的内容，返回问题列表（空数组表示没问题）。 */
+/** Step 允许的字段，见 step.ts。 */
+const STEP_FIELDS = new Set(['name', 'run', 'advance', 'capture', 'check', 'limit'])
+
 export function validateSteps(slug: string, steps: unknown): string[] {
   if (!Array.isArray(steps))
     return [`${slug}：steps 文件要 export default 一个步骤数组`]
@@ -36,6 +39,11 @@ export function validateSteps(slug: string, steps: unknown): string[] {
       if (seen.has(key))
         errors.push(`${label}：步骤名“${step.name}”重复（文件名片段 ${key}）`)
       seen.add(key)
+    }
+    // 拼错的字段（比如 info: true）会被悄悄忽略、按 strict 跑，所以不认识的字段直接报错。
+    for (const field of Object.keys(step)) {
+      if (!STEP_FIELDS.has(field))
+        errors.push(`${label}：不认识的字段 ${field}（可用：${[...STEP_FIELDS].join('、')}）`)
     }
     if (step.run !== undefined && typeof step.run !== 'function')
       errors.push(`${label}：run 要是函数`)

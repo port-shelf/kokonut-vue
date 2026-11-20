@@ -179,6 +179,16 @@ export function emitDescriptions(scriptSource: string): Map<string, string> {
   return result
 }
 
+/** An `update:<x>` event without its own doc falls back to the description of the prop `<x>` (a `defineModel` / `v-model` pair). */
+export function fillModelEventDescriptions<E extends { name: string, description: string }>(events: E[], props: { name: string, description: string }[]): E[] {
+  return events.map((event) => {
+    if (event.description || !event.name.startsWith('update:'))
+      return event
+    const prop = props.find(p => p.name === event.name.slice('update:'.length))
+    return prop?.description ? { ...event, description: prop.description } : event
+  })
+}
+
 interface RawProp { name: string, type: string, default?: string, required: boolean, global: boolean, description: string, schema?: unknown }
 
 /** 别名（HoldButtonVariant）展开：schema 是全为字符串字面量的枚举时返回字面量列表。 */
@@ -235,10 +245,11 @@ async function extract(): Promise<{ data: PropsFile, errors: string[] }> {
           description: cleanText(prop.description),
         }
       })
-    const events: EventMeta[] = meta.events.map((event) => {
+    const rawEvents: EventMeta[] = meta.events.map((event) => {
       const payload = normalizePayload(event.type)
       return { name: event.name, ...(payload ? { payload } : {}), description: emitDocs.get(event.name) ?? cleanText(event.description) }
     })
+    const events = fillModelEventDescriptions(rawEvents, props)
     const slots: SlotMeta[] = meta.slots.map((slot) => {
       const props = normalizeSlotProps(slot.type)
       return { name: slot.name, ...(props ? { props } : {}), description: cleanText(slot.description) }

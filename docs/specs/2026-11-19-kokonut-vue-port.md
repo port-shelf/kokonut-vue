@@ -238,7 +238,7 @@ project: kokonut-vue
 - [ ] T20 README、THIRD_PARTY_NOTICES、GitHub Pages 部署（FR-10）
 - [ ] T21 对照验收标准自查
 
-每个批量移植任务（T10 到 T16）完成的标准是：组件源码、演示、四语言文案的英文键、一致性对比通过（或者已列入例外清单），以及 manifest 条目。
+每个批量移植任务（T10 到 T16）按 `docs/porting.md` 逐个组件执行，一次一个（用户 2026-11-20 选择顺序进行，不并行）。完成的标准是：组件源码、演示、四语言文案的英文键、一致性对比通过（或者已列入例外清单），以及 manifest 条目。
 
 ## 11. 假设与待定
 - 已确认的决定：
@@ -278,3 +278,6 @@ project: kokonut-vue
 - 2026-11-19 T9b 完成：`pnpm parity --steps`。步骤 API 见 `scripts/parity/step.ts`（`run` 里可用 hover、click、down、up、drag、key、type；`advance` 推进假时钟，内部按 50ms 切片推进，否则 React 的调度跑不进去会误判；`capture: 'viewport'` 用于 Teleport 到 body 的浮层）。7 个试点组件都写了步骤：108 个 strict 检查点全部通过，最大 0.40%；20 个 info 帧里只有 hold-button 提前松手的回退中途约 1.2%。CSS 过渡不受假时钟控制，只在静止后比较。
 - 2026-11-19 T9a 完成：`scripts/registry/meta.ts` 用 vue-component-meta 提取属性、事件（JSDoc 从 TS AST 读，vue-component-meta 读不到 defineEmits 的注释）、插槽，写进提交的 `apps/docs/content/props.json`，`pnpm registry:check` 检查是否最新（多约 2 秒）。组件页在“用法”和“依赖”之间显示属性、事件、插槽三张表，说明保持英文，表头四种语言。只列组件自己声明的属性，类型里的 `| undefined` 去掉，字面量别名展开，超过 6 项的联合类型截断。
 - 2026-11-19 T5a 完成：shiki 4.6（JS 正则引擎，只带 vue、ts、json、shell 四种语言），一个用 `--kv-syn-*` 变量的自定义主题，亮暗色跟着 `[data-theme]` 走。用法、registry 配置、手动安装等静态片段在预渲染时就带高亮（`onServerPrefetch`），不开 JS 也有颜色；代码标签里的源码点开时才加载并高亮。首屏 JS 只多 0.8 KB（gzip），高亮器按需加载约 120 KB（gzip）。
+- 2026-11-20 开始 T10（按钮，按 `docs/porting.md` 逐个进行）。particle-button、v0-button 完成。期间对齐了三处文档站环境：内置的基础 Button 改用上游文档站自带 button.tsx 的样式（zinc、`h-10`、带偏移的聚焦环，见 `apps/docs/src/vendor/README.md`）；圆角刻度改成上游的（`--radius: 0.5rem`，lg = radius，md、sm 各减 2px、4px，xl 起用 Tailwind 默认）；演示区和浮层里的按钮照上游去掉 outline。对齐后已移植的 9 个组件 parity 全部 ≤ 0.23%。smooth-drawer 的 escape 步骤补了真实时间等待（vaul 在 transitionend 后才还焦点）。
+- 2026-11-20 gradient-button、attract-button、command-button 完成。文档站暗色改为 `<html>` 上的 `dark` 类（原来是 `data-theme` 属性），和 shadcn-vue、上游一致：switch-button 这类组件会直接切这个类。主题状态改成全站共享（`useTheme()` 提供 `choice`、`resolved`、`cycle`、`setTheme`），组件演示和顶栏的主题按钮改的是同一份状态，组件自己切了 `dark` 类时状态也会跟上。
+- 2026-11-20 按钮类进展：switch-button、slide-text-button、pull-cord、tear-button、bell-button、undo-button、slide-to-confirm 完成，save-button 收尾中。又对齐了一处演示环境：上游演示框在 `.prose` 容器里，继承绝对行高 28px（1.75rem），`.stage` 改为 16px / 1.75rem（body 仍是 1.5，Teleport 的浮层在 .prose 外面，和上游一致）。a11y 调整记录扩展为也记 ARIA 问题（`kind: "aria"`），switch-button 的可访问名称改为和屏幕一致；tear-button、slide-to-confirm 各有对比度调整。新增 `registry/components/empty-slots.test.ts`，验证“传空插槽就不显示”。交互步骤校验会拒绝不认识的字段。

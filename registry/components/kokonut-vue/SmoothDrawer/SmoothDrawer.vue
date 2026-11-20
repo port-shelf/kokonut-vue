@@ -20,16 +20,21 @@ import { DEFAULT_ITEMS } from './defaults'
 import RollingAmount from './RollingAmount.vue'
 
 export interface SmoothDrawerProps {
+  /** Heading of the sheet. */
   title?: string
   /** Line under the title. Defaults to the item count and arrival estimate. */
   description?: string
+  /** Order lines listed in the sheet and summed into the subtotal. */
   items?: OrderItem[]
   /** Tax rate applied to the subtotal. */
   taxRate?: number
   /** ISO 4217 currency code. */
   currency?: string
+  /** Label of the button that opens the sheet. */
   triggerLabel?: string
+  /** Label of the button that confirms the order. */
   confirmLabel?: string
+  /** Whether the sheet starts open when `open` is not bound. */
   defaultOpen?: boolean
 }
 
@@ -48,6 +53,7 @@ const emit = defineEmits<{
   confirm: [summary: OrderSummary]
 }>()
 
+/** Whether the sheet is open (`v-model:open`). Leave unbound to let the sheet manage it. */
 const open = defineModel<boolean | undefined>('open', { default: undefined })
 
 const DELIVERY = {

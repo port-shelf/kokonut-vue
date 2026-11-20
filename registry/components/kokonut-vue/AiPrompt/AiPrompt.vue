@@ -26,9 +26,11 @@ import EffortBars from './EffortBars.vue'
 import ModelIcon from './ModelIcon.vue'
 
 export interface AiPromptProps {
+  /** Models offered in the model menu, in display order. */
   models?: PromptModel[]
   /** Name of the model selected at first. */
   defaultModel?: string
+  /** Placeholder of the message box while no reply is in progress. */
   placeholder?: string
   /** One line above the box, e.g. a promo. Pass "" to hide the header. */
   headerText?: string
@@ -44,6 +46,7 @@ export interface AiPromptProps {
   onSubmit?: (value: string, model: string, options: PromptSubmitOptions) => unknown
   /** Shown when the message starts with "/". Pass [] to turn the menu off. */
   commands?: PromptCommand[]
+  /** Extra classes merged onto the root element. */
   class?: HTMLAttributes['class']
 }
 

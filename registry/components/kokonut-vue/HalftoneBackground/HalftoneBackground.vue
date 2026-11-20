@@ -10,6 +10,7 @@ import { cn } from '@/registry/kokonut-vue/lib/utils'
 import { imageField, INTRO_MS, LOUPE, LOUPE_DETAIL, LOUPE_LAG, screen, sphereField } from './halftone'
 
 export interface HalftoneBackgroundProps {
+  /** Extra classes merged onto the root element. */
   class?: HTMLAttributes['class']
   /**
    * An image to print as dots. It must be same-origin or served with CORS

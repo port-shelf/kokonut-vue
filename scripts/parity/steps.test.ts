@@ -85,3 +85,11 @@ describe('formatStepsReport', () => {
     expect(text).toContain('animations: disabled')
   })
 })
+
+describe('validateSteps 的字段检查', () => {
+  it('拼错或不认识的字段报错，而不是悄悄按 strict 跑', () => {
+    const errors = validateSteps('demo', [{ name: 'a', info: true }])
+    expect(errors).toEqual([expect.stringContaining('不认识的字段 info')])
+    expect(validateSteps('demo', [{ name: 'a', check: 'info', advance: 10 }])).toEqual([])
+  })
+})

@@ -253,6 +253,334 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "particle-button",
+      "type": "registry:component",
+      "title": "Particle Button",
+      "description": "A status button for async actions, with a spinner, a drawn check and a particle burst on success.",
+      "dependencies": [
+        "@lucide/vue",
+        "motion-v"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
+      "files": [
+        {
+          "path": "components/kokonut-vue/ParticleButton/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/ParticleButton/ParticleBurst.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/ParticleButton/ParticleButton.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/ParticleButton/particles.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "v0-button",
+      "type": "registry:component",
+      "title": "V0 Button",
+      "description": "Open in v0 button that sends a component registry JSON to v0.dev for instant editing, built with React, the shadcn Button, and Tailwind CSS.",
+      "registryDependencies": [
+        "button"
+      ],
+      "files": [
+        {
+          "path": "components/kokonut-vue/V0Button/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/V0Button/V0Button.vue",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "gradient-button",
+      "type": "registry:component",
+      "title": "Gradient Button",
+      "description": "Layered gradient button with emerald, purple and orange variants, a gradient border, a soft inner glow, press feedback and an optional icon.",
+      "registryDependencies": [
+        "button"
+      ],
+      "files": [
+        {
+          "path": "components/kokonut-vue/GradientButton/defaults.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/GradientButton/GradientButton.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/GradientButton/index.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "attract-button",
+      "type": "registry:component",
+      "title": "Magnet Button",
+      "description": "A call-to-action button wrapped in a field of iron filings that align to its magnetic field and lean toward your cursor.",
+      "dependencies": [
+        "@lucide/vue"
+      ],
+      "files": [
+        {
+          "path": "components/kokonut-vue/AttractButton/attract.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AttractButton/AttractButton.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AttractButton/index.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "command-button",
+      "type": "registry:component",
+      "title": "Command Button",
+      "description": "A button with its shortcut drawn as keycaps that sink as you press the real keys.",
+      "files": [
+        {
+          "path": "components/kokonut-vue/CommandButton/CommandButton.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/CommandButton/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/CommandButton/Keycap.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/CommandButton/shortcut.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "switch-button",
+      "type": "registry:component",
+      "title": "Switch Button",
+      "description": "Light and dark theme toggle whose sun folds into a moon while the new theme spreads from the button as a circle.",
+      "files": [
+        {
+          "path": "components/kokonut-vue/SwitchButton/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/SwitchButton/switch.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/SwitchButton/SwitchButton.vue",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "slide-text-button",
+      "type": "registry:component",
+      "title": "Slide Text Button",
+      "description": "Animated link button with a vertical text slide on hover and default and ghost variants, built with React, Next.js Link, and Tailwind CSS.",
+      "files": [
+        {
+          "path": "components/kokonut-vue/SlideTextButton/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/SlideTextButton/SlideTextButton.vue",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "pull-cord",
+      "type": "registry:component",
+      "title": "Pull Cord",
+      "description": "A lamp switch you pull on a swinging cord, built with React and a rope simulation.",
+      "files": [
+        {
+          "path": "components/kokonut-vue/PullCord/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/PullCord/cord.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/PullCord/PullCord.vue",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "tear-button",
+      "type": "registry:component",
+      "title": "Tear Button",
+      "description": "A confirm button you tear off like a ticket stub, hole by hole.",
+      "files": [
+        {
+          "path": "components/kokonut-vue/TearButton/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/TearButton/tear.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/TearButton/TearButton.vue",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "bell-button",
+      "type": "registry:component",
+      "title": "Bell Button",
+      "description": "A subscribe button whose bell swings and rings, with a clapper that really strikes.",
+      "files": [
+        {
+          "path": "components/kokonut-vue/BellButton/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/BellButton/bell.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/BellButton/BellButton.vue",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "undo-button",
+      "type": "registry:component",
+      "title": "Undo Button",
+      "description": "An action button that gives you a few seconds to take it back, with the time left drawn around its own edge.",
+      "dependencies": [
+        "@lucide/vue",
+        "motion-v"
+      ],
+      "files": [
+        {
+          "path": "components/kokonut-vue/UndoButton/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/UndoButton/UndoButton.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/UndoButton/UndoCountdown.vue",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "slide-to-confirm",
+      "type": "registry:component",
+      "title": "Slide to Confirm",
+      "description": "A confirm control for payments and other actions you can't take back. Slide the thumb to the end, or flick it.",
+      "dependencies": [
+        "@lucide/vue",
+        "motion-v"
+      ],
+      "files": [
+        {
+          "path": "components/kokonut-vue/SlideToConfirm/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/SlideToConfirm/SlideToConfirm.vue",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "save-button",
+      "type": "registry:component",
+      "title": "Save Button",
+      "description": "A bookmark button that files into collections. Tap to save to the last one, then change it or make a new one from the strip.",
+      "dependencies": [
+        "@lucide/vue",
+        "motion-v"
+      ],
+      "files": [
+        {
+          "path": "components/kokonut-vue/SaveButton/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/SaveButton/defaults.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/SaveButton/SaveButton.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/SaveButton/Ribbon.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/SaveButton/SavePicker.vue",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "cart-button",
+      "type": "registry:component",
+      "title": "Cart Button",
+      "description": "An Add button that opens into a quantity stepper in place, with a bin at one and press-and-hold to repeat.",
+      "dependencies": [
+        "@lucide/vue",
+        "motion-v"
+      ],
+      "files": [
+        {
+          "path": "components/kokonut-vue/CartButton/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/CartButton/defaults.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/CartButton/CartButton.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/CartButton/AddToCartButton.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/CartButton/MinusGlyph.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/CartButton/RollingText.vue",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }

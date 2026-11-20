@@ -13,6 +13,7 @@ import { DEFAULT_NOTIFICATIONS } from './defaults'
 export interface NotificationStackProps {
   /** Initial notifications, newest first. The stack tracks dismissals itself. */
   notifications?: StackNotification[]
+  /** Extra classes merged onto the root element. */
   class?: HTMLAttributes['class']
 }
 

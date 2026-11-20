@@ -6,10 +6,167 @@
       "upstream": "text-zinc-400",
       "ours": "text-zinc-500 dark:text-zinc-400",
       "contrast": {
-        "light": { "background": "white", "before": 2.63, "after": 4.83 },
-        "dark": { "background": "zinc-900", "before": 6.74, "after": 6.74 }
+        "light": {
+          "background": "white",
+          "before": 2.63,
+          "after": 4.83
+        },
+        "dark": {
+          "background": "zinc-900",
+          "before": 6.74,
+          "after": 6.74
+        }
       },
       "checkedAt": "2026-11-19"
+    }
+  ],
+  "switch-button": [
+    {
+      "kind": "aria",
+      "where": "按钮的可访问名称",
+      "file": "components/kokonut-vue/SwitchButton/SwitchButton.vue",
+      "upstream": "aria-label=\"Dark theme\" aria-pressed",
+      "ours": ":aria-label=\"name\"",
+      "rule": "label-content-name-mismatch",
+      "reason": "亮色下可见文字是 Light，而名称 Dark theme 不包含它（WCAG 2.5.3，语音控制说“点击 Light”会失败）。显示标签时名称跟着可见文字走（Light theme / Dark theme），不再用 aria-pressed（名称已经说明当前主题，点击就切换）；不显示标签时沿用上游的 Dark theme 加 aria-pressed。上游同一位置报同样的错误。",
+      "checkedAt": "2026-11-20"
+    }
+  ],
+  "tear-button": [
+    {
+      "where": "default 色调的副标题（深色模式下纸是 zinc-100）",
+      "file": "components/kokonut-vue/TearButton/tear.ts",
+      "upstream": "dark:text-zinc-900/55",
+      "ours": "sub: 'text-white/55 dark:text-zinc-900/65',",
+      "contrast": {
+        "light": {
+          "background": "zinc-900",
+          "before": 6.08,
+          "after": 6.08
+        },
+        "dark": {
+          "background": "zinc-100",
+          "before": 3.84,
+          "after": 5.29
+        }
+      },
+      "checkedAt": "2026-11-20"
+    },
+    {
+      "where": "default 色调票根上的 Tear 文字（深色模式下纸是 zinc-100）",
+      "file": "components/kokonut-vue/TearButton/tear.ts",
+      "upstream": "dark:text-zinc-900/60",
+      "ours": "stub: 'text-white/60 dark:text-zinc-900/65',",
+      "contrast": {
+        "light": {
+          "background": "zinc-900",
+          "before": 7.0,
+          "after": 7.0
+        },
+        "dark": {
+          "background": "zinc-100",
+          "before": 4.49,
+          "after": 5.29
+        }
+      },
+      "checkedAt": "2026-11-20"
+    },
+    {
+      "where": "muted 色调的副标题（亮色模式下纸是 zinc-100）",
+      "file": "components/kokonut-vue/TearButton/tear.ts",
+      "upstream": "text-zinc-500 dark:text-zinc-400",
+      "ours": "sub: 'text-zinc-600 dark:text-zinc-400',",
+      "contrast": {
+        "light": {
+          "background": "zinc-100",
+          "before": 4.39,
+          "after": 7.02
+        },
+        "dark": {
+          "background": "zinc-800",
+          "before": 5.68,
+          "after": 5.68
+        }
+      },
+      "checkedAt": "2026-11-20"
+    },
+    {
+      "where": "muted 色调票根上的 Tear 文字（亮色模式下纸是 zinc-100）",
+      "file": "components/kokonut-vue/TearButton/tear.ts",
+      "upstream": "text-zinc-500 dark:text-zinc-400",
+      "ours": "stub: 'text-zinc-600 dark:text-zinc-400',",
+      "contrast": {
+        "light": {
+          "background": "zinc-100",
+          "before": 4.39,
+          "after": 7.02
+        },
+        "dark": {
+          "background": "zinc-800",
+          "before": 5.68,
+          "after": 5.68
+        }
+      },
+      "checkedAt": "2026-11-20"
+    },
+    {
+      "where": "danger 色调的副标题",
+      "file": "components/kokonut-vue/TearButton/tear.ts",
+      "upstream": "text-white/70",
+      "ours": "sub: 'text-white',",
+      "contrast": {
+        "light": {
+          "background": "red-600",
+          "before": 2.73,
+          "after": 4.77
+        },
+        "dark": {
+          "background": "red-600",
+          "before": 2.73,
+          "after": 4.77
+        }
+      },
+      "checkedAt": "2026-11-20"
+    },
+    {
+      "where": "danger 色调票根上的 Tear 文字",
+      "file": "components/kokonut-vue/TearButton/tear.ts",
+      "upstream": "text-white/75",
+      "ours": "stub: 'text-white',",
+      "contrast": {
+        "light": {
+          "background": "red-600",
+          "before": 3.01,
+          "after": 4.77
+        },
+        "dark": {
+          "background": "red-600",
+          "before": 3.01,
+          "after": 4.77
+        }
+      },
+      "checkedAt": "2026-11-20"
+    }
+  ],
+  "slide-to-confirm": [
+    {
+      "where": "空轨道上的提示文字（Slide to pay）",
+      "file": "components/kokonut-vue/SlideToConfirm/SlideToConfirm.vue",
+      "upstream": "text-zinc-500 dark:text-zinc-400",
+      "ours": "text-zinc-600 dark:text-zinc-400",
+      "contrast": {
+        "light": {
+          "background": "zinc-100",
+          "before": 4.4,
+          "after": 7.03
+        },
+        "dark": {
+          "background": "zinc-900",
+          "before": 6.91,
+          "after": 6.91
+        }
+      },
+      "checkedAt": "2026-11-20"
     }
   ]
 }

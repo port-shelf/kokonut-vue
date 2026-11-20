@@ -6,7 +6,7 @@
         "type": "PromptModel[]",
         "default": "DEFAULT_MODELS",
         "required": false,
-        "description": ""
+        "description": "Models offered in the model menu, in display order."
       },
       {
         "name": "defaultModel",
@@ -20,7 +20,7 @@
         "type": "string",
         "default": "'Ask anything. Type / for commands'",
         "required": false,
-        "description": ""
+        "description": "Placeholder of the message box while no reply is in progress."
       },
       {
         "name": "headerText",
@@ -60,7 +60,7 @@
         "name": "class",
         "type": "HTMLAttributes['class']",
         "required": false,
-        "description": ""
+        "description": "Extra classes merged onto the root element."
       }
     ],
     "events": [
@@ -76,13 +76,237 @@
     ],
     "slots": []
   },
+  "attract-button": {
+    "props": [
+      {
+        "name": "density",
+        "type": "number",
+        "default": "1",
+        "required": false,
+        "description": "Filing density. 1 places a filing roughly every 12px; 2 doubles it."
+      },
+      {
+        "name": "radius",
+        "type": "number",
+        "default": "64",
+        "required": false,
+        "description": "How far, in px, the field of filings extends past the button's edges."
+      },
+      {
+        "name": "containerClassName",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": "Classes for the wrapper that holds the button and its field."
+      },
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": "Extra classes merged onto the button element."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false,
+        "description": "Disables the button and stops it from pulling the field in."
+      }
+    ],
+    "events": [],
+    "slots": [
+      {
+        "name": "default",
+        "description": "Button label. Defaults to \"Get started\"."
+      }
+    ]
+  },
+  "bell-button": {
+    "props": [
+      {
+        "name": "variant",
+        "type": "'default' | 'icon' | 'compact'",
+        "default": "'default'",
+        "required": false,
+        "description": "`default` shows the label and count, `compact` the label, `icon` the bell alone."
+      },
+      {
+        "name": "subscribed",
+        "type": "boolean",
+        "required": false,
+        "description": "Controlled state."
+      },
+      {
+        "name": "defaultSubscribed",
+        "type": "boolean",
+        "default": "false",
+        "required": false,
+        "description": "Initial state when uncontrolled."
+      },
+      {
+        "name": "count",
+        "type": "number",
+        "default": "1284",
+        "required": false,
+        "description": "Subscribers, not counting this one."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "'Notify me'",
+        "required": false,
+        "description": "Label shown (and announced) while not subscribed."
+      },
+      {
+        "name": "subscribedLabel",
+        "type": "string",
+        "default": "'Subscribed'",
+        "required": false,
+        "description": "Label shown while subscribed."
+      },
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": "Extra classes merged onto the root element."
+      }
+    ],
+    "events": [
+      {
+        "name": "subscribedChange",
+        "payload": "subscribed: boolean",
+        "description": "Called with the new state when the button is toggled."
+      },
+      {
+        "name": "update:subscribed",
+        "payload": "subscribed: boolean",
+        "description": "Same value as `subscribedChange`, for `v-model:subscribed`."
+      }
+    ],
+    "slots": []
+  },
+  "cart-button": {
+    "props": [
+      {
+        "name": "items",
+        "type": "CartItem[]",
+        "default": "DEFAULT_ITEMS",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "defaultQuantities",
+        "type": "Record<string, number>",
+        "default": "{ croissant: 2 }",
+        "required": false,
+        "description": "Starting quantities, by item id."
+      },
+      {
+        "name": "currency",
+        "type": "string",
+        "default": "'$'",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": "Extra classes merged onto the root element."
+      }
+    ],
+    "events": [
+      {
+        "name": "checkout",
+        "payload": "quantities: Record<string, number>",
+        "description": "Called with the quantities by item id when Checkout is pressed."
+      }
+    ],
+    "slots": []
+  },
+  "command-button": {
+    "props": [
+      {
+        "name": "shortcut",
+        "type": "string",
+        "default": "'mod+k'",
+        "required": false,
+        "description": "The shortcut, as `+`-joined parts: `mod` (⌘ on Mac, Ctrl elsewhere), `ctrl`, `alt`, `shift` and one key, e.g. `\"mod+k\"`, `\"shift+n\"`, `\"c\"`."
+      },
+      {
+        "name": "global",
+        "type": "boolean",
+        "default": "true",
+        "required": false,
+        "description": "Listen for the shortcut on the whole page. Shortcuts without `mod`, `ctrl` or `alt` are ignored while typing in a field."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false,
+        "description": "Disables the button; the shortcut does nothing either."
+      },
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": "Extra classes merged onto the root element."
+      }
+    ],
+    "events": [],
+    "slots": [
+      {
+        "name": "default",
+        "description": "Button label. When no default slot is passed it shows \"Search\"; an empty default slot renders no label."
+      }
+    ]
+  },
+  "gradient-button": {
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "default": "'Welcome'",
+        "required": false,
+        "description": "Fallback text when no default slot content is passed."
+      },
+      {
+        "name": "icon",
+        "type": "Component",
+        "required": false,
+        "description": "Optional icon component rendered before the text (e.g. a lucide icon). Use the `icon` slot for rich content."
+      },
+      {
+        "name": "variant",
+        "type": "'orange' | 'emerald' | 'purple'",
+        "default": "'emerald'",
+        "required": false,
+        "description": "Color theme."
+      },
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": "Extra classes merged onto the root element."
+      }
+    ],
+    "events": [],
+    "slots": [
+      {
+        "name": "default",
+        "description": "Button content. Takes precedence over `label`."
+      },
+      {
+        "name": "icon",
+        "description": "Icon rendered before the text. Replaces the `icon` prop."
+      }
+    ]
+  },
   "halftone-background": {
     "props": [
       {
         "name": "class",
         "type": "HTMLAttributes['class']",
         "required": false,
-        "description": ""
+        "description": "Extra classes merged onto the root element."
       },
       {
         "name": "src",
@@ -127,7 +351,7 @@
         "type": "'red' | 'green' | 'blue' | 'orange' | 'grey'",
         "default": "'red'",
         "required": false,
-        "description": ""
+        "description": "Colour and default wording: red (delete), green (archive), blue (send), orange (sign out) or grey (block)."
       },
       {
         "name": "holdDuration",
@@ -160,20 +384,20 @@
         "name": "disabled",
         "type": "boolean",
         "required": false,
-        "description": ""
+        "description": "Disables the button; holding does nothing."
       },
       {
         "name": "type",
         "type": "'button' | 'submit' | 'reset'",
         "default": "'button'",
         "required": false,
-        "description": ""
+        "description": "Native `type` of the button element."
       },
       {
         "name": "class",
         "type": "HTMLAttributes['class']",
         "required": false,
-        "description": ""
+        "description": "Extra classes merged onto the root element."
       }
     ],
     "events": [
@@ -189,11 +413,11 @@
       },
       {
         "name": "holding",
-        "description": ""
+        "description": "Label while holding. Replaces `holdingLabel`."
       },
       {
         "name": "complete",
-        "description": ""
+        "description": "Label once the hold completes. Replaces `completeLabel`."
       }
     ]
   },
@@ -217,7 +441,7 @@
         "type": "string",
         "default": "'What would make this better?'",
         "required": false,
-        "description": ""
+        "description": "Placeholder of the message textarea."
       },
       {
         "name": "sentLabel",
@@ -251,14 +475,14 @@
         "name": "class",
         "type": "HTMLAttributes['class']",
         "required": false,
-        "description": ""
+        "description": "Extra classes merged onto the root element."
       }
     ],
     "events": [],
     "slots": [
       {
         "name": "icon",
-        "description": ""
+        "description": "Icon before the label, on the button and in the open panel. Replaces the `icon` text and the default chat icon."
       }
     ]
   },
@@ -288,7 +512,7 @@
         "name": "class",
         "type": "HTMLAttributes['class']",
         "required": false,
-        "description": ""
+        "description": "Extra classes merged onto the root element."
       }
     ],
     "events": [],
@@ -307,7 +531,7 @@
         "name": "class",
         "type": "HTMLAttributes['class']",
         "required": false,
-        "description": ""
+        "description": "Extra classes merged onto the root element."
       }
     ],
     "events": [
@@ -325,6 +549,317 @@
       }
     ]
   },
+  "particle-button": {
+    "props": [
+      {
+        "name": "variant",
+        "type": "'link' | 'default' | 'destructive' | 'outline' | 'secondary' | …",
+        "required": false,
+        "description": "Button style, from the shadcn-vue `buttonVariants`."
+      },
+      {
+        "name": "size",
+        "type": "'default' | 'icon' | 'sm' | 'lg' | null",
+        "required": false,
+        "description": "Button size, from the shadcn-vue `buttonVariants`."
+      },
+      {
+        "name": "onClick",
+        "type": "(event: MouseEvent) => unknown",
+        "required": false,
+        "description": "Return a promise to show the pending state until it settles. A rejected promise shows the error state. A plain click goes straight to success."
+      },
+      {
+        "name": "status",
+        "type": "'idle' | 'pending' | 'success' | 'error'",
+        "required": false,
+        "description": "Controlled status. Without it the button tracks `onClick` itself."
+      },
+      {
+        "name": "successDuration",
+        "type": "number",
+        "default": "1600",
+        "required": false,
+        "description": "How long (ms) the success state shows before going back to idle."
+      },
+      {
+        "name": "errorDuration",
+        "type": "number",
+        "default": "3200",
+        "required": false,
+        "description": "How long (ms) the error state shows. Longer than success, so it can be read."
+      },
+      {
+        "name": "pendingLabel",
+        "type": "string",
+        "default": "'Saving'",
+        "required": false,
+        "description": "Label while pending. Use the `pending` slot for rich content."
+      },
+      {
+        "name": "successLabel",
+        "type": "string",
+        "default": "'Saved'",
+        "required": false,
+        "description": "Label on success. Use the `success` slot for rich content."
+      },
+      {
+        "name": "errorLabel",
+        "type": "string",
+        "default": "'Try again'",
+        "required": false,
+        "description": "Label on error. Use the `error` slot for rich content."
+      },
+      {
+        "name": "icon",
+        "type": "Component",
+        "required": false,
+        "description": "Icon component (e.g. from `@lucide/vue`) rendered after the idle label. Use the `icon` slot for anything richer."
+      },
+      {
+        "name": "particles",
+        "type": "boolean",
+        "default": "true",
+        "required": false,
+        "description": "Fire the particle burst on success."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false,
+        "description": "Disables the button."
+      },
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": "Extra classes merged onto the button element."
+      }
+    ],
+    "events": [
+      {
+        "name": "success",
+        "description": "Fires when the action succeeds, alongside the burst."
+      },
+      {
+        "name": "error",
+        "payload": "error: unknown",
+        "description": "Fires with the rejection reason when the action fails."
+      }
+    ],
+    "slots": [
+      {
+        "name": "default",
+        "description": "Idle label. Defaults to \"Save changes\"."
+      },
+      {
+        "name": "pending",
+        "description": "Content while pending, after the spinner. Replaces `pendingLabel`."
+      },
+      {
+        "name": "success",
+        "description": "Content on success, after the check. Replaces `successLabel`."
+      },
+      {
+        "name": "error",
+        "description": "Content on error, after the alert icon. Replaces `errorLabel`."
+      },
+      {
+        "name": "icon",
+        "description": "Icon rendered after the idle label. Replaces `icon`."
+      }
+    ]
+  },
+  "pull-cord": {
+    "props": [
+      {
+        "name": "checked",
+        "type": "boolean",
+        "required": false,
+        "description": "Controlled state."
+      },
+      {
+        "name": "defaultChecked",
+        "type": "boolean",
+        "default": "true",
+        "required": false,
+        "description": "Initial state when uncontrolled."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "'Desk lamp'",
+        "required": false,
+        "description": "Accessible name of the switch."
+      },
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": "Extra classes merged onto the root element."
+      }
+    ],
+    "events": [
+      {
+        "name": "checkedChange",
+        "payload": "checked: boolean",
+        "description": "Called with the new state when the switch is toggled."
+      },
+      {
+        "name": "update:checked",
+        "payload": "checked: boolean",
+        "description": "Same value as `checkedChange`, for `v-model:checked`."
+      }
+    ],
+    "slots": []
+  },
+  "save-button": {
+    "props": [
+      {
+        "name": "collections",
+        "type": "SaveCollection[]",
+        "default": "defaultCollections()",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "defaultCollection",
+        "type": "string",
+        "required": false,
+        "description": "Where a tap saves to, by id. Defaults to the first collection."
+      },
+      {
+        "name": "defaultSaved",
+        "type": "boolean",
+        "default": "false",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": "Extra classes merged onto the root element."
+      }
+    ],
+    "events": [
+      {
+        "name": "save",
+        "payload": "collectionId: string",
+        "description": "Called with the collection id when the item is saved."
+      },
+      {
+        "name": "move",
+        "payload": "collectionId: string",
+        "description": "Called with the collection id when the item is moved to another collection."
+      },
+      {
+        "name": "remove",
+        "description": "Called when the item is removed from saved."
+      }
+    ],
+    "slots": []
+  },
+  "slide-text-button": {
+    "props": [
+      {
+        "name": "text",
+        "type": "string",
+        "default": "'Browse Components'",
+        "required": false,
+        "description": "Label shown at rest."
+      },
+      {
+        "name": "hoverText",
+        "type": "string",
+        "required": false,
+        "description": "Label that slides in on hover or focus. Defaults to `text`."
+      },
+      {
+        "name": "href",
+        "type": "string",
+        "default": "'/docs'",
+        "required": false,
+        "description": "Link destination."
+      },
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": "Extra classes merged onto the link element."
+      },
+      {
+        "name": "variant",
+        "type": "'default' | 'ghost'",
+        "default": "'default'",
+        "required": false,
+        "description": "Visual style."
+      },
+      {
+        "name": "animateIn",
+        "type": "boolean",
+        "default": "true",
+        "required": false,
+        "description": "Fades and slides the button in when it mounts."
+      }
+    ],
+    "events": [],
+    "slots": []
+  },
+  "slide-to-confirm": {
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "default": "'Slide to pay $48.00'",
+        "required": false,
+        "description": "What sliding does, e.g. \"Slide to pay $48.00\"."
+      },
+      {
+        "name": "confirmingLabel",
+        "type": "string",
+        "default": "'Paying'",
+        "required": false,
+        "description": "Read out while `onConfirm` runs."
+      },
+      {
+        "name": "doneLabel",
+        "type": "string",
+        "default": "'Paid'",
+        "required": false,
+        "description": "Shown once it's done, e.g. \"Paid\"."
+      },
+      {
+        "name": "onConfirm",
+        "type": "() => unknown",
+        "default": "new Promise(resolve => setTimeout(resolve, 1200))",
+        "required": false,
+        "description": "The real work. Return a promise to keep the spinner up until it settles; a rejected promise sends the thumb back to the start."
+      },
+      {
+        "name": "resetAfter",
+        "type": "number | null",
+        "default": "2600",
+        "required": false,
+        "description": "Go back to the start this many ms after it's done. `null` stays done."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "required": false,
+        "description": "Disables sliding."
+      },
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": "Extra classes merged onto the root element."
+      }
+    ],
+    "events": [],
+    "slots": []
+  },
   "smooth-drawer": {
     "props": [
       {
@@ -332,7 +867,7 @@
         "type": "string",
         "default": "'Order summary'",
         "required": false,
-        "description": ""
+        "description": "Heading of the sheet."
       },
       {
         "name": "description",
@@ -345,7 +880,7 @@
         "type": "OrderItem[]",
         "default": "DEFAULT_ITEMS",
         "required": false,
-        "description": ""
+        "description": "Order lines listed in the sheet and summed into the subtotal."
       },
       {
         "name": "taxRate",
@@ -366,34 +901,34 @@
         "type": "string",
         "default": "'Review order'",
         "required": false,
-        "description": ""
+        "description": "Label of the button that opens the sheet."
       },
       {
         "name": "confirmLabel",
         "type": "string",
         "default": "'Pay'",
         "required": false,
-        "description": ""
+        "description": "Label of the button that confirms the order."
       },
       {
         "name": "defaultOpen",
         "type": "boolean",
         "default": "false",
         "required": false,
-        "description": ""
+        "description": "Whether the sheet starts open when `open` is not bound."
       },
       {
         "name": "open",
         "type": "boolean",
         "required": false,
-        "description": ""
+        "description": "Whether the sheet is open (`v-model:open`). Leave unbound to let the sheet manage it."
       }
     ],
     "events": [
       {
         "name": "update:open",
         "payload": "value: boolean",
-        "description": ""
+        "description": "Whether the sheet is open (`v-model:open`). Leave unbound to let the sheet manage it."
       },
       {
         "name": "confirm",
@@ -401,6 +936,237 @@
         "description": "Called with the final breakdown; the sheet closes afterwards."
       }
     ],
+    "slots": []
+  },
+  "switch-button": {
+    "props": [
+      {
+        "name": "size",
+        "type": "'default' | 'sm' | 'lg'",
+        "default": "'default'",
+        "required": false,
+        "description": "Button size."
+      },
+      {
+        "name": "showLabel",
+        "type": "boolean",
+        "default": "true",
+        "required": false,
+        "description": "Shows \"Light\" or \"Dark\" next to the icon."
+      },
+      {
+        "name": "theme",
+        "type": "'light' | 'dark'",
+        "required": false,
+        "description": "The applied theme, when a theme provider owns it. Pair it with `themeChange`. Without it the button toggles the `dark` class on <html> itself."
+      },
+      {
+        "name": "reveal",
+        "type": "boolean",
+        "default": "true",
+        "required": false,
+        "description": "Spreads the new theme from the button as a circle. `false` switches instantly."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false,
+        "description": "Disables the button."
+      },
+      {
+        "name": "type",
+        "type": "'button' | 'submit' | 'reset'",
+        "default": "'button'",
+        "required": false,
+        "description": "Native `type` of the button element."
+      },
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": "Extra classes merged onto the root element."
+      }
+    ],
+    "events": [
+      {
+        "name": "themeChange",
+        "payload": "theme: Theme",
+        "description": "Called with the theme to switch to."
+      },
+      {
+        "name": "click",
+        "payload": "event: MouseEvent",
+        "description": "Native click. Call `preventDefault()` on the event to keep the theme as it is."
+      }
+    ],
+    "slots": []
+  },
+  "tear-button": {
+    "props": [
+      {
+        "name": "tone",
+        "type": "'default' | 'muted' | 'danger'",
+        "default": "'default'",
+        "required": false,
+        "description": "Paper colour."
+      },
+      {
+        "name": "resetAfter",
+        "type": "number",
+        "default": "2400",
+        "required": false,
+        "description": "Print a fresh stub this many ms after confirming. Off when 0."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "'Delete workspace'",
+        "required": false,
+        "description": "Title shown on the ticket before it is torn."
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "default": "'Tear off the stub to confirm'",
+        "required": false,
+        "description": "Second line shown under the title before it is torn."
+      },
+      {
+        "name": "stubLabel",
+        "type": "string",
+        "default": "'Tear'",
+        "required": false,
+        "description": "Text under the arrow on the stub."
+      },
+      {
+        "name": "confirmedLabel",
+        "type": "string",
+        "default": "'Workspace deleted'",
+        "required": false,
+        "description": "Title shown once the stub has come away."
+      },
+      {
+        "name": "confirmedDescription",
+        "type": "string",
+        "default": "'Kept in trash for 30 days'",
+        "required": false,
+        "description": "Second line shown once the stub has come away."
+      },
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": "Extra classes merged onto the root element."
+      }
+    ],
+    "events": [
+      {
+        "name": "confirm",
+        "description": "Called once the stub comes away."
+      }
+    ],
+    "slots": [
+      {
+        "name": "icon",
+        "description": "Icon shown in the round chip until the stub is torn. Without this slot a trash can is shown; passing the slot empty (`<template #icon />`) shows no icon."
+      }
+    ]
+  },
+  "undo-button": {
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "default": "'Archive'",
+        "required": false,
+        "description": "What the button does, e.g. \"Archive\"."
+      },
+      {
+        "name": "doneLabel",
+        "type": "string",
+        "default": "'Archived'",
+        "required": false,
+        "description": "The same action in the past tense, e.g. \"Archived\"."
+      },
+      {
+        "name": "icon",
+        "type": "Component",
+        "default": "Archive",
+        "required": false,
+        "description": "Icon component shown before the label while idle."
+      },
+      {
+        "name": "duration",
+        "type": "number",
+        "default": "5000",
+        "required": false,
+        "description": "How long the action can be undone, in ms."
+      },
+      {
+        "name": "resetAfter",
+        "type": "number | null",
+        "default": "2400",
+        "required": false,
+        "description": "After the action commits, go back to the start after this many ms. Pass `null` to stay on the done state."
+      },
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": "Extra classes merged onto the button."
+      }
+    ],
+    "events": [
+      {
+        "name": "action",
+        "description": "Called when the button is pressed and the undo window opens."
+      },
+      {
+        "name": "commit",
+        "description": "Called when the window closes without an undo: do the real work here."
+      },
+      {
+        "name": "undo",
+        "description": "Called when the action is taken back."
+      }
+    ],
+    "slots": []
+  },
+  "v0-button": {
+    "props": [
+      {
+        "name": "name",
+        "type": "string",
+        "default": "'liquid-glass-card'",
+        "required": false,
+        "description": "Registry item name. Used to build the default `url`."
+      },
+      {
+        "name": "url",
+        "type": "string",
+        "required": false,
+        "description": "Registry item JSON to open in v0. Defaults to the KokonutUI entry for `name`."
+      },
+      {
+        "name": "variant",
+        "type": "'link' | 'default' | 'destructive' | 'outline' | 'secondary' | …",
+        "required": false,
+        "description": "Button style, from the shadcn-vue `buttonVariants`."
+      },
+      {
+        "name": "size",
+        "type": "'default' | 'icon' | 'sm' | 'lg' | null",
+        "required": false,
+        "description": "Button size, from the shadcn-vue `buttonVariants`."
+      },
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": "Extra classes merged onto the link element."
+      }
+    ],
+    "events": [],
     "slots": []
   }
 }

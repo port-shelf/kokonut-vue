@@ -5,7 +5,8 @@
 /* registry 里的组件源码不在 apps/docs 下，要显式告诉 Tailwind 去扫描。 */
 @source '../../../../registry';
 
-@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+/* 和 shadcn-vue、上游文档站一样，暗色用 <html> 上的 dark 类（组件里也可能直接切这个类，比如 switch-button）。 */
+@custom-variant dark (&:where(.dark, .dark *));
 
 /* ---------- shadcn-vue 主题变量（neutral）：组件依赖的 shadcn-vue 基础组件和 bg-background 这类工具类要用 ---------- */
 
@@ -28,10 +29,10 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
+  /* 圆角刻度照上游文档站（app/globals.css）：lg = --radius，md、sm 各减 2px、4px；xl 及以上用 Tailwind 默认值。 */
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
 }
 
 :root {
@@ -53,10 +54,10 @@
   --border: oklch(0.922 0 0);
   --input: oklch(0.922 0 0);
   --ring: oklch(0.708 0 0);
-  --radius: 0.625rem;
+  --radius: 0.5rem;
 }
 
-:root[data-theme='dark'] {
+:root.dark {
   --background: oklch(0.145 0 0);
   --foreground: oklch(0.985 0 0);
   --card: oklch(0.205 0 0);
@@ -95,6 +96,12 @@
   :where(.header, .sidebar, .main, .rail, .page, .footer, .redirect):focus-visible { outline: 2px solid var(--kv-focus); outline-offset: 2px; border-radius: 4px; }
 }
 
+/*
+ * 上游文档站全局有一条不分层的 `button { outline: none; cursor: pointer; }`，所以上游演示里的按钮永远没有 outline。
+ * 演示区和 Teleport 到 body 的浮层（body 下除 #app 外的元素）照样处理；文档站自己的按钮不受影响。
+ */
+:where(.stage, .spot-stage, body > :not(#app)) button { outline: none; cursor: pointer; }
+
 /* 下面全部放在 components 层：组件演示里的 Tailwind 工具类（utilities 层）总能覆盖这些全局样式。 */
 @layer components {
 /* kokonut-vue 文档站样式。视觉跟随上游 kokonutui.com（效果图见 docs/previews/，2026-11-19 评审通过）：
@@ -130,7 +137,7 @@
   color-scheme: light;
 }
 
-:root[data-theme='dark'] {
+:root.dark {
   --kv-bg: #000;
   --kv-fg: #ededed;
   --kv-muted: #a1a1a1;
@@ -169,7 +176,7 @@ body {
 }
 
 ::selection { background: rgb(21 133 42 / 0.2); }
-:root[data-theme='dark'] ::selection { background: rgb(76 199 100 / 0.3); }
+:root.dark ::selection { background: rgb(76 199 100 / 0.3); }
 
 
 
@@ -619,9 +626,11 @@ pre.block .bin { color: var(--kv-code); }
 :where(.header, .sidebar, .main, .rail, .page, .footer, .redirect) :where(p, .lede, .pitch):not(:where(.stage *, .spot-stage *)) { text-wrap: pretty; }
 :lang(ja) :where(.header, .sidebar, .main, .rail, .page, .footer, .redirect) :where(h1, h2, h3, p):not(:where(.stage *, .spot-stage *)) { word-break: auto-phrase; }
 
-/* 文档站自己的界面用 15px / 1.6；演示区恢复成用户项目的默认值（16px / 1.5），保证和上游对比时环境一致。 */
+/* 文档站自己的界面用 15px / 1.6；演示区用上游演示框的环境（见下），保证和上游对比时一致。 */
 .header, .layout, .page, .footer, .redirect { font-size: 15px; line-height: 1.6; }
-.stage, .spot-stage { font-size: 16px; line-height: 1.5; }
+/* 上游的演示框放在 .prose 容器里，继承的是绝对行高 28px（1.75rem）：没写 leading 的文字不论字号都是 28px 行高。
+   Teleport 到 body 的浮层在 .prose 外面，继承 body 的 1.5，和上游一致。 */
+.stage, .spot-stage { font-size: 16px; line-height: 1.75rem; }
 }
 
 /* 属性、事件、插槽表：说明文字固定英文，类型和默认值等宽，窄屏时表格自己横向滚动。 */

@@ -1,17 +1,23 @@
 // @vitest-environment node
-// 上游配色对比度不够时，我们按 WCAG AA 做最小调整并记在 a11y-adjustments.json（用户 2026-11-19 确认的做法）。
-// 这里保证记录和代码一致：记录的条目、文件存在，改后的类确实在源码里，改后的对比度达标。
+// 上游本身有真实的无障碍问题时，我们按 WCAG AA 做最小调整并记在 a11y-adjustments.json（用户 2026-11-19 确认的做法）。
+// 两类：配色对比度（kind 省略或 "contrast"），以及可访问名称等 ARIA 问题（kind: "aria"，写明 axe 规则和原因）。
+// 这里保证记录和代码一致：记录的条目、文件存在，改后的写法确实在源码里；对比度类的改后对比度要达标。
 import { existsSync, readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import adjustments from './a11y-adjustments.json'
 import registry from './registry.json'
 
 interface Adjustment {
+  kind?: 'contrast' | 'aria'
   where: string
   file: string
   upstream: string
   ours: string
-  contrast: Record<'light' | 'dark', { background: string, before: number, after: number }>
+  /** kind 为 contrast 时必填。 */
+  contrast?: Record<'light' | 'dark', { background: string, before: number, after: number }>
+  /** kind 为 aria 时必填：axe 规则 id 和原因。 */
+  rule?: string
+  reason?: string
   checkedAt: string
 }
 
@@ -28,7 +34,12 @@ describe('a11y 调整记录', () => {
     expect(readFileSync(url, 'utf8')).toContain(item.ours)
     expect(item.upstream).not.toBe(item.ours)
     expect(item.checkedAt).toMatch(/^\d{4}-\d{2}-\d{2}$/)
+    if (item.kind === 'aria') {
+      expect(item.rule, 'aria 类要写 axe 规则 id').toMatch(/^[a-z-]+$/)
+      expect(item.reason?.trim(), 'aria 类要写原因').toBeTruthy()
+      return
+    }
     for (const scheme of ['light', 'dark'] as const)
-      expect(item.contrast[scheme].after, `${scheme} 调整后仍低于 4.5:1`).toBeGreaterThanOrEqual(4.5)
+      expect(item.contrast?.[scheme].after, `${scheme} 调整后仍低于 4.5:1`).toBeGreaterThanOrEqual(4.5)
   })
 })
