@@ -1,0 +1,62 @@
+{
+  "ai-prompt": {
+    "upstreamPath": "components/kokonutui/ai-prompt.tsx",
+    "upstreamBlob": "816e156fcfbd28b24aa3cfb9a9f1d410a0d6f08e",
+    "status": "ported"
+  },
+  "halftone-background": {
+    "upstreamPath": "components/kokonutui/halftone-background.tsx",
+    "upstreamBlob": "5a196b19ef804a1480bbe99af2f40670f4233adc",
+    "status": "ported"
+  },
+  "hold-button": {
+    "upstreamPath": "components/kokonutui/hold-button.tsx",
+    "upstreamBlob": "aa27ee1aea10b3caf0af92d5186806e0a9df9af3",
+    "status": "ported"
+  },
+  "morph-popover": {
+    "upstreamPath": "components/kokonutui/morph-popover.tsx",
+    "upstreamBlob": "b7e52e7869776fa6ac2835e06a2849c052b23cbf",
+    "status": "ported"
+  },
+  "morphic-navbar": {
+    "upstreamPath": "components/kokonutui/morphic-navbar.tsx",
+    "upstreamBlob": "b12abd62ec2b329f739f40bb584e383a035dac46",
+    "status": "ported"
+  },
+  "notification-stack": {
+    "upstreamPath": "components/kokonutui/notification-stack.tsx",
+    "upstreamBlob": "8fcad5aa16e04b503cf1b0e28fa4fa1bb9a508c6",
+    "status": "ported"
+  },
+  "smooth-drawer": {
+    "upstreamPath": "components/kokonutui/smooth-drawer.tsx",
+    "upstreamBlob": "2fe4106a39f47c8c9c32ba8c64e686e469ba34fa",
+    "status": "ported"
+  },
+  "use-auto-resize-textarea": {
+    "upstreamPath": "hooks/use-auto-resize-textarea.ts",
+    "upstreamBlob": "e766ba39d18ec1c354ad9185385b3b3396e5fc52",
+    "status": "ported"
+  },
+  "use-click-outside": {
+    "upstreamPath": "hooks/use-click-outside.ts",
+    "upstreamBlob": "46e9c4b8c6f6712ac9b51b0e4c7822b052d1c06a",
+    "status": "ported"
+  },
+  "use-copy-to-clipboard": {
+    "upstreamPath": "hooks/use-copy-to-clipboard.ts",
+    "upstreamBlob": "56059e8c59c349a11a97c6c16b4ef47a11243392",
+    "status": "ported"
+  },
+  "use-mobile": {
+    "upstreamPath": "hooks/use-mobile.ts",
+    "upstreamBlob": "6c79753ee8c57ab6e0cbea70356771f77892b0b8",
+    "status": "ported"
+  },
+  "utils": {
+    "upstreamPath": "lib/utils.ts",
+    "upstreamBlob": "365058cebd7d2bdb327ca1c081b16e4937e11050",
+    "status": "ported"
+  }
+}

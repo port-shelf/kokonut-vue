@@ -1,0 +1,28 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "paths": {
+      "@/registry/kokonut-vue/ui/*": [
+        "./apps/docs/src/vendor/ui/*"
+      ],
+      "@/registry/kokonut-vue/*": [
+        "./registry/*"
+      ],
+      "@/lib/utils": [
+        "./registry/lib/utils.ts"
+      ]
+    },
+    "types": [
+      "node",
+      "vite/client"
+    ]
+  },
+  "include": [
+    "*.config.ts",
+    "registry/**/*.ts",
+    "registry/**/*.vue",
+    "scripts/**/*.ts",
+    "tests/**/*.ts",
+    "tests/**/*.vue"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "title": "Wind",
+  "description": "Streamlines that part around the cursor, swirl in its wake and scatter on click, built with React and Canvas.",
+  "keywords": [
+    "wind",
+    "flow field",
+    "streamlines",
+    "particles",
+    "fluid",
+    "hero backdrop",
+    "canvas"
+  ],
+  "icon": "Wind"
+}

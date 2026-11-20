@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hold Button · kokonut-vue（效果图）</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="shared.css">
+  <style>
+    .layout {
+      display: grid;
+      grid-template-columns: var(--sidebar-w) minmax(0, 1fr) var(--rail-w);
+      min-height: calc(100vh - var(--header-h));
+    }
+
+    /* 侧边栏 */
+    .sidebar {
+      position: sticky;
+      top: var(--header-h);
+      height: calc(100vh - var(--header-h));
+      overflow-y: auto;
+      border-right: 1px solid var(--line);
+      padding: 12px 10px 24px;
+      font-size: 13.5px;
+    }
+    .side-links { display: grid; gap: 1px; padding-bottom: 10px; margin-bottom: 8px; border-bottom: 1px solid var(--line); }
+    .side-links a { padding: 5px 10px; border-radius: 6px; color: var(--muted); }
+    .side-links a:hover { background: var(--hover); color: var(--fg); text-decoration: none; }
+    .group summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 500;
+    }
+    .group summary::-webkit-details-marker { display: none; }
+    .group summary:hover { background: var(--hover); }
+    .group summary .count { margin-left: auto; font-family: var(--mono); font-size: 11px; color: var(--faint); }
+    .group summary svg { width: 14px; height: 14px; color: var(--faint); transition: transform 150ms ease-out; }
+    .group[open] summary svg { transform: rotate(90deg); }
+    .group ul { list-style: none; margin: 2px 0 6px; padding: 0; display: grid; gap: 1px; }
+    .group li a {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      color: var(--muted);
+    }
+    .group li a .code-tag { color: var(--faint); font-size: 11px; width: 38px; flex: none; }
+    .group li a:hover { background: var(--hover); color: var(--fg); text-decoration: none; }
+    .group li a[aria-current='page'] { background: var(--active); color: var(--fg); font-weight: 500; }
+    .group li a[aria-current='page'] .code-tag { color: var(--code); }
+
+    /* 正文 */
+    .main { padding: 28px 40px 0; min-width: 0; }
+    .doc { max-width: 760px; margin: 0 auto; }
+    .crumb { display: flex; gap: 10px; align-items: center; font-family: var(--mono); font-size: 11.5px; color: var(--faint); }
+    .crumb a:hover { color: var(--fg); }
+    h1 { margin: 6px 0 4px; font-size: 32px; line-height: 1.15; font-weight: 600; letter-spacing: -0.03em; }
+    .lede { margin: 0 0 18px; color: var(--muted); font-size: 15.5px; max-width: 62ch; }
+
+    .preview { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+    .preview-bar { display: flex; align-items: center; height: 40px; border-bottom: 1px solid var(--line); padding: 0 6px; gap: 2px; }
+    .preview-bar [role='tab'] { height: 28px; padding: 0 10px; border-radius: 6px; font-size: 13px; color: var(--muted); }
+    .preview-bar [role='tab'][aria-selected='true'] { color: var(--fg); background: var(--active); font-weight: 500; }
+    .preview-bar .spacer { flex: 1; }
+    .preview-bar .icon-btn { height: 28px; font-size: 12.5px; }
+    .stage {
+      height: 300px;
+      display: grid;
+      place-items: center;
+      background-color: var(--bg);
+      background-image: radial-gradient(var(--line) 1px, transparent 1px);
+      background-size: 16px 16px;
+      background-position: 8px 8px;
+    }
+    .code-pane { display: none; height: 300px; overflow: auto; margin: 0; padding: 14px 16px; font-family: var(--mono); font-size: 12.5px; line-height: 1.65; background: var(--card); }
+    .preview[data-tab='code'] .stage { display: none; }
+    .preview[data-tab='code'] .code-pane { display: block; }
+    .k { color: var(--syn-key); } .s { color: var(--syn-str); } .t { color: var(--syn-tag); } .a { color: var(--syn-attr); } .c { color: var(--syn-com); }
+
+    .install-row { margin-top: 12px; }
+
+    .section { margin-top: 44px; }
+    .section h2 { font-size: 21px; letter-spacing: -0.02em; font-weight: 600; margin: 0 0 10px; scroll-margin-top: 72px; }
+    .section p { margin: 0 0 12px; max-width: 68ch; }
+    .section code.inline { font-family: var(--mono); font-size: 12.5px; padding: 1px 5px; border: 1px solid var(--line); border-radius: 5px; background: var(--card); }
+    pre.block { margin: 0 0 14px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); font-family: var(--mono); font-size: 12.5px; line-height: 1.65; overflow-x: auto; }
+
+    .props { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .props th { text-align: left; font-weight: 500; font-size: 12.5px; color: var(--faint); padding: 0 12px 8px 0; border-bottom: 1px solid var(--line); }
+    .props td { padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+    .props td:first-child { font-family: var(--mono); font-size: 12.5px; white-space: nowrap; }
+    .props .type { font-family: var(--mono); font-size: 12px; color: var(--syn-attr); white-space: nowrap; }
+    .props .def { font-family: var(--mono); font-size: 12px; color: var(--muted); white-space: nowrap; }
+    .props td:last-child { color: var(--muted); }
+
+    .deps td:nth-child(2) { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+
+    .pager { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 48px 0 40px; }
+    .pager a { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; display: grid; gap: 2px; }
+    .pager a:hover { background: var(--hover); text-decoration: none; }
+    .pager a:last-child { text-align: right; }
+    .pager small { font-size: 12.5px; color: var(--muted); }
+    .pager span { font-weight: 500; }
+
+    /* 右侧 */
+    .rail { position: sticky; top: var(--header-h); height: calc(100vh - var(--header-h)); padding: 28px 20px 24px 8px; font-size: 13px; }
+    .rail h3 { margin: 0 0 8px; font-size: 12.5px; font-weight: 500; color: var(--faint); }
+    .rail ol { list-style: none; margin: 0 0 24px; padding: 0; display: grid; gap: 6px; }
+    .rail ol a { color: var(--muted); }
+    .rail ol a[aria-current='true'] { color: var(--fg); }
+    .upstream { display: grid; gap: 4px; padding: 12px; border: 1px solid var(--line); border-radius: 10px; color: var(--muted); }
+    .upstream strong { color: var(--fg); font-weight: 500; }
+    .upstream a { display: inline-flex; align-items: center; gap: 4px; color: var(--fg); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line); }
+
+    @media (max-width: 1180px) {
+      .layout { grid-template-columns: var(--sidebar-w) minmax(0, 1fr); }
+      .rail { display: none; }
+    }
+    @media (max-width: 820px) {
+      .layout { grid-template-columns: minmax(0, 1fr); }
+      .sidebar { display: none; }
+      .main { padding: 20px 16px 0; }
+      .nav, .unofficial, .search-pill { display: none; }
+      .cmd-tabs button { padding: 0 8px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <a class="wordmark" href="home.html"><span class="wordmark-dot" aria-hidden="true"></span>kokonut-vue</a>
+    <span class="unofficial" title="kokonut-vue 是社区维护的非官方移植，与 Kokonut UI 没有隶属关系">非官方 Vue 移植</span>
+    <nav class="nav" aria-label="主导航">
+      <a href="#" aria-current="page">组件</a>
+      <a href="#">安装</a>
+      <a href="https://github.com/kokonut-vue/kokonut-vue">GitHub</a>
+    </nav>
+    <div class="header-end">
+      <label class="search-pill">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input data-search type="search" placeholder="搜索组件" aria-label="搜索组件">
+        <kbd>⌘K</kbd>
+      </label>
+      <details class="lang">
+        <summary class="icon-btn" aria-label="切换语言">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+          中文
+        </summary>
+        <div class="lang-menu" role="menu">
+          <a href="#" role="menuitem">English</a>
+          <a href="#" role="menuitem" aria-current="true">简体中文</a>
+          <a href="#" role="menuitem">日本語</a>
+          <a href="#" role="menuitem">한국어</a>
+        </div>
+      </details>
+      <button class="icon-btn" data-theme-toggle type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+        <span data-theme-label>系统</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" aria-label="组件目录">
+      <nav class="side-links">
+        <a href="#">介绍</a>
+        <a href="#">安装与配置</a>
+      </nav>
+      <div id="groups"></div>
+    </aside>
+
+    <main class="main">
+      <article class="doc">
+        <div class="crumb"><span class="code-tag">BT-05</span><a href="#">按钮</a></div>
+        <h1>Hold Button</h1>
+        <p class="lede">按住才确认：填充跟着按压进度走，提前松手会按进度退回，按满后画出一个对勾。</p>
+
+        <div class="preview" data-tab="preview">
+          <div class="preview-bar" role="tablist" aria-label="演示和代码">
+            <button role="tab" aria-selected="true" data-view="preview" type="button">演示</button>
+            <button role="tab" aria-selected="false" data-view="code" type="button">代码</button>
+            <span class="spacer"></span>
+            <button class="icon-btn" type="button" aria-label="重新播放演示">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+            </button>
+            <button class="icon-btn" type="button" data-copy="#source" aria-label="复制源码">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="14" height="14" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>复制源码</span>
+            </button>
+          </div>
+          <div class="stage">
+            <div class="hb-stack">
+              <button class="hb" type="button" data-done="Deleted"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/></svg><span>Hold to delete</span></button>
+              <button class="hb green" type="button" data-done="Archived"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="2" y="3" width="20" height="5" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8M10 12h4"/></svg><span>Hold to archive</span></button>
+              <button class="hb grey" type="button" data-done="Blocked"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m5.7 5.7 12.6 12.6"/></svg><span>Hold to block</span></button>
+            </div>
+          </div>
+          <!-- 示意代码：T5 里换成 registry/components/kokonut-vue/HoldButton/HoldButton.vue 的真实源码。 -->
+          <pre class="code-pane" id="source"><span class="c">&lt;!-- components/kokonut-vue/HoldButton/HoldButton.vue（示意） --&gt;</span>
+<span class="t">&lt;script</span> <span class="a">setup</span> <span class="a">lang</span>=<span class="s">"ts"</span><span class="t">&gt;</span>
+<span class="k">import</span> { animate, motion, useMotionValue } <span class="k">from</span> <span class="s">'motion-v'</span>
+<span class="k">import</span> { Trash2 } <span class="k">from</span> <span class="s">'@lucide/vue'</span>
+<span class="k">import</span> { cn } <span class="k">from</span> <span class="s">'@/lib/utils'</span>
+
+<span class="k">const</span> props = withDefaults(defineProps&lt;{
+  variant?: <span class="s">'red'</span> | <span class="s">'green'</span> | <span class="s">'blue'</span> | <span class="s">'orange'</span> | <span class="s">'grey'</span>
+  holdDuration?: number
+  resetAfter?: number
+}&gt;(), { variant: <span class="s">'red'</span>, holdDuration: 1200, resetAfter: 1800 })
+
+<span class="k">const</span> emit = defineEmits&lt;{ holdComplete: [] }&gt;()
+<span class="k">const</span> progress = useMotionValue(0)
+<span class="c">// …</span>
+<span class="t">&lt;/script&gt;</span>
+
+<span class="t">&lt;template&gt;</span>
+  <span class="t">&lt;button</span> <span class="a">:class</span>=<span class="s">"cn(holdButtonVariants({ variant }), $attrs.class)"</span><span class="t">&gt;</span>
+    <span class="t">&lt;motion.span</span> <span class="a">:style</span>=<span class="s">"{ scaleX: progress }"</span> <span class="t">/&gt;</span>
+    <span class="t">&lt;slot&gt;</span>{{ label }}<span class="t">&lt;/slot&gt;</span>
+  <span class="t">&lt;/button&gt;</span>
+<span class="t">&lt;/template&gt;</span></pre>
+        </div>
+
+        <div class="cmd stacked install-row">
+          <div class="cmd-head">
+            <div class="cmd-tabs" role="tablist" aria-label="包管理器">
+            <button role="tab" data-pm="pnpm" aria-selected="true" type="button">pnpm</button>
+            <button role="tab" data-pm="npm" aria-selected="false" type="button">npm</button>
+            <button role="tab" data-pm="yarn" aria-selected="false" type="button">yarn</button>
+            <button role="tab" data-pm="bun" aria-selected="false" type="button">bun</button>
+          </div>
+            <button class="copy" type="button" data-copy="#cmd-top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="14" height="14" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>复制</span></button>
+          </div>
+          <div class="cmd-line" id="cmd-top" data-pm-cmd><span class="bin">pnpm dlx</span> shadcn-vue@latest add https://kokonut-vue.github.io/kokonut-vue/r/hold-button.json</div>
+        </div>
+
+        <section class="section" id="install">
+          <h2>安装</h2>
+          <p>上面这条命令会把源码复制到 <code class="inline">components/kokonut-vue/HoldButton/</code>，并装好依赖，之后代码归你改。前提是项目已经用 <code class="inline">shadcn-vue init</code> 初始化过，并且用的是 Tailwind CSS v4。</p>
+          <p>想用短名字安装，先在 <code class="inline">components.json</code> 里登记一次命名空间：</p>
+          <pre class="block">{
+  <span class="a">"registries"</span>: {
+    <span class="a">"@kokonut-vue"</span>: <span class="s">"https://kokonut-vue.github.io/kokonut-vue/r/{name}.json"</span>
+  }
+}</pre>
+          <div class="cmd" style="margin-bottom: 14px">
+            <div class="cmd-line" id="cmd-ns" data-pm-cmd><span class="bin">pnpm dlx</span> shadcn-vue@latest add @kokonut-vue/hold-button</div>
+            <button class="copy" type="button" data-copy="#cmd-ns"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="14" height="14" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>复制</span></button>
+          </div>
+          <p>也可以手动安装：先装依赖，再把“复制源码”拿到的文件放进 <code class="inline">components/kokonut-vue/HoldButton/</code>。</p>
+          <pre class="block"><span class="bin" style="color: var(--code)">pnpm add</span> motion-v @lucide/vue class-variance-authority</pre>
+        </section>
+
+        <section class="section" id="usage">
+          <h2>用法</h2>
+          <pre class="block"><span class="t">&lt;script</span> <span class="a">setup</span> <span class="a">lang</span>=<span class="s">"ts"</span><span class="t">&gt;</span>
+<span class="k">import</span> { HoldButton } <span class="k">from</span> <span class="s">'@/components/kokonut-vue/HoldButton'</span>
+<span class="t">&lt;/script&gt;</span>
+
+<span class="t">&lt;template&gt;</span>
+  <span class="t">&lt;HoldButton</span> <span class="a">variant</span>=<span class="s">"red"</span> <span class="a">@hold-complete</span>=<span class="s">"deleteItem"</span> <span class="t">/&gt;</span>
+<span class="t">&lt;/template&gt;</span></pre>
+        </section>
+
+        <section class="section" id="props">
+          <h2>属性</h2>
+          <table class="props">
+            <thead><tr><th>名称</th><th>类型</th><th>默认值</th><th>说明</th></tr></thead>
+            <tbody>
+              <tr><td>variant</td><td class="type">'red' | 'green' | 'blue' | 'orange' | 'grey'</td><td class="def">'red'</td><td>配色，也决定默认图标和文案。</td></tr>
+              <tr><td>holdDuration</td><td class="type">number</td><td class="def">1200</td><td>需要按住多久（毫秒）。</td></tr>
+              <tr><td>holdingLabel</td><td class="type">string</td><td class="def">'Keep holding'</td><td>按住过程中的文案。</td></tr>
+              <tr><td>completeLabel</td><td class="type">string</td><td class="def">—</td><td>完成后的文案。</td></tr>
+              <tr><td>resetAfter</td><td class="type">number</td><td class="def">1800</td><td>完成状态保持多久（毫秒）后复位，0 表示不复位。</td></tr>
+              <tr><td>@hold-complete</td><td class="type">() =&gt; void</td><td class="def">—</td><td>按满 holdDuration 时触发一次；短按或提前松手都不会触发。</td></tr>
+              <tr><td>#default</td><td class="type">插槽</td><td class="def">—</td><td>空闲时的文案，不传则按 variant 给一个默认动词。</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="section" id="deps">
+          <h2>依赖</h2>
+          <table class="props deps">
+            <thead><tr><th>需要</th><th>版本</th><th>来源</th></tr></thead>
+            <tbody>
+              <tr><td>motion-v</td><td>^2.13.0</td><td>npm，CLI 自动安装</td></tr>
+              <tr><td>@lucide/vue</td><td>^1.76.0</td><td>npm，CLI 自动安装</td></tr>
+              <tr><td>class-variance-authority</td><td>^0.7.1</td><td>npm，CLI 自动安装</td></tr>
+              <tr><td>cn（lib/utils.ts）</td><td>—</td><td>shadcn-vue init 生成</td></tr>
+              <tr><td>Vue</td><td>3.5+</td><td>你的项目</td></tr>
+              <tr><td>Tailwind CSS</td><td>4</td><td>你的项目</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <nav class="pager" aria-label="上一个和下一个组件">
+          <a href="#"><small>上一个</small><span>Magnet Button</span></a>
+          <a href="#"><small>下一个</small><span>Command Button</span></a>
+        </nav>
+      </article>
+
+      <footer class="footer">
+        <span>kokonut-vue 是 <a href="https://kokonutui.com">Kokonut UI</a> 的非官方 Vue 3 移植，与 Kokonut UI 没有隶属关系。</span>
+        <span>原项目 MIT 许可 · 本项目 MIT 许可</span>
+      </footer>
+    </main>
+
+    <aside class="rail" aria-label="本页内容">
+      <h3>本页内容</h3>
+      <ol>
+        <li><a href="#install" aria-current="true">安装</a></li>
+        <li><a href="#usage">用法</a></li>
+        <li><a href="#props">属性</a></li>
+        <li><a href="#deps">依赖</a></li>
+      </ol>
+      <div class="upstream">
+        <strong>对照上游</strong>
+        <span>移植自 Kokonut UI 的 React 版，提交 655ec61。</span>
+        <a href="https://kokonutui.com/docs/buttons/hold-button">查看 React 版 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+      </div>
+    </aside>
+  </div>
+
+  <script src="catalog.js"></script>
+  <script src="shared.js"></script>
+  <script>
+    // 侧边栏：按分类列出 116 个组件，当前分类展开，搜索框输入时过滤。
+    const chevron = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>'
+    const groups = document.getElementById('groups')
+    function renderSidebar(query = '') {
+      const q = query.trim().toLowerCase()
+      groups.innerHTML = window.CATALOG.map((cat) => {
+        const items = cat.items.filter(item => !q || item.title.toLowerCase().includes(q) || item.code.toLowerCase().includes(q))
+        if (!items.length)
+          return ''
+        const open = q || cat.slug === 'buttons' ? ' open' : ''
+        return `<details class="group"${open}><summary>${chevron}${cat.zh}<span class="count">${items.length}</span></summary><ul>${
+          items.map(item => `<li><a href="#"${item.slug === 'hold-button' ? ' aria-current="page"' : ''}><span class="code-tag">${item.code}</span>${item.title}</a></li>`).join('')
+        }</ul></details>`
+      }).join('') || '<p style="padding: 8px 10px; color: var(--muted)">没有匹配的组件。</p>'
+    }
+    renderSidebar()
+    document.querySelector('[data-search]').addEventListener('input', event => renderSidebar(event.target.value))
+    // 只滚动侧边栏自己，让当前组件出现在中间，不带动整页。
+    const sidebar = document.querySelector('.sidebar')
+    const current = sidebar.querySelector('[aria-current="page"]')
+    if (current)
+      sidebar.scrollTop = current.offsetTop - sidebar.clientHeight / 2
+
+    // 演示 / 代码 标签
+    document.querySelectorAll('[data-view]').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        document.querySelector('.preview').dataset.tab = tab.dataset.view
+        document.querySelectorAll('[data-view]').forEach(t => t.setAttribute('aria-selected', String(t === tab)))
+      })
+    })
+  </script>
+</body>
+</html>

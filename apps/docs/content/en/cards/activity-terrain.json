@@ -1,0 +1,14 @@
+{
+  "title": "Activity Terrain",
+  "description": "A contribution heatmap that tilts up into a 3D terrain you can turn, built with React and canvas.",
+  "keywords": [
+    "heatmap",
+    "contributions",
+    "activity",
+    "chart",
+    "3d",
+    "calendar",
+    "github"
+  ],
+  "icon": "ChartColumn"
+}

@@ -1,0 +1,34 @@
+// @vitest-environment node
+// 上游配色对比度不够时，我们按 WCAG AA 做最小调整并记在 a11y-adjustments.json（用户 2026-11-19 确认的做法）。
+// 这里保证记录和代码一致：记录的条目、文件存在，改后的类确实在源码里，改后的对比度达标。
+import { existsSync, readFileSync } from 'node:fs'
+import { describe, expect, it } from 'vitest'
+import adjustments from './a11y-adjustments.json'
+import registry from './registry.json'
+
+interface Adjustment {
+  where: string
+  file: string
+  upstream: string
+  ours: string
+  contrast: Record<'light' | 'dark', { background: string, before: number, after: number }>
+  checkedAt: string
+}
+
+const entries = Object.entries(adjustments as Record<string, Adjustment[]>)
+  .flatMap(([slug, list]) => list.map(item => [`${slug}：${item.where}`, slug, item] as const))
+
+describe('a11y 调整记录', () => {
+  it.each(entries)('%s', (_, slug, item) => {
+    const entry = registry.items.find(i => i.name === slug)
+    expect(entry, `${slug} 不是 registry 条目`).toBeDefined()
+    expect(entry!.files.map(f => f.path)).toContain(item.file)
+    const url = new URL(item.file, import.meta.url)
+    expect(existsSync(url)).toBe(true)
+    expect(readFileSync(url, 'utf8')).toContain(item.ours)
+    expect(item.upstream).not.toBe(item.ours)
+    expect(item.checkedAt).toMatch(/^\d{4}-\d{2}-\d{2}$/)
+    for (const scheme of ['light', 'dark'] as const)
+      expect(item.contrast[scheme].after, `${scheme} 调整后仍低于 4.5:1`).toBeGreaterThanOrEqual(4.5)
+  })
+})

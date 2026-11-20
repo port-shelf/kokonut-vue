@@ -1,0 +1,13 @@
+{
+  "title": "Notification Stack",
+  "description": "Stacked notifications that fan out on hover and swipe away, built with React and Tailwind CSS.",
+  "keywords": [
+    "notifications",
+    "toast",
+    "swipe to dismiss",
+    "stack",
+    "inbox",
+    "gesture"
+  ],
+  "icon": "BellRing"
+}

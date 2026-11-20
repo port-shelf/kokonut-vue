@@ -1,0 +1,174 @@
+{
+  "categories": [
+    {
+      "slug": "ai",
+      "code": "AI",
+      "items": [
+        "ai-prompt",
+        "ai-input-search",
+        "ai-loading",
+        "ai-text-loading",
+        "ai-voice",
+        "ai-tool-approval",
+        "ai-tool-calls",
+        "ai-checkout",
+        "ai-connect",
+        "ai-send",
+        "ai-schedule",
+        "ai-attachment",
+        "ai-code-run",
+        "ai-order-status",
+        "ai-handoff",
+        "ai-context-meter",
+        "ai-citations",
+        "ai-diff-review",
+        "ai-model-selector",
+        "ai-token-alternatives",
+        "ai-branches",
+        "ai-agent-lanes",
+        "ai-inline-edit",
+        "ai-message-queue",
+        "ai-redact",
+        "ai-memory",
+        "ai-autocomplete"
+      ]
+    },
+    {
+      "slug": "backgrounds",
+      "code": "BG",
+      "items": [
+        "dot-field",
+        "background-paths",
+        "shape-hero",
+        "flow-field",
+        "topo-background",
+        "drape-background",
+        "halftone-background",
+        "ink-background",
+        "caustics-background",
+        "rain-glass-background"
+      ]
+    },
+    {
+      "slug": "cards",
+      "code": "CD",
+      "items": [
+        "card-flip",
+        "card-stack",
+        "liquid-glass-card",
+        "apple-activity-card",
+        "bento-grid",
+        "currency-transfer",
+        "carousel-cards",
+        "notification-stack",
+        "liquid-gauge",
+        "activity-terrain",
+        "page-flip",
+        "receipt-printer",
+        "metric-card",
+        "uptime-card",
+        "spending-ring",
+        "boarding-pass",
+        "lightbox-grid"
+      ]
+    },
+    {
+      "slug": "navigation",
+      "code": "NV",
+      "items": [
+        "morphic-navbar",
+        "toolbar",
+        "smooth-tab",
+        "profile-dropdown",
+        "action-search-bar",
+        "smooth-drawer",
+        "marking-menu",
+        "scroll-index",
+        "status-island",
+        "stack-panel"
+      ]
+    },
+    {
+      "slug": "inputs",
+      "code": "IN",
+      "items": [
+        "file-upload",
+        "avatar-picker",
+        "team-selector",
+        "loader",
+        "detent-dial",
+        "wheel-picker",
+        "liquid-slider",
+        "signature-pad",
+        "timezone-planner",
+        "amount-pad",
+        "seat-map",
+        "card-field",
+        "stay-picker",
+        "slot-picker",
+        "tip-selector",
+        "location-picker"
+      ]
+    },
+    {
+      "slug": "media",
+      "code": "MD",
+      "items": [
+        "clip-trimmer",
+        "synced-transcript",
+        "focal-point-picker",
+        "photo-straighten",
+        "contact-sheet"
+      ]
+    },
+    {
+      "slug": "feedback",
+      "code": "FB",
+      "items": [
+        "promise-toast",
+        "inline-alert",
+        "save-status",
+        "empty-state",
+        "helpful-rating"
+      ]
+    },
+    {
+      "slug": "texts",
+      "code": "TX",
+      "items": [
+        "type-writer",
+        "dynamic-text",
+        "glitch-text",
+        "swoosh-text",
+        "plucked-text",
+        "cradle-text",
+        "spoiler-text",
+        "marker-text",
+        "shadow-text",
+        "split-flap-text"
+      ]
+    },
+    {
+      "slug": "buttons",
+      "code": "BT",
+      "items": [
+        "particle-button",
+        "v0-button",
+        "gradient-button",
+        "attract-button",
+        "hold-button",
+        "command-button",
+        "switch-button",
+        "slide-text-button",
+        "pull-cord",
+        "tear-button",
+        "bell-button",
+        "morph-popover",
+        "undo-button",
+        "slide-to-confirm",
+        "save-button",
+        "cart-button"
+      ]
+    }
+  ]
+}

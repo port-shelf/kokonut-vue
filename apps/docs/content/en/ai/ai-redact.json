@@ -1,0 +1,15 @@
+{
+  "title": "AI Redact",
+  "description": "Masks names, emails, card numbers and keys as placeholders before a prompt is sent, then fills the real values back into the reply.",
+  "keywords": [
+    "redact",
+    "pii",
+    "privacy",
+    "masking",
+    "anonymize",
+    "security",
+    "prompt",
+    "llm"
+  ],
+  "icon": "ShieldCheck"
+}

@@ -1,0 +1,7 @@
+{
+  "hold-button": {
+    "rules": ["color-contrast"],
+    "reason": "axe 不识别 clip-path：静止时填充层被 inset(0 100% 0 0) 完全裁掉，axe 却把它算进文字背景（red 得出 #f5cecf，emerald 得出 #c9e9dd）。实际背景是 red-50 / emerald-50，对比度 5.87:1 和 5.09:1。上游同一位置报同样的误报。",
+    "checkedAt": "2026-11-19"
+  }
+}

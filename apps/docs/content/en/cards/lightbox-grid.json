@@ -1,0 +1,14 @@
+{
+  "title": "Lightbox Grid",
+  "description": "A photo grid whose thumbnails grow into a full view and fly back to their slot when you drag them down.",
+  "keywords": [
+    "lightbox",
+    "gallery",
+    "photos",
+    "image viewer",
+    "grid",
+    "zoom",
+    "drag to dismiss"
+  ],
+  "icon": "Images"
+}

@@ -1,0 +1,16 @@
+node_modules/
+**/dist/
+coverage/
+*.log
+*.tsbuildinfo
+.DS_Store
+
+# 由 pnpm registry:build 生成
+apps/docs/public/r/
+apps/docs/public/llms.txt
+
+# 上游检出，由 pnpm upstream:fetch 准备
+.upstream/
+
+# pnpm parity 的截图和报告
+parity-out/

@@ -1,0 +1,146 @@
+/**
+ * registry 条目清单：每个条目对应上游 registry 里的同名条目（名字保持一致，方便对照同步）。
+ *
+ * 这里只写名字、类型、文件和描述。dependencies 和 registryDependencies 不手写，
+ * 由 scripts/registry/generate.ts 根据源码里的 import 推导，避免声明和代码不一致。
+ *
+ * 文件路径相对 registry/ 目录。目录结构决定了 shadcn-vue 把文件装到用户项目的哪里：
+ * - `lib/utils.ts` → 用户的 lib 目录
+ * - `composables/<useX>.ts` → 用户的 composables 目录
+ * - `components/kokonut-vue/<Name>/*` → 用户的 components 目录下的 kokonut-vue/<Name>/，避免和用户自己的组件重名
+ *
+ * 源码里引用 registry 内部文件时统一写成 `@/registry/kokonut-vue/...`（仓库里这个别名指向 registry/），
+ * shadcn-vue 安装时会把它改写成用户项目的别名：
+ * - `@/registry/kokonut-vue/lib/utils` → 用户的 utils（shadcn-vue init 时生成，提供 cn），不算依赖
+ * - `@/registry/kokonut-vue/ui/<name>` → 用户的 ui 目录，记为 shadcn-vue 官方组件 `<name>` 的 registryDependency
+ * - 其他内部文件（composable、别的组件）→ 记为它所属条目的 URL registryDependency，由那个条目单独安装
+ */
+
+export type RegistryFileType = 'registry:component' | 'registry:composable' | 'registry:lib'
+
+export interface RegistryItemSource {
+  name: string
+  type: RegistryFileType
+  title?: string
+  description: string
+  files: Array<{
+    path: string
+    type: RegistryFileType
+    target?: string
+  }>
+}
+
+export const items: RegistryItemSource[] = [
+  {
+    name: 'utils',
+    type: 'registry:lib',
+    description: 'The cn utility for merging Tailwind CSS classes, built on clsx and tailwind-merge.',
+    files: [{ path: 'lib/utils.ts', type: 'registry:lib' }],
+  },
+  {
+    name: 'use-auto-resize-textarea',
+    type: 'registry:composable',
+    description: 'Vue composable that auto-resizes a textarea to fit its content between a min and max height.',
+    files: [{ path: 'composables/useAutoResizeTextarea.ts', type: 'registry:composable' }],
+  },
+  {
+    name: 'use-click-outside',
+    type: 'registry:composable',
+    description: 'Vue composable that runs a callback when the user clicks outside the referenced element.',
+    files: [{ path: 'composables/useClickOutside.ts', type: 'registry:composable' }],
+  },
+  {
+    name: 'use-copy-to-clipboard',
+    type: 'registry:composable',
+    description: 'Vue composable that copies text to the clipboard and exposes a copied state with a reset timeout.',
+    files: [{ path: 'composables/useCopyToClipboard.ts', type: 'registry:composable' }],
+  },
+  {
+    name: 'use-mobile',
+    type: 'registry:composable',
+    description: 'Vue composable that reports whether the viewport is below the 768px mobile breakpoint.',
+    files: [{ path: 'composables/useMobile.ts', type: 'registry:composable' }],
+  },
+  {
+    name: 'hold-button',
+    type: 'registry:component',
+    title: 'Hold Button',
+    description: 'Press and hold to confirm, with a fill that drains back on early release and a drawn check on completion.',
+    files: [
+      { path: 'components/kokonut-vue/HoldButton/HoldButton.vue', type: 'registry:component' },
+      { path: 'components/kokonut-vue/HoldButton/index.ts', type: 'registry:component' },
+    ],
+  },
+  {
+    name: 'ai-prompt',
+    type: 'registry:component',
+    title: 'AI Input Selector',
+    description: 'AI chat input with a model menu, a separate Effort control, file chips you can drop or paste, a / command menu, and Stop while replying.',
+    files: [
+      { path: 'components/kokonut-vue/AiPrompt/AiPrompt.vue', type: 'registry:component' },
+      { path: 'components/kokonut-vue/AiPrompt/AttachmentChip.vue', type: 'registry:component' },
+      { path: 'components/kokonut-vue/AiPrompt/defaults.ts', type: 'registry:component' },
+      { path: 'components/kokonut-vue/AiPrompt/EffortBars.vue', type: 'registry:component' },
+      { path: 'components/kokonut-vue/AiPrompt/ModelIcon.vue', type: 'registry:component' },
+      { path: 'components/kokonut-vue/AiPrompt/index.ts', type: 'registry:component' },
+    ],
+  },
+  {
+    name: 'morphic-navbar',
+    type: 'registry:component',
+    title: 'Split Nav',
+    description: 'Navigation bar that splits around the active link, with drag-to-scrub, flick projection and an optional compact fold.',
+    files: [
+      { path: 'components/kokonut-vue/MorphicNavbar/defaults.ts', type: 'registry:component' },
+      { path: 'components/kokonut-vue/MorphicNavbar/index.ts', type: 'registry:component' },
+      { path: 'components/kokonut-vue/MorphicNavbar/MorphicNavbar.vue', type: 'registry:component' },
+      { path: 'components/kokonut-vue/MorphicNavbar/NavSegment.vue', type: 'registry:component' },
+      { path: 'components/kokonut-vue/MorphicNavbar/utils.ts', type: 'registry:component' },
+    ],
+  },
+  {
+    name: 'halftone-background',
+    type: 'registry:component',
+    title: 'Halftone Background',
+    description: 'Any image, or a lit sphere, printed as a halftone dot screen, with a loupe that looks closer under the cursor, built with React and canvas.',
+    files: [
+      { path: 'components/kokonut-vue/HalftoneBackground/halftone.ts', type: 'registry:component' },
+      { path: 'components/kokonut-vue/HalftoneBackground/HalftoneBackground.vue', type: 'registry:component' },
+      { path: 'components/kokonut-vue/HalftoneBackground/index.ts', type: 'registry:component' },
+    ],
+  },
+  {
+    name: 'smooth-drawer',
+    type: 'registry:component',
+    title: 'Smooth Drawer',
+    description: 'Checkout bottom sheet on Vaul snap points, peeking at the total and dragging up for details.',
+    files: [
+      { path: 'components/kokonut-vue/SmoothDrawer/defaults.ts', type: 'registry:component' },
+      { path: 'components/kokonut-vue/SmoothDrawer/index.ts', type: 'registry:component' },
+      { path: 'components/kokonut-vue/SmoothDrawer/RollingAmount.vue', type: 'registry:component' },
+      { path: 'components/kokonut-vue/SmoothDrawer/SmoothDrawer.vue', type: 'registry:component' },
+    ],
+  },
+  {
+    name: 'notification-stack',
+    type: 'registry:component',
+    title: 'Notification Stack',
+    description: 'Stacked notifications that fan out on hover and swipe away, built with React and Tailwind CSS.',
+    files: [
+      { path: 'components/kokonut-vue/NotificationStack/defaults.ts', type: 'registry:component' },
+      { path: 'components/kokonut-vue/NotificationStack/index.ts', type: 'registry:component' },
+      { path: 'components/kokonut-vue/NotificationStack/NotificationStack.vue', type: 'registry:component' },
+    ],
+  },
+  {
+    name: 'morph-popover',
+    type: 'registry:component',
+    title: 'Morph Popover',
+    description: 'A button that grows into the form it opens, with its label sliding up to become the title, then shrinks into a confirmation.',
+    files: [
+      { path: 'components/kokonut-vue/MorphPopover/defaults.ts', type: 'registry:component' },
+      { path: 'components/kokonut-vue/MorphPopover/index.ts', type: 'registry:component' },
+      { path: 'components/kokonut-vue/MorphPopover/MorphPopover.vue', type: 'registry:component' },
+    ],
+  },
+]

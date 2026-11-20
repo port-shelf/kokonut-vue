@@ -1,0 +1,258 @@
+{
+  "$schema": "https://shadcn-vue.com/schema/registry.json",
+  "name": "kokonut-vue",
+  "homepage": "https://kokonut-vue.github.io/kokonut-vue",
+  "items": [
+    {
+      "name": "utils",
+      "type": "registry:lib",
+      "description": "The cn utility for merging Tailwind CSS classes, built on clsx and tailwind-merge.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "lib/utils.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "use-auto-resize-textarea",
+      "type": "registry:composable",
+      "description": "Vue composable that auto-resizes a textarea to fit its content between a min and max height.",
+      "files": [
+        {
+          "path": "composables/useAutoResizeTextarea.ts",
+          "type": "registry:composable"
+        }
+      ]
+    },
+    {
+      "name": "use-click-outside",
+      "type": "registry:composable",
+      "description": "Vue composable that runs a callback when the user clicks outside the referenced element.",
+      "files": [
+        {
+          "path": "composables/useClickOutside.ts",
+          "type": "registry:composable"
+        }
+      ]
+    },
+    {
+      "name": "use-copy-to-clipboard",
+      "type": "registry:composable",
+      "description": "Vue composable that copies text to the clipboard and exposes a copied state with a reset timeout.",
+      "files": [
+        {
+          "path": "composables/useCopyToClipboard.ts",
+          "type": "registry:composable"
+        }
+      ]
+    },
+    {
+      "name": "use-mobile",
+      "type": "registry:composable",
+      "description": "Vue composable that reports whether the viewport is below the 768px mobile breakpoint.",
+      "files": [
+        {
+          "path": "composables/useMobile.ts",
+          "type": "registry:composable"
+        }
+      ]
+    },
+    {
+      "name": "hold-button",
+      "type": "registry:component",
+      "title": "Hold Button",
+      "description": "Press and hold to confirm, with a fill that drains back on early release and a drawn check on completion.",
+      "dependencies": [
+        "@lucide/vue",
+        "class-variance-authority",
+        "motion-v"
+      ],
+      "files": [
+        {
+          "path": "components/kokonut-vue/HoldButton/HoldButton.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/HoldButton/index.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ai-prompt",
+      "type": "registry:component",
+      "title": "AI Input Selector",
+      "description": "AI chat input with a model menu, a separate Effort control, file chips you can drop or paste, a / command menu, and Stop while replying.",
+      "dependencies": [
+        "@lucide/vue",
+        "motion-v"
+      ],
+      "registryDependencies": [
+        "dropdown-menu",
+        "https://kokonut-vue.github.io/kokonut-vue/r/use-auto-resize-textarea.json",
+        "textarea"
+      ],
+      "files": [
+        {
+          "path": "components/kokonut-vue/AiPrompt/AiPrompt.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiPrompt/AttachmentChip.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiPrompt/defaults.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiPrompt/EffortBars.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiPrompt/ModelIcon.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiPrompt/index.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "morphic-navbar",
+      "type": "registry:component",
+      "title": "Split Nav",
+      "description": "Navigation bar that splits around the active link, with drag-to-scrub, flick projection and an optional compact fold.",
+      "dependencies": [
+        "motion-v"
+      ],
+      "files": [
+        {
+          "path": "components/kokonut-vue/MorphicNavbar/defaults.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/MorphicNavbar/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/MorphicNavbar/MorphicNavbar.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/MorphicNavbar/NavSegment.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/MorphicNavbar/utils.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "halftone-background",
+      "type": "registry:component",
+      "title": "Halftone Background",
+      "description": "Any image, or a lit sphere, printed as a halftone dot screen, with a loupe that looks closer under the cursor, built with React and canvas.",
+      "files": [
+        {
+          "path": "components/kokonut-vue/HalftoneBackground/halftone.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/HalftoneBackground/HalftoneBackground.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/HalftoneBackground/index.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "smooth-drawer",
+      "type": "registry:component",
+      "title": "Smooth Drawer",
+      "description": "Checkout bottom sheet on Vaul snap points, peeking at the total and dragging up for details.",
+      "dependencies": [
+        "@lucide/vue",
+        "motion-v",
+        "reka-ui"
+      ],
+      "registryDependencies": [
+        "button",
+        "drawer"
+      ],
+      "files": [
+        {
+          "path": "components/kokonut-vue/SmoothDrawer/defaults.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/SmoothDrawer/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/SmoothDrawer/RollingAmount.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/SmoothDrawer/SmoothDrawer.vue",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "notification-stack",
+      "type": "registry:component",
+      "title": "Notification Stack",
+      "description": "Stacked notifications that fan out on hover and swipe away, built with React and Tailwind CSS.",
+      "dependencies": [
+        "@lucide/vue"
+      ],
+      "files": [
+        {
+          "path": "components/kokonut-vue/NotificationStack/defaults.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/NotificationStack/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/NotificationStack/NotificationStack.vue",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "morph-popover",
+      "type": "registry:component",
+      "title": "Morph Popover",
+      "description": "A button that grows into the form it opens, with its label sliding up to become the title, then shrinks into a confirmation.",
+      "dependencies": [
+        "motion-v"
+      ],
+      "files": [
+        {
+          "path": "components/kokonut-vue/MorphPopover/defaults.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/MorphPopover/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/MorphPopover/MorphPopover.vue",
+          "type": "registry:component"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>kokonut-vue（效果图）</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="shared.css">
+  <style>
+    .page { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+    /* 首屏：发丝线框住的一块，顶上一排等宽标签格，和上游首页同一个做法。 */
+    .hero { margin-top: 20px; border: 1px solid var(--line); }
+    .hero-labels { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid var(--line); }
+    .hero-labels span { padding: 7px 12px; font-family: var(--mono); font-size: 11.5px; color: var(--faint); border-right: 1px solid var(--line); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .hero-labels span:first-child { color: var(--fg); }
+    .hero-labels span:last-child { border-right: 0; }
+    .hero-body { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
+    .hero-copy { padding: 30px 32px 28px; border-right: 1px solid var(--line); display: flex; flex-direction: column; gap: 18px; }
+    h1 { margin: 0; font-size: 56px; line-height: 1.02; font-weight: 600; letter-spacing: -0.045em; }
+    h1 .vue { color: var(--code); }
+    .pitch { margin: 0; max-width: 46ch; color: var(--muted); font-size: 16px; line-height: 1.6; }
+    .actions { display: flex; gap: 10px; align-items: center; }
+    .actions .btn-ghost { width: 200px; }
+    .actions .btn-ghost kbd { margin-left: auto; }
+
+    .hero-install { border-top: 1px solid var(--line); padding: 14px 16px; }
+    .hero-cmd { background: var(--card); }
+    .spotlight { display: grid; grid-template-rows: auto 1fr auto; }
+    .spot-head { display: flex; justify-content: space-between; padding: 8px 12px; border-bottom: 1px solid var(--line); font-size: 12.5px; }
+    .spot-head span:last-child { color: var(--faint); font-family: var(--mono); font-size: 11.5px; }
+    .spot-stage {
+      display: grid;
+      place-items: center;
+      min-height: 230px;
+      background-image: radial-gradient(var(--line) 1px, transparent 1px);
+      background-size: 16px 16px;
+      background-position: 8px 8px;
+    }
+    .spot-foot { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+    .spot-foot a { color: var(--fg); }
+
+    /* 目录 */
+    .catalog { margin: 40px 0 56px; }
+    .catalog-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 14px; }
+    .catalog-head h2 { margin: 0; font-size: 26px; letter-spacing: -0.03em; font-weight: 600; }
+    .catalog-head p { margin: 4px 0 0; color: var(--muted); font-size: 14.5px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; position: sticky; top: var(--header-h); z-index: 5; padding: 10px 0; background: var(--bg); border-bottom: 1px solid var(--line); }
+    .chips a { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border: 1px solid var(--line); border-radius: 999px; font-size: 13px; color: var(--muted); }
+    .chips a:hover { background: var(--hover); color: var(--fg); text-decoration: none; }
+    .chips a .code-tag { font-size: 11px; }
+
+    .cat { display: grid; grid-template-columns: 180px minmax(0, 1fr); border-bottom: 1px solid var(--line); scroll-margin-top: 104px; }
+    .cat-name { padding: 16px 0; display: grid; align-content: start; gap: 2px; }
+    .cat-name strong { font-size: 16px; font-weight: 600; letter-spacing: -0.01em; }
+    .cat-name span { font-family: var(--mono); font-size: 11.5px; color: var(--faint); }
+    .parts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 10px 0; }
+    .parts a { display: flex; align-items: baseline; gap: 10px; padding: 6px 10px; border-radius: 6px; font-size: 14px; min-width: 0; }
+    .parts a span:last-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .parts a .code-tag { flex: none; width: 40px; }
+    .parts a:hover { background: var(--hover); text-decoration: none; }
+
+    @media (max-width: 1100px) {
+      .parts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 820px) {
+      .page { padding: 0 16px; }
+      .nav, .unofficial, .search-pill { display: none; }
+      .hero-labels { grid-template-columns: 1fr 1fr; }
+      .hero-labels span:nth-child(2) { border-right: 0; }
+      .hero-labels span:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+      .hero-body { grid-template-columns: 1fr; }
+      .hero-copy { border-right: 0; border-bottom: 1px solid var(--line); padding: 22px 18px; }
+      h1 { font-size: 40px; }
+      .actions { flex-wrap: wrap; }
+      .cat { grid-template-columns: 1fr; }
+      .cat-name { padding-bottom: 0; }
+      .parts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <a class="wordmark" href="home.html"><span class="wordmark-dot" aria-hidden="true"></span>kokonut-vue</a>
+    <span class="unofficial" title="kokonut-vue 是社区维护的非官方移植，与 Kokonut UI 没有隶属关系">非官方 Vue 移植</span>
+    <nav class="nav" aria-label="主导航">
+      <a href="component.html">组件</a>
+      <a href="#">安装</a>
+      <a href="https://github.com/kokonut-vue/kokonut-vue">GitHub</a>
+    </nav>
+    <div class="header-end">
+      <label class="search-pill">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input data-search type="search" placeholder="搜索组件" aria-label="搜索组件">
+        <kbd>⌘K</kbd>
+      </label>
+      <details class="lang">
+        <summary class="icon-btn" aria-label="切换语言">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+          中文
+        </summary>
+        <div class="lang-menu" role="menu">
+          <a href="#" role="menuitem">English</a>
+          <a href="#" role="menuitem" aria-current="true">简体中文</a>
+          <a href="#" role="menuitem">日本語</a>
+          <a href="#" role="menuitem">한국어</a>
+        </div>
+      </details>
+      <button class="icon-btn" data-theme-toggle type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+        <span data-theme-label>系统</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="hero" aria-labelledby="title">
+      <div class="hero-labels" aria-hidden="true">
+        <span>kokonut-vue</span>
+        <span>Kokonut UI 的 Vue 3 移植</span>
+        <span>Vue 3 · Tailwind v4 · motion-v</span>
+        <span>MIT · 复制源码，随你改</span>
+      </div>
+      <div class="hero-body">
+        <div class="hero-copy">
+          <h1 id="title">Kokonut UI，<br>现在有 <span class="vue">Vue</span> 版。</h1>
+          <p class="pitch">116 个动画组件，和上游一一对应。用 shadcn-vue 一条命令把源码复制进项目，之后随你改。社区维护的非官方移植，与 Kokonut UI 没有隶属关系。</p>
+          <div class="actions">
+            <a class="btn-ink" href="#all">浏览 116 个组件</a>
+            <button class="btn-ghost" type="button" onclick="document.querySelector('[data-search]').focus()">搜索组件<kbd>⌘K</kbd></button>
+          </div>        </div>
+
+        <div class="spotlight">
+          <div class="spot-head"><span><span class="code-tag">BT-05</span>&nbsp; Hold Button</span><span>按住试试</span></div>
+          <div class="spot-stage">
+            <div class="hb-stack">
+              <button class="hb" type="button" data-done="Deleted"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/></svg><span>Hold to delete</span></button>
+              <button class="hb green" type="button" data-done="Archived"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="2" y="3" width="20" height="5" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8M10 12h4"/></svg><span>Hold to archive</span></button>
+            </div>
+          </div>
+          <div class="spot-foot"><span>下面这条命令装的就是它</span><a href="component.html">文档 →</a></div>
+        </div>
+      </div>
+      <div class="hero-install">
+          <div class="cmd stacked hero-cmd">
+          <div class="cmd-head">
+            <div class="cmd-tabs" role="tablist" aria-label="包管理器">
+              <button role="tab" data-pm="pnpm" aria-selected="true" type="button">pnpm</button>
+              <button role="tab" data-pm="npm" aria-selected="false" type="button">npm</button>
+              <button role="tab" data-pm="yarn" aria-selected="false" type="button">yarn</button>
+              <button role="tab" data-pm="bun" aria-selected="false" type="button">bun</button>
+            </div>
+            <button class="copy" type="button" data-copy="#cmd-home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="14" height="14" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>复制</span></button>
+          </div>
+          <div class="cmd-line" id="cmd-home" data-pm-cmd><span class="bin">pnpm dlx</span> shadcn-vue@latest add https://kokonut-vue.github.io/kokonut-vue/r/hold-button.json</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="catalog" id="all" aria-labelledby="all-title">
+      <div class="catalog-head">
+        <div>
+          <h2 id="all-title">全部组件</h2>
+          <p>按分类排列，编号和上游一致。点名字打开文档页。</p>
+        </div>
+      </div>
+      <nav class="chips" id="chips" aria-label="按分类跳转"></nav>
+      <div id="cats"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>kokonut-vue 是 <a href="https://kokonutui.com">Kokonut UI</a> 的非官方 Vue 3 移植，与 Kokonut UI 没有隶属关系。</span>
+    <span>原项目 MIT 许可 · 本项目 MIT 许可</span>
+    <span>English · 简体中文 · 日本語 · 한국어</span>
+  </footer>
+
+  <script src="catalog.js"></script>
+  <script src="shared.js"></script>
+  <script>
+    const cats = document.getElementById('cats')
+    const chips = document.getElementById('chips')
+    // 分类名和编号相同（AI）时只显示一次。
+    chips.innerHTML = window.CATALOG.map(cat => `<a href="#cat-${cat.slug}"><span class="code-tag">${cat.code}</span>${cat.zh === cat.code ? '' : cat.zh}<span style="color: var(--faint)">${cat.items.length}</span></a>`).join('')
+    function renderCatalog(query = '') {
+      const q = query.trim().toLowerCase()
+      cats.innerHTML = window.CATALOG.map((cat) => {
+        const items = cat.items.filter(item => !q || item.title.toLowerCase().includes(q) || item.code.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q))
+        if (!items.length)
+          return ''
+        return `<section class="cat" id="cat-${cat.slug}" aria-label="${cat.zh}">
+          <div class="cat-name"><strong>${cat.zh}</strong><span>${cat.code} · ${items.length} 个</span></div>
+          <div class="parts">${items.map(item => `<a href="component.html" title="${item.desc.replace(/"/g, '&quot;')}"><span class="code-tag">${item.code}</span><span>${item.title}</span></a>`).join('')}</div>
+        </section>`
+      }).join('') || '<p style="padding: 16px 0; color: var(--muted)">没有匹配的组件，换个关键词试试。</p>'
+    }
+    renderCatalog()
+    document.querySelector('[data-search]').addEventListener('input', (event) => {
+      renderCatalog(event.target.value)
+      if (event.target.value)
+        document.getElementById('all').scrollIntoView({ block: 'start' })
+    })
+  </script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "title": "Tip Selector",
+  "description": "A tip picker for checkout, set on a tape you drag and flick. The ticks you pass fill in, the amounts roll, and Round up makes the total a whole amount.",
+  "keywords": [
+    "tip",
+    "gratuity",
+    "checkout",
+    "delivery",
+    "payment",
+    "percent",
+    "order total",
+    "ruler",
+    "slider"
+  ],
+  "icon": "HandCoins"
+}

@@ -1,0 +1,15 @@
+{
+  "title": "AI Message Queue",
+  "description": "Keep typing while the agent works. Follow-ups stack above the composer, where you can reorder, edit or send one now, and go in one by one when the run ends.",
+  "keywords": [
+    "queue",
+    "follow-up",
+    "agent",
+    "interrupt",
+    "composer",
+    "chat",
+    "reorder",
+    "llm"
+  ],
+  "icon": "ListOrdered"
+}

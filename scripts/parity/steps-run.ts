@@ -1,0 +1,137 @@
+/** pnpm parity --steps 的运行部分：两边各开一个页面，按顺序执行步骤并逐步截图比较。 */
+import type { Buffer } from 'node:buffer'
+import type { Browser, Page } from 'playwright'
+import type { Scheme } from './report.ts'
+import type { Side, Step } from './step.ts'
+import type { StepJudged, StepResult } from './steps-report.ts'
+import { mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
+import { join, resolve } from 'node:path'
+import { pathToFileURL } from 'node:url'
+import { compareImages, sideBySide } from './image.ts'
+import { BOX, openDemo, SELECTORS, VIEWPORT, VIEWPORT_CLASS } from './page.ts'
+import { advanceClock, createContext } from './step.ts'
+import { judgeStep, stepImageBase, stepLimit, validateSteps } from './steps-report.ts'
+
+export const STEPS_DIR = resolve(import.meta.dirname, 'steps')
+
+/** 有 steps 文件的组件名。 */
+export function listStepFiles(): string[] {
+  return readdirSync(STEPS_DIR).filter(file => file.endsWith('.ts')).map(file => file.slice(0, -3)).sort()
+}
+
+export async function loadSteps(slug: string): Promise<Step[]> {
+  const mod = await import(pathToFileURL(join(STEPS_DIR, `${slug}.ts`)).href) as { default?: unknown }
+  const errors = validateSteps(slug, mod.default)
+  if (errors.length)
+    throw new Error(errors.join('\n'))
+  return mod.default as Step[]
+}
+
+async function snap(page: Page, step: Step): Promise<Buffer> {
+  const viewport = step.capture === 'viewport'
+  if (viewport)
+    await page.evaluate(cls => document.documentElement.classList.add(cls), VIEWPORT_CLASS)
+  try {
+    return await page.screenshot({
+      ...(viewport ? {} : { clip: { x: 0, y: 0, ...BOX } }),
+      animations: 'disabled',
+      caret: 'hide',
+    })
+  }
+  finally {
+    if (viewport)
+      await page.evaluate(cls => document.documentElement.classList.remove(cls), VIEWPORT_CLASS)
+  }
+}
+
+/** 一侧的所有步骤：每步一张截图，某一步出错后后面的步骤状态不可信，都记成同一个错误。 */
+async function playSide(browser: Browser, steps: Step[], url: string, side: Side, scheme: Scheme): Promise<Array<Buffer | string>> {
+  const context = await browser.newContext({ viewport: VIEWPORT, deviceScaleFactor: 1, colorScheme: scheme, reducedMotion: 'no-preference', locale: 'en-US' })
+  const shots: Array<Buffer | string> = []
+  try {
+    const page = await openDemo(context, url, SELECTORS[side], scheme)
+    const ctx = createContext(page, page.locator(SELECTORS[side]).first(), side)
+    let broken: string | undefined
+    for (const step of steps) {
+      if (broken) {
+        shots.push(broken)
+        continue
+      }
+      try {
+        await step.run?.(ctx)
+        if (step.advance)
+          await advanceClock(page, step.advance)
+        shots.push(await snap(page, step))
+      }
+      catch (error) {
+        broken = `${side} 的步骤“${step.name}”出错：${error instanceof Error ? error.message.split('\n')[0] : String(error)}`
+        shots.push(broken)
+      }
+    }
+  }
+  catch (error) {
+    const message = `${side} 打开页面出错：${error instanceof Error ? error.message : String(error)}`
+    while (shots.length < steps.length)
+      shots.push(message)
+  }
+  finally {
+    await context.close()
+  }
+  return shots
+}
+
+export interface StepsOptions {
+  browser: Browser
+  out: string
+  slugs: string[]
+  schemes: Scheme[]
+  upstreamUrl: (slug: string) => string
+  oursUrl: (slug: string) => string
+  log: (line: string) => void
+}
+
+export async function runSteps({ browser, out, slugs, schemes, upstreamUrl, oursUrl, log }: StepsOptions): Promise<StepJudged[]> {
+  const judged: StepJudged[] = []
+  for (const slug of slugs) {
+    const steps = await loadSteps(slug)
+    const dir = join(out, slug, 'steps')
+    rmSync(dir, { recursive: true, force: true })
+    mkdirSync(dir, { recursive: true })
+    for (const scheme of schemes) {
+      const [upstream, ours] = [
+        await playSide(browser, steps, upstreamUrl(slug), 'upstream', scheme),
+        await playSide(browser, steps, oursUrl(slug), 'ours', scheme),
+      ]
+      steps.forEach((step, index) => {
+        const base: Omit<StepResult, 'ratio'> = {
+          slug,
+          scheme,
+          index,
+          name: step.name,
+          check: step.check ?? 'strict',
+          capture: step.capture ?? 'box',
+          advance: step.advance ?? 0,
+          limit: stepLimit(step),
+        }
+        const [a, b] = [upstream[index]!, ours[index]!]
+        let ratio: number | string
+        if (typeof a === 'string' || typeof b === 'string') {
+          ratio = [a, b].filter(item => typeof item === 'string').join('；')
+        }
+        else {
+          const compared = compareImages(a, b)
+          const file = join(dir, stepImageBase(scheme, index, step.name))
+          writeFileSync(`${file}-upstream.png`, a)
+          writeFileSync(`${file}-ours.png`, b)
+          writeFileSync(`${file}-diff.png`, compared.diffPng)
+          writeFileSync(`${file}-side.png`, sideBySide([a, b, compared.diffPng]))
+          ratio = compared.diffRatio
+        }
+        const item = judgeStep({ ...base, ratio })
+        judged.push(item)
+        log(`${slug} ${scheme} #${index + 1} ${step.name} [${item.check}]：${typeof ratio === 'number' ? `${(ratio * 100).toFixed(2)}%` : '出错'} ${item.verdict}`)
+      })
+    }
+  }
+  return judged
+}

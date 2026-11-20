@@ -1,0 +1,14 @@
+{
+  "title": "AI Order Status",
+  "description": "A live delivery card in the reply. The courier moves along the route while the ETA counts down, and the route turns green on arrival.",
+  "keywords": [
+    "order",
+    "delivery",
+    "tracking",
+    "eta",
+    "map",
+    "commerce",
+    "chat"
+  ],
+  "icon": "Bike"
+}

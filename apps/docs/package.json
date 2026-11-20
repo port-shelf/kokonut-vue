@@ -1,0 +1,35 @@
+{
+  "name": "@kokonut-vue/docs",
+  "type": "module",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "build": "vite-ssg build && node scripts/postbuild.mjs",
+    "preview": "vite preview",
+    "typecheck": "vue-tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@fontsource-variable/geist": "catalog:docs",
+    "@fontsource-variable/geist-mono": "catalog:docs",
+    "@lucide/vue": "catalog:runtime",
+    "@unhead/vue": "catalog:docs",
+    "@vueuse/core": "catalog:docs",
+    "class-variance-authority": "catalog:runtime",
+    "reka-ui": "catalog:runtime",
+    "shiki": "catalog:docs",
+    "tw-animate-css": "catalog:docs",
+    "vue": "catalog:vue",
+    "vue-router": "catalog:docs"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "catalog:build",
+    "@types/node": "catalog:language",
+    "@vitejs/plugin-vue": "catalog:build",
+    "tailwindcss": "catalog:build",
+    "typescript": "catalog:language",
+    "vite": "catalog:build",
+    "vite-ssg": "catalog:docs",
+    "vue-tsc": "catalog:vue"
+  }
+}

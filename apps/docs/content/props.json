@@ -1,0 +1,406 @@
+{
+  "ai-prompt": {
+    "props": [
+      {
+        "name": "models",
+        "type": "PromptModel[]",
+        "default": "DEFAULT_MODELS",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "defaultModel",
+        "type": "string",
+        "default": "'Claude Opus 5.5'",
+        "required": false,
+        "description": "Name of the model selected at first."
+      },
+      {
+        "name": "placeholder",
+        "type": "string",
+        "default": "'Ask anything. Type / for commands'",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "headerText",
+        "type": "string",
+        "default": "'Claude Fable 5.1 is free this weekend'",
+        "required": false,
+        "description": "One line above the box, e.g. a promo. Pass \"\" to hide the header."
+      },
+      {
+        "name": "headerAction",
+        "type": "string",
+        "default": "'Try it'",
+        "required": false,
+        "description": "Label of the header button, which switches to `promotedModel`."
+      },
+      {
+        "name": "promotedModel",
+        "type": "string",
+        "default": "'Claude Fable 5.1'",
+        "required": false,
+        "description": "The model the header talks about; its icon leads the header."
+      },
+      {
+        "name": "onSubmit",
+        "type": "(value: string, model: string, options: PromptSubmitOptions) => unknown",
+        "required": false,
+        "description": "Sends the message. Return a promise to show the Stop button until it settles; `signal` aborts when the user presses Stop. Without it, the component plays a short pretend reply so the demo feels alive."
+      },
+      {
+        "name": "commands",
+        "type": "PromptCommand[]",
+        "default": "DEFAULT_COMMANDS",
+        "required": false,
+        "description": "Shown when the message starts with \"/\". Pass [] to turn the menu off."
+      },
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": ""
+      }
+    ],
+    "events": [
+      {
+        "name": "stop",
+        "description": "Called when the user presses Stop while a reply is in progress."
+      },
+      {
+        "name": "attach",
+        "payload": "files: FileList | File[]",
+        "description": "Called with the files picked, dropped or pasted into the prompt."
+      }
+    ],
+    "slots": []
+  },
+  "halftone-background": {
+    "props": [
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "src",
+        "type": "string",
+        "required": false,
+        "description": "An image to print as dots. It must be same-origin or served with CORS headers. Without one, a lit sphere is drawn."
+      },
+      {
+        "name": "cell",
+        "type": "number",
+        "default": "9",
+        "required": false,
+        "description": "Distance between dots, in px."
+      },
+      {
+        "name": "angle",
+        "type": "number",
+        "default": "45",
+        "required": false,
+        "description": "Screen angle in degrees; 45 is the classic print angle."
+      },
+      {
+        "name": "loupe",
+        "type": "boolean",
+        "default": "true",
+        "required": false,
+        "description": "Show a loupe under the cursor that prints at twice the resolution."
+      }
+    ],
+    "events": [],
+    "slots": [
+      {
+        "name": "default",
+        "description": "Content shown over the dots. Provide an empty slot for a bare background."
+      }
+    ]
+  },
+  "hold-button": {
+    "props": [
+      {
+        "name": "variant",
+        "type": "'red' | 'green' | 'blue' | 'orange' | 'grey'",
+        "default": "'red'",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "holdDuration",
+        "type": "number",
+        "default": "1200",
+        "required": false,
+        "description": "How long (ms) the button has to be held."
+      },
+      {
+        "name": "holdingLabel",
+        "type": "string",
+        "default": "'Keep holding'",
+        "required": false,
+        "description": "Label while holding. Use the `holding` slot for rich content."
+      },
+      {
+        "name": "completeLabel",
+        "type": "string",
+        "required": false,
+        "description": "Label once the hold completes. Use the `complete` slot for rich content."
+      },
+      {
+        "name": "resetAfter",
+        "type": "number",
+        "default": "1800",
+        "required": false,
+        "description": "How long (ms) the complete state shows before resetting. 0 keeps it."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "type",
+        "type": "'button' | 'submit' | 'reset'",
+        "default": "'button'",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": ""
+      }
+    ],
+    "events": [
+      {
+        "name": "holdComplete",
+        "description": "Fires once the button has been held for the full `holdDuration`. A short click or an early release never fires it."
+      }
+    ],
+    "slots": [
+      {
+        "name": "default",
+        "description": "Idle label. Defaults to a verb that matches the variant."
+      },
+      {
+        "name": "holding",
+        "description": ""
+      },
+      {
+        "name": "complete",
+        "description": ""
+      }
+    ]
+  },
+  "morph-popover": {
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "default": "'Feedback'",
+        "required": false,
+        "description": "The button's label, which slides up to become the panel's title."
+      },
+      {
+        "name": "icon",
+        "type": "string",
+        "required": false,
+        "description": "Text shown in place of the default chat icon. Use the `icon` slot for anything richer."
+      },
+      {
+        "name": "placeholder",
+        "type": "string",
+        "default": "'What would make this better?'",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "sentLabel",
+        "type": "string",
+        "default": "'Thanks!'",
+        "required": false,
+        "description": "Shown in the small pill after sending."
+      },
+      {
+        "name": "onSubmit",
+        "type": "((value: string) => void | Promise<void>)",
+        "default": "pretendSend",
+        "required": false,
+        "description": "Called with the text. A promise keeps the panel in its sending state."
+      },
+      {
+        "name": "align",
+        "type": "'start' | 'end'",
+        "default": "'start'",
+        "required": false,
+        "description": "Which edge the panel grows from."
+      },
+      {
+        "name": "width",
+        "type": "number",
+        "default": "340",
+        "required": false,
+        "description": "Panel width in px."
+      },
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": ""
+      }
+    ],
+    "events": [],
+    "slots": [
+      {
+        "name": "icon",
+        "description": ""
+      }
+    ]
+  },
+  "morphic-navbar": {
+    "props": [
+      {
+        "name": "items",
+        "type": "Record<string, NavItem>",
+        "default": "DEFAULT_NAV_ITEMS",
+        "required": false,
+        "description": "Links keyed by their href, in display order."
+      },
+      {
+        "name": "defaultPath",
+        "type": "string",
+        "required": false,
+        "description": "Initially active path. Defaults to the first item's path. When an item's path matches the current route, that item is active instead."
+      },
+      {
+        "name": "compact",
+        "type": "boolean",
+        "default": "false",
+        "required": false,
+        "description": "After 80px of page scroll, fold the bar down to the active link plus a chevron that opens it again."
+      },
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": ""
+      }
+    ],
+    "events": [],
+    "slots": []
+  },
+  "notification-stack": {
+    "props": [
+      {
+        "name": "notifications",
+        "type": "StackNotification[]",
+        "default": "DEFAULT_NOTIFICATIONS",
+        "required": false,
+        "description": "Initial notifications, newest first. The stack tracks dismissals itself."
+      },
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": ""
+      }
+    ],
+    "events": [
+      {
+        "name": "dismiss",
+        "payload": "id: string",
+        "description": "Called after a notification has been swiped or clicked away."
+      }
+    ],
+    "slots": [
+      {
+        "name": "icon",
+        "props": "{ item: StackNotification }",
+        "description": "Icon of a notification, replacing its `icon` component."
+      }
+    ]
+  },
+  "smooth-drawer": {
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "default": "'Order summary'",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "required": false,
+        "description": "Line under the title. Defaults to the item count and arrival estimate."
+      },
+      {
+        "name": "items",
+        "type": "OrderItem[]",
+        "default": "DEFAULT_ITEMS",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "taxRate",
+        "type": "number",
+        "default": "0.08",
+        "required": false,
+        "description": "Tax rate applied to the subtotal."
+      },
+      {
+        "name": "currency",
+        "type": "string",
+        "default": "'USD'",
+        "required": false,
+        "description": "ISO 4217 currency code."
+      },
+      {
+        "name": "triggerLabel",
+        "type": "string",
+        "default": "'Review order'",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "confirmLabel",
+        "type": "string",
+        "default": "'Pay'",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "defaultOpen",
+        "type": "boolean",
+        "default": "false",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "open",
+        "type": "boolean",
+        "required": false,
+        "description": ""
+      }
+    ],
+    "events": [
+      {
+        "name": "update:open",
+        "payload": "value: boolean",
+        "description": ""
+      },
+      {
+        "name": "confirm",
+        "payload": "summary: OrderSummary",
+        "description": "Called with the final breakdown; the sheet closes afterwards."
+      }
+    ],
+    "slots": []
+  }
+}

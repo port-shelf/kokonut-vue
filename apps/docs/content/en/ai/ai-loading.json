@@ -1,0 +1,13 @@
+{
+  "title": "AI State Loading",
+  "description": "Agent progress as a list of steps with a live log, elapsed time and a summary when done.",
+  "keywords": [
+    "terminal log",
+    "console",
+    "agent status",
+    "task runner",
+    "thinking",
+    "processing"
+  ],
+  "icon": "SquareStack"
+}

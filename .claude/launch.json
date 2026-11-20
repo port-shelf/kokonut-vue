@@ -1,0 +1,15 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "kokonut-vue-docs",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": [
+        "--filter",
+        "@kokonut-vue/docs",
+        "dev"
+      ],
+      "port": 5291
+    }
+  ]
+}

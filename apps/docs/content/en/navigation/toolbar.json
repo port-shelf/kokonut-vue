@@ -1,0 +1,14 @@
+{
+  "title": "Tool Dock",
+  "description": "An editor tool dock with a sliding selection plate, shortcut tooltips and flyouts that you can throw to any edge.",
+  "keywords": [
+    "tool dock",
+    "editor toolbar",
+    "tool palette",
+    "keyboard shortcuts",
+    "draggable dock",
+    "figma",
+    "tldraw"
+  ],
+  "icon": "SquareDashedMousePointer"
+}

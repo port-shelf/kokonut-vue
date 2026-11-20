@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="data:," />
+    <title>kokonut-vue</title>
+    <script>
+      // 在首次绘制前定好亮色或暗色，避免闪一下。选择记在 localStorage 的 kv-theme 里（system / light / dark）。
+      (function () {
+        var choice = 'system'
+        try { choice = localStorage.getItem('kv-theme') || 'system' } catch (e) {}
+        var dark = choice === 'dark' || (choice === 'system' && matchMedia('(prefers-color-scheme: dark)').matches)
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light'
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

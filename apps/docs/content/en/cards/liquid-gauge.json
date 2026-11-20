@@ -1,0 +1,15 @@
+{
+  "title": "Liquid Gauge",
+  "description": "A usage meter filled with liquid that sloshes, ripples and bubbles, built with React and a wave simulation.",
+  "keywords": [
+    "gauge",
+    "meter",
+    "progress",
+    "storage",
+    "usage",
+    "slider",
+    "physics",
+    "liquid"
+  ],
+  "icon": "Droplet"
+}
