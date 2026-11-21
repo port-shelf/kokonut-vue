@@ -16,7 +16,17 @@
 - 上游按 `children` 的类型分支（比如纯文字才加渐变）时，在渲染时调用 `useSlots().default?.()` 检查 vnode 类型（Text、Comment、只含文字的 Fragment 算纯文字）。
 - 上游先调用 `onClick?.(e)` 再看 `e.defaultPrevented` 时，在 `defineEmits` 里声明 `click`，否则用户的监听会在我们之后才执行。View Transition 回调里的 `flushSync` 换成 `await nextTick()`。
 - 用来区分受控和非受控的可选 boolean 属性（如 `checked`），在 `withDefaults` 里写 `default: undefined`，否则 Vue 会把它转成 `false`。受控值加回调写成 `xxxChange` 和 `update:xxx` 两个 emit，`v-model:xxx` 也能用。
-- 带清理的 `useEffect` 对应 `watch(源, (值, 旧值, onCleanup) => …)`，读 DOM 时加 `{ flush: 'post' }`。同一个元素既绑 `:style` 又被命令式改样式时，绑定的键和命令式改的键不能重叠：Vue 每次重新渲染都会把绑定的键写回去，盖掉命令式写的值；实在要绑，就让会引起重新渲染的属性也重启效果（例：swoosh-text 的 `accent`）。返回清理函数的 rAF 模拟写成 `setup(el, opts) => cleanup`，用 `onMounted` 启动，再用 `flush: 'post'` 的 `watch` 盯同样的依赖重启；可以拆出内部子组件缩小重新渲染的范围。效果里的异步回调（如 `document.fonts.ready.then`）用清理时置位的 `disposed` 标记挡住，卸载后不再执行。
+- 上游“传了回调才显示按钮”（如 `onRetry && <button>`）：写成函数属性 `onRetry?: () => void`，用的人写 `@retry` 也会填进这个属性；emit 没法知道有没有监听（例：currency-transfer）。
+- 用 `<output aria-live>` 做朗读区时，`vue-a11y/form-control-has-label` 会把它当表单控件报错，在它上一行加 `<!-- eslint-disable-next-line vue-a11y/form-control-has-label -->`。
+- 根元素 `role="slider"` 之类、`tabindex` 是表达式（如 `readOnly ? -1 : 0`）时，`vue-a11y/interactive-supports-focus` 会误报，在上一行加 `<!-- eslint-disable-next-line vue-a11y/interactive-supports-focus -->`（例：liquid-gauge）。
+- `role="img"` 的画布上挂指针事件时，加 `<!-- eslint-disable-next-line vue-a11y/no-static-element-interactions -->`。上游 `a > b !== c > d` 这类混合运算要手动加括号（`style/no-mixed-operators`，`lint:fix` 修不了）。
+- 上游 `ReactNode[]` 类型的页面、幻灯片数组写成 `Component | VNode | string | null` 的数组，用一个函数式组件渲染；同一个 VNode 可能同时出现在两处（比如翻页的两层），渲染时要 `cloneVNode`（例：page-flip 的 `PageContent.ts`）。
+- 修对比度时，文字带 `opacity-*` 而背景是有色填充：按文字色和填充色混合后的颜色算对比度，不是按页面背景（例：page-flip 封面的 opacity-60 → 70）。
+- 修灰色文字对比度时，也要算在悬停、聚焦、选中的底色（常见 zinc-100）上：zinc-500 在 zinc-100 上只有 4.40:1。只写动作的 `aria-label`（如 “Show only Plans”）会触发 `label-content-name-mismatch`：名字先写可见文字再写动作，相邻的文字 span 之间留空格（例：metric-card、card-stack）。`;(x as T).method()` 这种行首分号的写法会被 `lint:fix` 弄坏，先赋值给 `const`。
+- 常见的不达标颜色（小字）：白底上的 `text-amber-600`（3.19）、`text-emerald-600`（3.77）改成 700；`text-zinc-400 dark:text-zinc-500` 改成 `text-zinc-500 dark:text-zinc-400`。axe 没报但按同样算法不达标的同类文字一并改，都记进 a11y-adjustments.json（例：uptime-card）。`inert` 绑成 `true | undefined`，不要绑 `false`。
+- 只在交互后才出现的状态（变化后的橙色值、展开的日志……）axe 静止扫描看不到，要自己按颜色算；不达标就改，哪怕会让步骤的差异上升，不要为了步骤数字好看而留着。“大字”是 24px 以上，或 18.66px 以上且 font-weight ≥ 700；semibold（600）的 16–20px 不算（例：boarding-pass 的 orange-600 → 700）。每条记录只写一个 `file`，`contrast` 亮暗都要写。
+- 把函数 ref 作为属性传给子组件、子组件用 `:ref` 绑定时，属性类型写 `(node: unknown) => void`，在父组件里再转成具体元素类型；写成 `HTMLSpanElement | null` 会过不了类型检查（Vue 传的是 `Element | ComponentPublicInstance | null`）。
+- 带清理的 `useEffect` 对应 `watch(源, (值, 旧值, onCleanup) => …)`，读 DOM 时加 `{ flush: 'post' }`。同一个元素既绑 `:style` 又被命令式改样式时，绑定的键和命令式改的键不能重叠：Vue 每次重新渲染都会把绑定的键写回去，盖掉命令式写的值；实在要绑，就让会引起重新渲染的属性也重启效果（例：swoosh-text 的 `accent`）。命令式循环会写的键（`transform`、`zIndex`……）一律不要用 `:style` 绑初始值，哪怕绑的是不变的对象：父组件任何一次重新渲染（比如关掉详情框）都会把它们写回初始值。初始姿态用局部指令写：`mounted` 里写一次，`getSSRProps` 给服务端渲染同样的内联样式（例：card-stack 的 `v-initial-pose`）。同样适用于 `v-for` 生成的每一项（例：uptime-card 的 `flex-grow`）和 rAF 每帧改写的 SVG 属性（例：spending-ring 的 `transform`，不要绑 `:transform`）。返回清理函数的 rAF 模拟写成 `setup(el, opts) => cleanup`，用 `onMounted` 启动，再用 `flush: 'post'` 的 `watch` 盯同样的依赖重启；可以拆出内部子组件缩小重新渲染的范围。效果里的异步回调（如 `document.fonts.ready.then`）用清理时置位的 `disposed` 标记挡住，卸载后不再执行。
 - 类型是组件的属性（如图标 `LucideIcon`）默认值要写成工厂函数 `() => Archive`，否则 Vue 会把函数默认值当工厂调用。上游用 `useRef` 存“最新回调”的写法在 Vue 里不需要，emit 总是调用当前的监听。
 - `withDefaults` 会被提升，默认值里既不能引用 script setup 里的常量，也不能引用里面定义的函数；放到同目录 `.ts` 里导入，或者写成内联表达式。
 - 别写以分号开头的语句（`;(expr).method()`），`pnpm lint:fix` 会把它改坏；先赋给一个 `const`。
@@ -25,6 +35,12 @@
 - React 在渲染时根据属性派生状态（`if (prev !== prop) setState(…)`）对应 Vue 里对该属性的 `watch`（默认 pre flush），保证新值不会先以旧状态画出来。
 - 上游的 `children: string` 要拆成字或词来排版时，用默认插槽，从插槽 vnode 里取出纯文字并 `trim()`：JSX 会去掉首尾空白，Vue 模板不会，多出的空词会让整行偏移（例：shadow-text）。
 - 拆出的内部子组件要替代上游通过 `cn` 覆盖默认类的 `className`（例：split-flap-text 的 `tileClassName`）时，给子组件声明 `class` 属性并用 `cn` 合并；属性透传只会把类拼起来，冲突的类不会被覆盖。
+- 上游默认导出的名字和 slug 不同时（例：liquid-glass-card 默认导出 `NowPlaying`，marker-text 默认导出演示），`<Name>.vue` 仍然是和 slug 同名的组件（属性表描述它），默认导出另写一个 `.vue`，演示用默认导出；上游的别名导出（如 `NowPlaying as NotificationCenter`）照样在 `index.ts` 里导出。
+- React 里同一段内容在两个分支里套不同外壳时，用一个根元素加 `<component :is>`，没有外壳的分支用一个只渲染插槽的函数式组件，不要复制模板。
+- 上游用辅助函数画的 JSX 插画（场景、图标组合）改成 `.ts` 里的数据（形状列表），模板里用 `<component :is>` 渲染，路径数据原样照抄（例：carousel-cards 的 `scenes.ts`）。上游内联的 `<style href precedence>` 改成单文件组件里不带 scoped 的 `<style>`，关键帧名不变。
+- 上游类名里带 `!` 的工具类（如 `mb-0!`）和旁边说明“为什么”的注释都要照抄：它们通常是在对抗宿主页面的全局样式（smooth-drawer 的 `mb-0!` 抵消上游文档站给所有 `[role="dialog"]` 加的下边距），漏掉了在别的页面环境里才会露出来。
+- 命令式的滚动、拖动引擎写成不依赖框架的函数 `create…(元素…) => dispose`，`onMounted` 里创建、`onBeforeUnmount` 里释放，物理和计时照抄上游（例：carousel-cards 的 `momentum.ts`）。
+- 上游 `motion[tag]` 这种动态标签写成 `<Motion :as="tag">`。几个兄弟组件共享的逐行 DOM 句柄放在普通 `Map` 里，用函数 ref 登记。
 - 根元素就是原生按钮时直接用属性透传；只有根元素是包装层时才需要下面这条。
 - **常被漏掉**：上游任何 ReactNode 属性（`children`、`icon` 等）支持传 `null` 表示不显示时，按规格 FR-2 用对应插槽是否存在（`$slots.default`、`$slots.icon`……）来判断，不用插槽的后备内容：没传插槽显示上游的默认内容，传了（哪怕是空的 `<template #icon />`）就照传入的渲染，空的就什么都不显示。做了这种判断的组件，要在 `registry/components/empty-slots.test.ts` 里加一条测试。
 - registry 里的普通 `.ts` 文件，导出的函数都要写返回类型（lint 规则 `ts/explicit-function-return-type`）。
@@ -53,8 +69,14 @@
    - 假时钟只管 JS 计时器和 rAF，CSS 过渡走真实时间（比如按键时键帽下沉的 transition）。推进假时钟之后如果还有 CSS 过渡在播，strict 步骤要在 `run` 末尾再等一段真实时间（几百毫秒），别截到过渡中途。上游依赖 `transitionend` 的行为（比如 vaul 关闭后才还焦点）要在 `run` 里额外 `await page.waitForTimeout(…)` 等真实时间，否则两边截到的是不同阶段。
    - 进出场动画（motion 的 AnimatePresence、initial/exit）之后的 strict 步骤，在 `run` 末尾调用 `finishAnimations(page)`（`step.ts`）：Web Animations 在假时钟下不会自己走完，上游 motion/react 又要在结束回调里才写最终值，不这样做两边会截到不同状态。按钮名有包含关系时用 `{ name: 'Save', exact: true }`。步骤文件要过 `style/max-statements-per-line`，多条语句写成辅助函数。
    - 推进假时钟一律用 `advanceClock`（50ms 切片），不要直接 `page.clock.runFor`，否则上游 React 的渲染插不进去。按住连发的步骤，松开前要推进到最后一次触发之后足够久（如 900ms），让两边的滚动和提示都播完。
-   - 自动播放或循环的组件，启动时间取决于各自页面的真实加载时间，快进之后两边会停在循环的不同位置。在步骤文件里 `export const options = defineStepOptions({ syncStart: { ready } })`：页面加载期间假时钟暂停，之后每边以 50ms 切片推进直到 `ready(ctx)` 为真，这一刻是两边共同的起点。`ready` 用组件自己的状态做标记（例：type-writer 打出第一个字），不要用“页面加载完”。 `ready` 里只用不会等待的判断（`locator.count()`、`:text-is()` 过滤），不要用 `textContent()` 这类会等元素出现的调用：时钟暂停时上游的演示还没渲染，它会卡 30 秒后报错。 标记最好选第一次状态变化之后才出现的东西（例：glitch-text 的旧文字层），这样上游还没水合的页面不会被误判为已就绪。注意：截图会把 Web Animations 直接跳到终点，靠它做的爆闪、抖动只能比较落定后的状态。
+   - 自动播放或循环的组件，启动时间取决于各自页面的真实加载时间，快进之后两边会停在循环的不同位置。在步骤文件里 `export const options = defineStepOptions({ syncStart: { ready } })`：页面加载期间假时钟暂停，之后每边以 50ms 切片推进直到 `ready(ctx)` 为真，这一刻是两边共同的起点。`ready` 用组件自己的状态做标记（例：type-writer 打出第一个字），不要用“页面加载完”。 `ready` 里只用不会等待的判断（`locator.count()`、`:text-is()` 过滤），不要用 `textContent()` 这类会等元素出现的调用：时钟暂停时上游的演示还没渲染，它会卡 30 秒后报错。 标记最好选第一次状态变化之后才出现的东西（例：glitch-text 的旧文字层），这样上游还没水合的页面不会被误判为已就绪。画布组件没有 DOM 状态可看，可以用 ResizeObserver 写上的 `canvas[width]` 属性做标记（例：activity-terrain 的进场动画由 IntersectionObserver 触发）。注意：截图会把 Web Animations 直接跳到终点，靠它做的爆闪、抖动只能比较落定后的状态。
+   - 步骤里要聚焦演示里的按钮时，用定位器 `waitFor()` 后 `.focus()`，不要从 body 按 Tab：文档站的导航在演示前面，Tab 会落到导航上，接着按 Enter 会把页面导航走（例：receipt-printer）。释放速度用真实 `event.timeStamp` 算的甩动只能用 info，慢拖、键盘操作可以 strict。
+   - 指针悬停会让格子变宽（swell）的组件，点同一个 x 坐标会点到别的格子；要选中特定一格时用键盘（End 再按 N 次 ArrowLeft）（例：uptime-card）。
+   - `capture: 'viewport'` 的步骤里演示容器仍固定在左上角 720 宽、层级最高，会挡住落在那里的点击和拖动（步骤照样 0.00% 但什么都没发生）：点击、拖动放在 x > 720 的地方，被挡住的按钮用聚焦加 Enter；拖动之后焦点会落到 body，按键前先重新聚焦对话框里的按钮。传送到 body 的全屏对话框先查上游 `globals.css` 里的 `[role="dialog"]` 规则（例：lightbox-grid）。步骤文件也会做类型检查，定位用的辅助函数参数写 `string | RegExp`。
+   - 有 `syncStart` 的组件，静止截图也同步：加载期间暂停假时钟，推进到演示挂载，再推进 3 秒截图（`scripts/parity/run.ts` 的 `STATIC_SYNC_MS`）。
    - 进入视口时自动播一下的组件（例：plucked-text 的问候拨弦），开始时间取决于各自页面的加载，第一个 strict 步骤要推进到足够久（plucked-text 用 8 秒），并把 `--steps` 连跑三次确认稳定在 0%；数字在阈值附近晃动说明还没静止，不算通过。
+   - 布局、样式、字体都一致，却有整行文字差 1px（常见于 3D 变换的层）：先在实验脚本里把两边演示容器隐藏再显示，看是不是上游懒加载留下的光栅化状态。是的话在步骤文件里 `export const options = defineStepOptions({ repaint: true })`（静止截图也生效，例：card-flip）。会自己量尺寸或看可见性的组件不要开。
+   - 演示比 720×400 的容器高（静止截图下半部分被裁掉，或步骤里要点的元素在容器外）：先量上游 `.preview-surface` 里演示内容的实际高度，在步骤文件里 `defineStepOptions({ box: { height } })`，高度取能装下内容的最小值，400 到 720 之间（静止截图也生效，例：bento-grid 720、card-stack 600）。宽度固定 720，不要为了装下内容改组件或演示。差异数字低不代表装下了：两边被裁掉同样的部分时差异照样接近 0，一定要打开 side 图看上下边缘（例：carousel-cards 在 400 时 0.01% 但标题被裁）。
    - `finishAnimations` 会跳过无限循环的动画（比如闪烁的光标），只结束有限时长的动画。
    - 拖动类组件注意速度阈值：10 帧 × 16ms 拖 150px 约 940px/s，会被当成甩动直接提交；要测“提前松手回弹”就放慢（如 40ms 一帧）。
    - 根元素是链接的组件，步骤里用 `getByRole('link')`；松开鼠标前先把指针移出元素，否则会点到链接跳走，两边就对不上了。

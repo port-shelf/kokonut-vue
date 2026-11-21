@@ -839,6 +839,608 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "card-flip",
+      "type": "registry:component",
+      "title": "Flick Card",
+      "description": "A two-sided card you spin with a drag or a flick, with thickness, light and a floor shadow that follow the angle.",
+      "files": [
+        {
+          "path": "components/kokonut-vue/CardFlip/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/CardFlip/flick.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/CardFlip/ticket.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/CardFlip/TicketField.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/CardFlip/TicketFront.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/CardFlip/TicketBack.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/CardFlip/CardFlip.vue",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "card-stack",
+      "type": "registry:component",
+      "title": "Throw Deck",
+      "description": "A pile of image cards you drag, flick off the top and send under the deck, with arrow keys and a details view.",
+      "dependencies": [
+        "@lucide/vue",
+        "motion-v"
+      ],
+      "files": [
+        {
+          "path": "components/kokonut-vue/CardStack/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/CardStack/physics.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/CardStack/defaults.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/CardStack/DeckArt.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/CardStack/CardStack.vue",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "liquid-glass-card",
+      "type": "registry:component",
+      "title": "Now Playing",
+      "description": "Music card with a spinning disc you can grab and turn to scrub, built with Vue and Tailwind CSS.",
+      "dependencies": [
+        "@lucide/vue",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "button",
+        "card"
+      ],
+      "files": [
+        {
+          "path": "components/kokonut-vue/LiquidGlassCard/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/LiquidGlassCard/engine.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/LiquidGlassCard/defaults.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/LiquidGlassCard/glass.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/LiquidGlassCard/GlassFilter.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/LiquidGlassCard/Disc.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/LiquidGlassCard/Tonearm.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/LiquidGlassCard/RollDigit.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/LiquidGlassCard/RollingTime.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/LiquidGlassCard/LiquidButton.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/LiquidGlassCard/LiquidGlassCard.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/LiquidGlassCard/NowPlaying.vue",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "apple-activity-card",
+      "type": "registry:component",
+      "title": "Apple Activity Card",
+      "description": "Activity rings that draw with a count-up, lap past 100% with a shadowed end cap and dim to focus, built with Vue and Motion.",
+      "dependencies": [
+        "motion-v"
+      ],
+      "files": [
+        {
+          "path": "components/kokonut-vue/AppleActivityCard/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AppleActivityCard/defaults.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AppleActivityCard/ring.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AppleActivityCard/ActivityRing.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AppleActivityCard/ActivityLegend.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AppleActivityCard/AppleActivityCard.vue",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "bento-grid",
+      "type": "registry:component",
+      "title": "Widget Grid",
+      "description": "Dashboard widgets you lift, drag and resize on a 6-column grid, with spring physics and full keyboard support.",
+      "dependencies": [
+        "@lucide/vue",
+        "motion-v"
+      ],
+      "files": [
+        {
+          "path": "components/kokonut-vue/BentoGrid/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/BentoGrid/defaults.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/BentoGrid/engine.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/BentoGrid/layout.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/BentoGrid/styles.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/BentoGrid/NodeOut.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/BentoGrid/RevenueWidget.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/BentoGrid/UsersWidget.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/BentoGrid/TimelineWidget.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/BentoGrid/NotesWidget.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/BentoGrid/UptimeWidget.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/BentoGrid/StorageWidget.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/BentoGrid/WidgetCell.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/BentoGrid/BentoGrid.vue",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "currency-transfer",
+      "type": "registry:component",
+      "title": "Currency Transfer",
+      "description": "Transfer tracker that converts the amount in place, walks through each step on a filling rail and ends with a copyable reference.",
+      "dependencies": [
+        "@lucide/vue"
+      ],
+      "files": [
+        {
+          "path": "components/kokonut-vue/CurrencyTransfer/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/CurrencyTransfer/defaults.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/CurrencyTransfer/format.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/CurrencyTransfer/useProgress.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/CurrencyTransfer/RollingNumber.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/CurrencyTransfer/SwapSymbol.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/CurrencyTransfer/StepNode.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/CurrencyTransfer/TxnId.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/CurrencyTransfer/CurrencyTransfer.vue",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "carousel-cards",
+      "type": "registry:component",
+      "title": "Momentum Rail",
+      "description": "A card rail you flick with momentum, snapping on a spring, with scroll-driven cover-flow depth and parallax.",
+      "dependencies": [
+        "@lucide/vue"
+      ],
+      "files": [
+        {
+          "path": "components/kokonut-vue/CarouselCards/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/CarouselCards/defaults.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/CarouselCards/scenes.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/CarouselCards/momentum.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/CarouselCards/RailScene.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/CarouselCards/FavoriteButton.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/CarouselCards/RailCard.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/CarouselCards/CarouselCards.vue",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "liquid-gauge",
+      "type": "registry:component",
+      "title": "Liquid Gauge",
+      "description": "A usage meter filled with liquid that sloshes, ripples and bubbles, built with React and a wave simulation.",
+      "files": [
+        {
+          "path": "components/kokonut-vue/LiquidGauge/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/LiquidGauge/liquid.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/LiquidGauge/GaugeText.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/LiquidGauge/LiquidGauge.vue",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "activity-terrain",
+      "type": "registry:component",
+      "title": "Activity Terrain",
+      "description": "A contribution heatmap that tilts up into a 3D terrain you can turn, built with React and canvas.",
+      "files": [
+        {
+          "path": "components/kokonut-vue/ActivityTerrain/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/ActivityTerrain/defaults.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/ActivityTerrain/terrain.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/ActivityTerrain/ActivityTerrain.vue",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "page-flip",
+      "type": "registry:component",
+      "title": "Page Flip",
+      "description": "A book you turn by the corner. Drag a page over the spine or tap to turn it.",
+      "dependencies": [
+        "motion-v"
+      ],
+      "files": [
+        {
+          "path": "components/kokonut-vue/PageFlip/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/PageFlip/fold.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/PageFlip/defaults.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/PageFlip/PageContent.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/PageFlip/Paper.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/PageFlip/NavButton.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/PageFlip/CoverPage.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/PageFlip/WelcomePage.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/PageFlip/CoursePage.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/PageFlip/BackPage.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/PageFlip/PageFlip.vue",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "receipt-printer",
+      "type": "registry:component",
+      "title": "Receipt Printer",
+      "description": "A receipt that prints line by line, then tears off and falls when you pull it, built with React.",
+      "files": [
+        {
+          "path": "components/kokonut-vue/ReceiptPrinter/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/ReceiptPrinter/printer.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/ReceiptPrinter/Receipt.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/ReceiptPrinter/ReceiptPrinter.vue",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "metric-card",
+      "type": "registry:component",
+      "title": "Metric Card",
+      "description": "A revenue KPI card. Scrub a day, drag a range, or pick a segment; the number rolls, the line morphs and the breakdown follows.",
+      "files": [
+        {
+          "path": "components/kokonut-vue/MetricCard/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/MetricCard/metric.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/MetricCard/RollingNumber.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/MetricCard/Breakdown.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/MetricCard/MetricCard.vue",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "uptime-card",
+      "type": "registry:component",
+      "title": "Uptime Card",
+      "description": "A status page card with 90 days per service that swell under the cursor, and a day you click opens its incident log.",
+      "dependencies": [
+        "@lucide/vue"
+      ],
+      "files": [
+        {
+          "path": "components/kokonut-vue/UptimeCard/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/UptimeCard/uptime.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/UptimeCard/defaults.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/UptimeCard/UptimeCard.vue",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "spending-ring",
+      "type": "registry:component",
+      "title": "Spending Ring",
+      "description": "A spending breakdown you spin like a dial; flick the ring and it settles with a category under the marker.",
+      "files": [
+        {
+          "path": "components/kokonut-vue/SpendingRing/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/SpendingRing/spending.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/SpendingRing/defaults.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/SpendingRing/SpendingRing.vue",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "boarding-pass",
+      "type": "registry:component",
+      "title": "Boarding Pass",
+      "description": "A boarding pass that keeps itself current. When the gate or times change, only the changed characters roll over, the old value struck through.",
+      "dependencies": [
+        "@lucide/vue",
+        "motion-v"
+      ],
+      "files": [
+        {
+          "path": "components/kokonut-vue/BoardingPass/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/BoardingPass/boarding.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/BoardingPass/BoardingFlap.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/BoardingPass/BoardingField.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/BoardingPass/BoardingBarcode.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/BoardingPass/BoardingPass.vue",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "lightbox-grid",
+      "type": "registry:component",
+      "title": "Lightbox Grid",
+      "description": "A photo grid whose thumbnails grow into a full view and fly back to their slot when you drag them down.",
+      "dependencies": [
+        "motion-v"
+      ],
+      "files": [
+        {
+          "path": "components/kokonut-vue/LightboxGrid/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/LightboxGrid/geometry.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/LightboxGrid/defaults.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/LightboxGrid/LightboxButton.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/LightboxGrid/LightboxViewer.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/LightboxGrid/LightboxGrid.vue",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }

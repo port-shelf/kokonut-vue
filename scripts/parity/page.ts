@@ -3,12 +3,13 @@ import type { Buffer } from 'node:buffer'
 import type { Browser, BrowserContext, Page } from 'playwright'
 import type { Scheme } from './report.ts'
 import { chromium } from 'playwright'
+import { advanceClock } from './step.ts'
 
 export const VIEWPORT = { width: 1280, height: 720 }
 export const BOX = { width: 720, height: 400 }
 export const START = Date.parse('2026-01-01T00:00:00Z')
 /** 加载完后统一快进到的时刻（假时钟），要比页面加载用的时间长。 */
-export const SETTLE_AT = START + 15_000
+export const SETTLE_AT = START + 30_000
 /** 快进到 SETTLE_AT 之后再逐帧推进的帧数（每帧 16ms），见 openDemo。 */
 const SETTLE_FRAMES = 4
 const BACKGROUND: Record<Scheme, string> = { light: '#ffffff', dark: '#000000' }
@@ -31,10 +32,12 @@ const SEEDED_RANDOM = `(() => {
   }
 })()`
 
-export function boxCss(selector: string, scheme: Scheme): string {
+export interface BoxSize { width: number, height: number }
+
+export function boxCss(selector: string, scheme: Scheme, box: BoxSize = BOX): string {
   return `${selector} {
     position: fixed !important; inset: 0 auto auto 0 !important; z-index: 2147483647 !important;
-    width: ${BOX.width}px !important; height: ${BOX.height}px !important; min-height: 0 !important;
+    width: ${box.width}px !important; height: ${box.height}px !important; min-height: 0 !important;
     margin: 0 !important; padding: 32px !important; box-sizing: border-box !important; border: 0 !important;
     display: flex !important; align-items: center !important; justify-content: center !important;
     background: ${BACKGROUND[scheme]} !important; overflow: hidden !important; transform: none !important;
@@ -60,10 +63,42 @@ export interface OpenDemoOptions {
    * 也不快进到 SETTLE_AT；之后由调用方一点点推进假时钟直到组件就绪。
    */
   syncStart?: boolean
+  /** 加载完后隐藏再显示演示容器，见 StepOptions.repaint。 */
+  repaint?: boolean
+  /** 演示容器的尺寸，默认 BOX；见 StepOptions.box。 */
+  box?: BoxSize
 }
 
+/**
+ * 把演示容器隐藏一下再显示，让两边都从一次全新的绘制开始（只在 repaint 选项打开时做，见 StepOptions.repaint）。
+ * 上游的懒加载演示会留下光栅化状态：card-flip 正面那层 translateZ 的文字比全新绘制低 1px，
+ * 隐藏再显示之后上游和我们完全一致（同一份 DOM 在两边页面里也一致）。
+ */
+async function repaint(page: Page, selector: string): Promise<void> {
+  await page.evaluate(s => (document.querySelector(s) as HTMLElement).style.setProperty('display', 'none', 'important'), selector)
+  await page.waitForTimeout(50)
+  await page.evaluate(s => (document.querySelector(s) as HTMLElement).style.removeProperty('display'), selector)
+  await page.waitForTimeout(50)
+}
+
+/** 上游站点偶尔很慢或连不上；这类错误（网络超时、加载超过快进点）换一个新页面重试。 */
+const RETRYABLE = /Timeout \d+ms exceeded|net::ERR_|超过了快进点/
+const ATTEMPTS = 3
+
 /** 打开演示页：假时钟在加载前装好，加载完等字体和容器，套上统一的盒子，再快进到 SETTLE_AT 暂停（syncStart 时不快进，见 OpenDemoOptions）。 */
-export async function openDemo(context: BrowserContext, url: string, selector: string, scheme: Scheme, { syncStart = false }: OpenDemoOptions = {}): Promise<Page> {
+export async function openDemo(context: BrowserContext, url: string, selector: string, scheme: Scheme, options: OpenDemoOptions = {}): Promise<Page> {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return await openDemoOnce(context, url, selector, scheme, options)
+    }
+    catch (error) {
+      if (attempt >= ATTEMPTS || !RETRYABLE.test(error instanceof Error ? error.message : String(error)))
+        throw error
+    }
+  }
+}
+
+async function openDemoOnce(context: BrowserContext, url: string, selector: string, scheme: Scheme, { syncStart = false, repaint: shouldRepaint = false, box = BOX }: OpenDemoOptions): Promise<Page> {
   const page = await context.newPage()
   try {
     await page.clock.install({ time: START })
@@ -78,7 +113,9 @@ export async function openDemo(context: BrowserContext, url: string, selector: s
     const now = await page.evaluate(() => Date.now())
     if (!syncStart && now >= SETTLE_AT)
       throw new Error(`页面加载用了 ${now - START}ms（假时钟），超过了快进点，调大 SETTLE_AT`)
-    await page.addStyleTag({ content: boxCss(selector, scheme) })
+    await page.addStyleTag({ content: boxCss(selector, scheme, box) })
+    if (shouldRepaint)
+      await repaint(page, selector)
     await page.evaluate((attr) => {
       for (const child of document.body.children)
         child.setAttribute(attr, '')
@@ -98,10 +135,40 @@ export async function openDemo(context: BrowserContext, url: string, selector: s
   }
 }
 
-export async function capture(context: BrowserContext, url: string, selector: string, scheme: Scheme): Promise<Buffer> {
-  const page = await openDemo(context, url, selector, scheme)
+/** 时钟暂停加载时，上游的懒加载演示要推进假时钟才会挂载：按 50ms 切片推进，直到演示容器里出现文字或图形。 */
+async function advanceUntilMounted(page: Page, selector: string, maxMs = 10_000): Promise<void> {
+  for (let waited = 0; waited <= maxMs; waited += 50) {
+    const mounted = await page.evaluate((s) => {
+      const root = document.querySelector(s) as HTMLElement | null
+      return !!root && (root.textContent?.trim() || !!root.querySelector('svg, canvas, img, video'))
+    }, selector)
+    if (mounted)
+      return
+    await page.clock.runFor(50)
+  }
+  throw new Error(`演示在 ${maxMs}ms（假时钟）内没有挂载`)
+}
+
+/** 静止截图同步挂载后等多少真实毫秒（见 capture）。 */
+const MOUNT_SETTLE_REAL_MS = 500
+
+export interface CaptureOptions extends OpenDemoOptions {
+  /** 打开后再按 50ms 切片推进多少假毫秒才截图（配合 syncStart：两边在同一假时刻挂载，推进同样的时长就停在循环的同一位置）。 */
+  advanceMs?: number
+}
+
+export async function capture(context: BrowserContext, url: string, selector: string, scheme: Scheme, { advanceMs = 0, ...options }: CaptureOptions = {}): Promise<Buffer> {
+  const page = await openDemo(context, url, selector, scheme, options)
   try {
-    return await page.screenshot({ clip: { x: 0, y: 0, ...BOX }, animations: 'disabled', caret: 'hide' })
+    if (options.syncStart) {
+      await advanceUntilMounted(page, selector)
+      // 挂载后假时钟停着，等一段真实时间让 React 的调度（MessageChannel，不受假时钟控制）把 effect 跑完，
+      // 组件的定时器就都从挂载这一刻开始计时；否则上游的 effect 晚于我们注册，循环位置对不上。
+      await page.waitForTimeout(MOUNT_SETTLE_REAL_MS)
+    }
+    // 切片之间让真实事件循环转一下（见 advanceClock），同上。
+    await advanceClock(page, advanceMs)
+    return await page.screenshot({ clip: { x: 0, y: 0, ...(options.box ?? BOX) }, animations: 'disabled', caret: 'hide' })
   }
   finally {
     await page.close()

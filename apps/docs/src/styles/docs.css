@@ -5,8 +5,20 @@
 /* registry 里的组件源码不在 apps/docs 下，要显式告诉 Tailwind 去扫描。 */
 @source '../../../../registry';
 
-/* 和 shadcn-vue、上游文档站一样，暗色用 <html> 上的 dark 类（组件里也可能直接切这个类，比如 switch-button）。 */
-@custom-variant dark (&:where(.dark, .dark *));
+/* 和上游文档站（next/font 生成的）一样的 Geist 后备字体：Geist 里没有的字符（▲、→ 这类符号）先用调过尺寸的 Arial 画，
+   Arial 也没有的（中日韩文字）再落到后面的字体。数值抄自上游页面的 @font-face。 */
+@font-face {
+  font-family: 'Geist Fallback';
+  src: local('Arial');
+  ascent-override: 95.94%;
+  descent-override: 28.16%;
+  line-gap-override: 0%;
+  size-adjust: 104.76%;
+}
+
+/* 和 shadcn-vue、上游文档站一样，暗色用 <html> 上的 dark 类（组件里也可能直接切这个类，比如 switch-button）。
+   用 :is 而不是 :where：和上游的 &:is(.dark *) 一样带一个类的优先级，dark: 才能压过同属性的 focus-visible: 这类变体（例：page-flip 的翻页按钮焦点环）。 */
+@custom-variant dark (&:is(.dark, .dark *));
 
 /* ---------- shadcn-vue 主题变量（neutral）：组件依赖的 shadcn-vue 基础组件和 bg-background 这类工具类要用 ---------- */
 
@@ -102,6 +114,14 @@
  */
 :where(.stage, .spot-stage, body > :not(#app)) button { outline: none; cursor: pointer; }
 
+/*
+ * 同样，上游 app/globals.css 有一条不分层的 `[role="dialog"] { margin-bottom: 20px; }`，
+ * 上游演示里所有对话框都多出这段下边距（card-stack 的详情框因此在居中的遮罩里高 10px）。作用范围同上，
+ * 另外包括直接传送到 body 下的对话框本身（lightbox-grid 的 fixed inset-0 查看器因此在上游矮 20px）。
+ */
+:where(.stage, .spot-stage, body > :not(#app)) [role='dialog'],
+:where(body) > [role='dialog'] { margin-bottom: 20px; }
+
 /* 下面全部放在 components 层：组件演示里的 Tailwind 工具类（utilities 层）总能覆盖这些全局样式。 */
 @layer components {
 /* kokonut-vue 文档站样式。视觉跟随上游 kokonutui.com（效果图见 docs/previews/，2026-11-19 评审通过）：
@@ -128,7 +148,7 @@
   --kv-syn-attr: #1d4ed8;
   --kv-syn-com: #737373;
 
-  --kv-sans: 'Geist Variable', 'PingFang SC', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Apple SD Gothic Neo', 'Noto Sans CJK SC', 'Noto Sans KR', system-ui, sans-serif;
+  --kv-sans: 'Geist Variable', 'Geist Fallback', 'PingFang SC', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Apple SD Gothic Neo', 'Noto Sans CJK SC', 'Noto Sans KR', system-ui, sans-serif;
   --kv-mono: 'Geist Mono Variable', ui-monospace, 'SFMono-Regular', Menlo, monospace;
 
   --kv-header-h: 48px;

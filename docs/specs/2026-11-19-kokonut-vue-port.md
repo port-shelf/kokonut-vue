@@ -281,3 +281,14 @@ project: kokonut-vue
 - 2026-11-20 开始 T10（按钮，按 `docs/porting.md` 逐个进行）。particle-button、v0-button 完成。期间对齐了三处文档站环境：内置的基础 Button 改用上游文档站自带 button.tsx 的样式（zinc、`h-10`、带偏移的聚焦环，见 `apps/docs/src/vendor/README.md`）；圆角刻度改成上游的（`--radius: 0.5rem`，lg = radius，md、sm 各减 2px、4px，xl 起用 Tailwind 默认）；演示区和浮层里的按钮照上游去掉 outline。对齐后已移植的 9 个组件 parity 全部 ≤ 0.23%。smooth-drawer 的 escape 步骤补了真实时间等待（vaul 在 transitionend 后才还焦点）。
 - 2026-11-20 gradient-button、attract-button、command-button 完成。文档站暗色改为 `<html>` 上的 `dark` 类（原来是 `data-theme` 属性），和 shadcn-vue、上游一致：switch-button 这类组件会直接切这个类。主题状态改成全站共享（`useTheme()` 提供 `choice`、`resolved`、`cycle`、`setTheme`），组件演示和顶栏的主题按钮改的是同一份状态，组件自己切了 `dark` 类时状态也会跟上。
 - 2026-11-20 按钮类进展：switch-button、slide-text-button、pull-cord、tear-button、bell-button、undo-button、slide-to-confirm 完成，save-button 收尾中。又对齐了一处演示环境：上游演示框在 `.prose` 容器里，继承绝对行高 28px（1.75rem），`.stage` 改为 16px / 1.75rem（body 仍是 1.5，Teleport 的浮层在 .prose 外面，和上游一致）。a11y 调整记录扩展为也记 ARIA 问题（`kind: "aria"`），switch-button 的可访问名称改为和屏幕一致；tear-button、slide-to-confirm 各有对比度调整。新增 `registry/components/empty-slots.test.ts`，验证“传空插槽就不显示”。交互步骤校验会拒绝不认识的字段。
+- 2026-11-21 文字类 10 个组件完成并提交（1c8352c）。交互步骤加了 `syncStart`（自动播放、循环的组件：加载期间暂停假时钟，各自推进到 `ready` 为真的那一刻作为共同起点），快进点 SETTLE_AT 放宽到 30 秒，之后再逐帧推进 4 帧让连环 rAF 走完。
+- 2026-11-21 卡片类 17 个组件全部完成（新移植 16 个，notification-stack 是试点时做的）。smooth-drawer 补回漏掉的上游 `mb-0!`（抵消宿主页面给对话框加的下边距）。对比工具新增：
+  - 步骤文件的 `options` 也作用于静止截图。`repaint: true` 把演示容器隐藏再显示，消掉上游懒加载留下的光栅化状态（card-flip）。`box: { height }` 把 720×400 的容器加高到最多 720，用于更高的演示（bento-grid、card-stack、page-flip 等）；差异数字低不代表装下了，要看 side 图。
+  - 有 `syncStart` 的组件，静止截图也在暂停的时钟下挂载、等 500ms 真实时间让上游的 effect 注册完，再按切片推进 3 秒截图（原来不让出事件循环，上游的计时器晚注册，dynamic-text 暗色差 14.66%）。
+  - 打开上游页面遇到超时、网络错误、加载超过快进点时最多重试 3 次（上游是线上站点，经常慢）。
+  - cart-button 的 `cherries-to-limit` 改成 info：一长串步骤之后上游的限额气泡停在 opacity 0（motion/react 在假时钟下的问题，单独执行正常），气泡已由 `hold-plus-limit` 严格比较，后面加了气泡消失后的 strict 步骤。
+- 2026-11-21 又对齐了三处文档站环境：
+  - 暗色变体由 `&:where(.dark, .dark *)` 改成 `&:is(.dark, .dark *)`，和上游一样带一个类的优先级，`dark:` 才能压过同属性的 `focus-visible:`（page-flip 的焦点环）。
+  - 加上和上游（next/font）一样的 `Geist Fallback`（调过尺寸的本地 Arial），Geist 里没有的符号（▲ 等）不再落到 PingFang（metric-card 整行偏 1px）。
+  - 上游全局 `[role="dialog"] { margin-bottom: 20px }` 的镜像规则扩展到直接传送到 body 下的对话框（lightbox-grid 的全屏查看器）。
+  - 每次改完都跑了全部组件的静止对比，没有变差的。

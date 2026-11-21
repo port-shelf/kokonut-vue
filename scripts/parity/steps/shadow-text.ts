@@ -1,5 +1,8 @@
 import type { StepContext } from '../step.ts'
-import { defineSteps } from '../step.ts'
+import { defineStepOptions, defineSteps } from '../step.ts'
+
+// 演示比默认的 400px 容器高，加高容器，整个演示都参与比较。
+export const options = defineStepOptions({ box: { height: 540 } })
 
 // 演示：<ShadowText as="h2">Golden hour, every day.</ShadowText>，影子由 rAF 缓动（受假时钟控制），
 // 太阳位置读读者的真实时钟，两边同一时刻加载所以一致；pointermove 是真实事件。

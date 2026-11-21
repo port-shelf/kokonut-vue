@@ -193,6 +193,8 @@ function handleConfirm() {
       <DrawerContent
         :class="cn(
           'fixed inset-x-0 bottom-0 z-50 mx-auto flex w-full max-w-[420px] flex-col rounded-t-2xl border border-zinc-200 border-b-0 bg-white outline-none dark:border-zinc-800 dark:bg-zinc-950',
+          // Sit flush on the bottom edge even if the host styles dialogs with a margin.
+          'mb-0!',
           'will-change-transform transform-[translate3d(var(--drawer-swipe-movement-x,0px),calc(var(--drawer-snap-point-offset,0px)+var(--drawer-swipe-movement-y,0px)),0)]',
           'transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] data-swiping:select-none data-swiping:duration-0',
           'data-[state=open]:animate-in data-[state=open]:slide-in-from-bottom data-[state=closed]:animate-out data-[state=closed]:slide-out-to-bottom',

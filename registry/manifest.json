@@ -1,7 +1,17 @@
 {
+  "activity-terrain": {
+    "upstreamPath": "components/kokonutui/activity-terrain.tsx",
+    "upstreamBlob": "4ccdd9c7b485002b8c0d66a19b3635864f232165",
+    "status": "ported"
+  },
   "ai-prompt": {
     "upstreamPath": "components/kokonutui/ai-prompt.tsx",
     "upstreamBlob": "816e156fcfbd28b24aa3cfb9a9f1d410a0d6f08e",
+    "status": "ported"
+  },
+  "apple-activity-card": {
+    "upstreamPath": "components/kokonutui/apple-activity-card.tsx",
+    "upstreamBlob": "3645ad49f79751e9001f2fcabbf779db45540286",
     "status": "ported"
   },
   "attract-button": {
@@ -12,6 +22,31 @@
   "bell-button": {
     "upstreamPath": "components/kokonutui/bell-button.tsx",
     "upstreamBlob": "aeac4befdaf586bad2aa1faf623d1df8bf0e0046",
+    "status": "ported"
+  },
+  "bento-grid": {
+    "upstreamPath": "components/kokonutui/bento-grid.tsx",
+    "upstreamBlob": "641c37cc96ee29986d6f3a139f341897cffdf1bb",
+    "status": "ported"
+  },
+  "boarding-pass": {
+    "upstreamPath": "components/kokonutui/boarding-pass.tsx",
+    "upstreamBlob": "d451434dfee2f448adb0da2ff88f9526d32849d8",
+    "status": "ported"
+  },
+  "card-flip": {
+    "upstreamPath": "components/kokonutui/card-flip.tsx",
+    "upstreamBlob": "00a756f8c59eacee191406c9d6810cdb2ef6e3df",
+    "status": "ported"
+  },
+  "card-stack": {
+    "upstreamPath": "components/kokonutui/card-stack.tsx",
+    "upstreamBlob": "b45e47920bd010b3286e1456e443bbd12c594805",
+    "status": "ported"
+  },
+  "carousel-cards": {
+    "upstreamPath": "components/kokonutui/carousel-cards.tsx",
+    "upstreamBlob": "ddab0b6488d83145f7fe3335ebc32feb9fcac764",
     "status": "ported"
   },
   "cart-button": {
@@ -27,6 +62,11 @@
   "cradle-text": {
     "upstreamPath": "components/kokonutui/cradle-text.tsx",
     "upstreamBlob": "dccbcb49324653822bcf5c8172d0cf69ce13383d",
+    "status": "ported"
+  },
+  "currency-transfer": {
+    "upstreamPath": "components/kokonutui/currency-transfer.tsx",
+    "upstreamBlob": "61369aa5b996046d85058af4036680e8ed97189e",
     "status": "ported"
   },
   "dynamic-text": {
@@ -54,9 +94,29 @@
     "upstreamBlob": "aa27ee1aea10b3caf0af92d5186806e0a9df9af3",
     "status": "ported"
   },
+  "lightbox-grid": {
+    "upstreamPath": "components/kokonutui/lightbox-grid.tsx",
+    "upstreamBlob": "94ca3bc857e38de4477ee9da34484e814a0f0a30",
+    "status": "ported"
+  },
+  "liquid-gauge": {
+    "upstreamPath": "components/kokonutui/liquid-gauge.tsx",
+    "upstreamBlob": "a2522042523da15a70dc4b789d459515169c01b5",
+    "status": "ported"
+  },
+  "liquid-glass-card": {
+    "upstreamPath": "components/kokonutui/liquid-glass-card.tsx",
+    "upstreamBlob": "55e187420dc3ab65ac972eb0af388902212af747",
+    "status": "ported"
+  },
   "marker-text": {
     "upstreamPath": "components/kokonutui/marker-text.tsx",
     "upstreamBlob": "4f332e2f2d82ae3f791886aebcc5a61f967c0410",
+    "status": "ported"
+  },
+  "metric-card": {
+    "upstreamPath": "components/kokonutui/metric-card.tsx",
+    "upstreamBlob": "bbfcac3c601f26d7fe20896583eeaff296fd8395",
     "status": "ported"
   },
   "morph-popover": {
@@ -74,6 +134,11 @@
     "upstreamBlob": "8fcad5aa16e04b503cf1b0e28fa4fa1bb9a508c6",
     "status": "ported"
   },
+  "page-flip": {
+    "upstreamPath": "components/kokonutui/page-flip.tsx",
+    "upstreamBlob": "de253172cfdbcfcdb2384271e306adf1a7466c51",
+    "status": "ported"
+  },
   "particle-button": {
     "upstreamPath": "components/kokonutui/particle-button.tsx",
     "upstreamBlob": "4794c7669e9a6b6e8536e09f8fa4c81c82e15a53",
@@ -87,6 +152,11 @@
   "pull-cord": {
     "upstreamPath": "components/kokonutui/pull-cord.tsx",
     "upstreamBlob": "502e267d88b3e16beb2ca2034206010671ee8339",
+    "status": "ported"
+  },
+  "receipt-printer": {
+    "upstreamPath": "components/kokonutui/receipt-printer.tsx",
+    "upstreamBlob": "0e65532e63ebb6e129ade385f4cdecd54648aefa",
     "status": "ported"
   },
   "save-button": {
@@ -112,6 +182,11 @@
   "smooth-drawer": {
     "upstreamPath": "components/kokonutui/smooth-drawer.tsx",
     "upstreamBlob": "2fe4106a39f47c8c9c32ba8c64e686e469ba34fa",
+    "status": "ported"
+  },
+  "spending-ring": {
+    "upstreamPath": "components/kokonutui/spending-ring.tsx",
+    "upstreamBlob": "a74ff90218c6dede91be161730e23f862a1572cc",
     "status": "ported"
   },
   "split-flap-text": {
@@ -147,6 +222,11 @@
   "undo-button": {
     "upstreamPath": "components/kokonutui/undo-button.tsx",
     "upstreamBlob": "efdac481e84de49174c641e9882fd83229acb668",
+    "status": "ported"
+  },
+  "uptime-card": {
+    "upstreamPath": "components/kokonutui/uptime-card.tsx",
+    "upstreamBlob": "63b2897cbbd5e7a5bf196e75f4cccdf0b232c420",
     "status": "ported"
   },
   "use-auto-resize-textarea": {

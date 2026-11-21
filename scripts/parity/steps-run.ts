@@ -1,6 +1,7 @@
 /** pnpm parity --steps 的运行部分：两边各开一个页面，按顺序执行步骤并逐步截图比较。 */
 import type { Buffer } from 'node:buffer'
 import type { Browser, Page } from 'playwright'
+import type { BoxSize } from './page.ts'
 import type { Scheme } from './report.ts'
 import type { Side, Step, StepOptions } from './step.ts'
 import type { StepJudged, StepResult } from './steps-report.ts'
@@ -29,13 +30,18 @@ export async function loadSteps(slug: string): Promise<LoadedSteps> {
   return { steps: mod.default as Step[], options: (mod.options ?? {}) as StepOptions }
 }
 
-async function snap(page: Page, step: Step): Promise<Buffer> {
+/** 步骤选项里的 box 只改高度，宽度固定，保证响应式布局两边一样。 */
+export function stepBox(options: StepOptions): BoxSize {
+  return { width: BOX.width, height: options.box?.height ?? BOX.height }
+}
+
+async function snap(page: Page, step: Step, box: BoxSize): Promise<Buffer> {
   const viewport = step.capture === 'viewport'
   if (viewport)
     await page.evaluate(cls => document.documentElement.classList.add(cls), VIEWPORT_CLASS)
   try {
     return await page.screenshot({
-      ...(viewport ? {} : { clip: { x: 0, y: 0, ...BOX } }),
+      ...(viewport ? {} : { clip: { x: 0, y: 0, ...box } }),
       animations: 'disabled',
       caret: 'hide',
     })
@@ -52,7 +58,7 @@ async function playSide(browser: Browser, steps: Step[], options: StepOptions, u
   const shots: Array<Buffer | string> = []
   try {
     const sync = options.syncStart
-    const page = await openDemo(context, url, SELECTORS[side], scheme, { syncStart: !!sync })
+    const page = await openDemo(context, url, SELECTORS[side], scheme, { syncStart: !!sync, repaint: options.repaint, box: stepBox(options) })
     const ctx = createContext(page, page.locator(SELECTORS[side]).first(), side)
     if (sync) {
       try {
@@ -72,7 +78,7 @@ async function playSide(browser: Browser, steps: Step[], options: StepOptions, u
         await step.run?.(ctx)
         if (step.advance)
           await advanceClock(page, step.advance)
-        shots.push(await snap(page, step))
+        shots.push(await snap(page, step, stepBox(options)))
       }
       catch (error) {
         broken = `${side} 的步骤“${step.name}”出错：${error instanceof Error ? error.message.split('\n')[0] : String(error)}`

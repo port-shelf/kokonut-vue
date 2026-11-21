@@ -110,6 +110,17 @@ describe('validateStepOptions', () => {
     expect(validateStepOptions('demo', { syncStart: { ready, slice: 1 } })).toEqual([expect.stringContaining('不认识的字段 slice')])
     expect(validateStepOptions('demo', [])).toHaveLength(1)
   })
+
+  it('repaint 只接受布尔值', () => {
+    expect(validateStepOptions('demo', { repaint: true })).toEqual([])
+    expect(validateStepOptions('demo', { repaint: 'yes' })).toEqual([expect.stringContaining('repaint')])
+  })
+
+  it('box 只接受 400 到 720 之间的高度', () => {
+    expect(validateStepOptions('demo', { box: { height: 640 } })).toEqual([])
+    expect(validateStepOptions('demo', { box: { height: 900 } })).toEqual([expect.stringContaining('box')])
+    expect(validateStepOptions('demo', { box: { width: 800, height: 600 } })).toEqual([expect.stringContaining('box')])
+  })
 })
 
 describe('advanceUntilReady', () => {

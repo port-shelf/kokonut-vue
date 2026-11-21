@@ -60,6 +60,14 @@ export default defineSteps([
     await ctx.click(plus)
     await advanceClock(ctx.page, 200)
     await settle(ctx)
+  }, check: 'info' },
+  // 上一步的气泡在上游有时停在 opacity: 0（y 已经到 0，元素上没有动画，在一长串步骤之后才出现；单独跑这几下点击就正常），
+  // 是 motion/react 在假时钟下的问题，真实页面上气泡是显示的。气泡本身已由 hold-plus-limit 严格比较，这里只记录；
+  // 等气泡消失（1600ms）后再严格比较数量、变灰的加号和小计。
+  { name: 'cherries-limit-gone', run: async (ctx) => {
+    await ctx.page.mouse.move(5, 5)
+    await advanceClock(ctx.page, 2000)
+    await settle(ctx)
   } },
   { name: 'checkout-hover', run: async (ctx) => {
     await ctx.hover(ctx.root.getByRole('button', { name: 'Checkout' }))

@@ -71,6 +71,17 @@ export interface StepOptions {
     /** 每次推进多少假毫秒，默认 50。 */
     sliceMs?: number
   }
+  /**
+   * 页面加载完后把演示容器隐藏一下再显示，两边都从一次全新的绘制开始（静止截图和交互步骤都生效）。
+   * 只给需要的组件开：上游懒加载的演示会留下光栅化状态（card-flip 正面那层 translateZ 的文字比全新绘制低 1px），
+   * 但会自己量尺寸、看可见性的组件（morph-popover、dynamic-text）被隐藏一下会重新测量或重启，反而对不上。
+   */
+  repaint?: boolean
+  /**
+   * 演示比默认的 720×400 容器高时（截图会裁掉下半部分，下面的交互也点不到），把容器加高（静止截图和交互步骤都生效）。
+   * 只改高度，宽度固定 720，保证响应式布局两边一样；最大 720（视口高度）。
+   */
+  box?: { height: number }
 }
 
 export function defineStepOptions(options: StepOptions): StepOptions {

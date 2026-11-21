@@ -1,4 +1,7 @@
-import { defineSteps } from '../step.ts'
+import { defineStepOptions, defineSteps } from '../step.ts'
+
+// 演示比默认的 400px 容器高，加高容器，整个演示都参与比较。
+export const options = defineStepOptions({ box: { height: 440 } })
 
 // 拉绳是 SVG 里的绳子模拟（固定步长 Verlet，用 rAF 驱动，受假时钟控制）。
 // 拖拽中和松手后的摆动用 info；等绳子静止（约 4 秒）后的状态用 strict。

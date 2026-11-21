@@ -38,9 +38,11 @@ import { capture, launch, SELECTORS, VIEWPORT } from './page.ts'
 import { checkExceptions, checkFalsePositives, formatReport, judge } from './report.ts'
 import { serveDist } from './serve.ts'
 import { formatStepsReport, selectStepSlugs, stepsFailed } from './steps-report.ts'
-import { listStepFiles, runSteps } from './steps-run.ts'
+import { listStepFiles, loadSteps, runSteps, stepBox } from './steps-run.ts'
 
 const ROOT = resolve(import.meta.dirname, '../..')
+/** 有 syncStart 的组件，静止截图在挂载后推进多少假毫秒。 */
+const STATIC_SYNC_MS = 3000
 const DIST = resolve(ROOT, 'apps/docs/dist')
 const OUT = resolve(ROOT, 'parity-out')
 
@@ -158,14 +160,19 @@ async function main(): Promise<void> {
 
   try {
     const results: ComponentResult[] = []
+    const stepSlugs = new Set(listStepFiles())
     for (const slug of slugs) {
       const category = categoryOf.get(slug)!
       const result: ComponentResult = { slug, schemes: {}, a11y: [] }
+      // 步骤文件里的选项对静止截图也生效：repaint 照用；有 syncStart 的（自动播放、循环的组件）加载期间暂停假时钟，
+      // 两边在同一假时刻挂载，再一起推进 STATIC_SYNC_MS 截图，不受各自加载快慢影响。
+      const stepOptions = stepSlugs.has(slug) ? (await loadSteps(slug)).options : {}
+      const open = { repaint: stepOptions.repaint, syncStart: !!stepOptions.syncStart, advanceMs: stepOptions.syncStart ? STATIC_SYNC_MS : 0, box: stepBox(stepOptions) }
       for (const scheme of schemes) {
         const context = await browser.newContext({ viewport: VIEWPORT, deviceScaleFactor: 1, colorScheme: scheme, reducedMotion: 'reduce', locale: 'en-US' })
         try {
-          const upstream = await capture(context, `${upstreamOrigin}/docs/${category}/${slug}`, SELECTORS.upstream, scheme)
-          const mine = await capture(context, ours(`docs/${category}/${slug}/`), SELECTORS.ours, scheme)
+          const upstream = await capture(context, `${upstreamOrigin}/docs/${category}/${slug}`, SELECTORS.upstream, scheme, open)
+          const mine = await capture(context, ours(`docs/${category}/${slug}/`), SELECTORS.ours, scheme, open)
           const compared = compareImages(upstream, mine)
           const dir = join(OUT, slug)
           mkdirSync(dir, { recursive: true })

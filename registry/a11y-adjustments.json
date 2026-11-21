@@ -20,6 +20,39 @@
       "checkedAt": "2026-11-19"
     }
   ],
+  "liquid-glass-card": [
+    {
+      "where": "文字区的转速读数（33⅓ rpm）",
+      "file": "components/kokonut-vue/LiquidGlassCard/NowPlaying.vue",
+      "upstream": "font-mono text-[11px] text-zinc-400 tabular-nums dark:text-zinc-500",
+      "ours": "font-mono text-[11px] text-zinc-500 tabular-nums dark:text-zinc-400",
+      "contrast": {
+        "light": {
+          "background": "white",
+          "before": 2.56,
+          "after": 4.83
+        },
+        "dark": {
+          "background": "zinc-900",
+          "before": 3.67,
+          "after": 6.91
+        }
+      },
+      "checkedAt": "2026-11-20"
+    }
+  ],
+  "card-stack": [
+    {
+      "kind": "aria",
+      "where": "牌堆里每张卡片按钮的可访问名称",
+      "file": "components/kokonut-vue/CardStack/CardStack.vue",
+      "upstream": "aria-label={`${card.title}, ${card.subtitle}. Open details`}",
+      "ours": "`${card.title} ${card.subtitle}${card.price ? ` ${card.price}` : ''}. Open details`",
+      "rule": "label-content-name-mismatch",
+      "reason": "卡片上可见的文字是标题、副标题和价格，而名称里没有价格，标题和副标题之间还多了逗号；而且 axe 读可见文字时把几个块级 span 的文字直接拼在一起（Low SunPrint 01…），和名称对不上（WCAG 2.5.3）。名称改成和屏幕上读出来的一致（标题 副标题 价格），再加 Open details；标题和副标题的文字后各补一个空格，让可见文字按词分开（不改变版式）。上游同一位置报同样的错误。",
+      "checkedAt": "2026-11-20"
+    }
+  ],
   "switch-button": [
     {
       "kind": "aria",
@@ -209,6 +242,414 @@
         }
       },
       "checkedAt": "2026-11-20"
+    }
+  ],
+  "bento-grid": [
+    {
+      "where": "Notes 组件里已完成事项的删除线文字",
+      "file": "components/kokonut-vue/BentoGrid/NotesWidget.vue",
+      "upstream": "text-zinc-400 line-through dark:text-zinc-500",
+      "ours": "text-zinc-500 line-through dark:text-zinc-400",
+      "contrast": {
+        "light": {
+          "background": "white",
+          "before": 2.56,
+          "after": 4.83
+        },
+        "dark": {
+          "background": "zinc-900",
+          "before": 3.67,
+          "after": 6.91
+        }
+      },
+      "checkedAt": "2026-11-21"
+    }
+  ],
+  "currency-transfer": [
+    {
+      "where": "还没轮到的步骤的标题",
+      "file": "components/kokonut-vue/CurrencyTransfer/CurrencyTransfer.vue",
+      "upstream": "text-zinc-400 dark:text-zinc-500",
+      "ours": "'text-zinc-500 dark:text-zinc-400'",
+      "contrast": {
+        "light": {
+          "background": "white",
+          "before": 2.56,
+          "after": 4.83
+        },
+        "dark": {
+          "background": "zinc-900",
+          "before": 3.67,
+          "after": 6.91
+        }
+      },
+      "checkedAt": "2026-11-21"
+    },
+    {
+      "where": "步骤的说明文字（未到的步骤也一样，仍比标题淡）",
+      "file": "components/kokonut-vue/CurrencyTransfer/CurrencyTransfer.vue",
+      "upstream": "pending: text-zinc-400 dark:text-zinc-500",
+      "ours": "text-zinc-500 transition-colors duration-200 ease-out dark:text-zinc-400",
+      "contrast": {
+        "light": {
+          "background": "white",
+          "before": 2.56,
+          "after": 4.83
+        },
+        "dark": {
+          "background": "zinc-900",
+          "before": 3.67,
+          "after": 6.91
+        }
+      },
+      "checkedAt": "2026-11-21"
+    },
+    {
+      "where": "页脚的 Rate locked 时间",
+      "file": "components/kokonut-vue/CurrencyTransfer/CurrencyTransfer.vue",
+      "upstream": "text-zinc-400 dark:text-zinc-500",
+      "ours": "<span class=\"text-zinc-500 dark:text-zinc-400\">Rate locked",
+      "contrast": {
+        "light": {
+          "background": "white",
+          "before": 2.56,
+          "after": 4.83
+        },
+        "dark": {
+          "background": "zinc-900",
+          "before": 3.67,
+          "after": 6.91
+        }
+      },
+      "checkedAt": "2026-11-21"
+    }
+  ],
+  "activity-terrain": [
+    {
+      "where": "Flat / Terrain 切换里未选中的按钮文字（灰底 zinc-100 上）",
+      "file": "components/kokonut-vue/ActivityTerrain/ActivityTerrain.vue",
+      "upstream": "text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100",
+      "ours": "'text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100'",
+      "contrast": {
+        "light": {
+          "background": "zinc-100",
+          "before": 4.4,
+          "after": 7.03
+        },
+        "dark": {
+          "background": "zinc-900",
+          "before": 6.91,
+          "after": 6.91
+        }
+      },
+      "checkedAt": "2026-11-21"
+    }
+  ],
+  "page-flip": [
+    {
+      "where": "封面底部的 Turn the corner（emerald-900 上的 #f3efe4 文字，透明度 60% 改 70%）",
+      "file": "components/kokonut-vue/PageFlip/CoverPage.vue",
+      "upstream": "absolute bottom-[8cqw] text-[3cqw] opacity-60",
+      "ours": "absolute bottom-[8cqw] text-[3cqw] opacity-70",
+      "contrast": {
+        "light": {
+          "background": "emerald-900",
+          "before": 4.06,
+          "after": 4.95
+        },
+        "dark": {
+          "background": "emerald-900",
+          "before": 4.06,
+          "after": 4.95
+        }
+      },
+      "checkedAt": "2026-11-21"
+    }
+  ],
+  "metric-card": [
+    {
+      "where": "7D / 30D / 90D 切换里未选中的按钮文字（灰底 zinc-100 上）",
+      "file": "components/kokonut-vue/MetricCard/MetricCard.vue",
+      "upstream": "text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100",
+      "ours": "'text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100'",
+      "contrast": {
+        "light": {
+          "background": "zinc-100",
+          "before": 4.4,
+          "after": 7.03
+        },
+        "dark": {
+          "background": "zinc-900",
+          "before": 6.91,
+          "after": 6.91
+        }
+      },
+      "checkedAt": "2026-11-21"
+    },
+    {
+      "where": "图表下方的日期和 Previous period 文字",
+      "file": "components/kokonut-vue/MetricCard/MetricCard.vue",
+      "upstream": "text-xs text-zinc-400 tabular-nums dark:text-zinc-500",
+      "ours": "text-xs text-zinc-500 tabular-nums dark:text-zinc-400",
+      "contrast": {
+        "light": {
+          "background": "white",
+          "before": 2.56,
+          "after": 4.83
+        },
+        "dark": {
+          "background": "zinc-950",
+          "before": 4.12,
+          "after": 7.76
+        }
+      },
+      "checkedAt": "2026-11-21"
+    },
+    {
+      "where": "占比列表里的百分比（62%、29%、9%）",
+      "file": "components/kokonut-vue/MetricCard/Breakdown.vue",
+      "upstream": "w-10 text-right text-zinc-400 tabular-nums dark:text-zinc-500",
+      "ours": "w-10 text-right text-zinc-600 tabular-nums dark:text-zinc-400",
+      "contrast": {
+        "light": {
+          "background": "white",
+          "before": 2.56,
+          "after": 7.73
+        },
+        "dark": {
+          "background": "zinc-950",
+          "before": 4.12,
+          "after": 7.76
+        }
+      },
+      "checkedAt": "2026-11-21"
+    },
+    {
+      "kind": "aria",
+      "where": "占比列表里每个按钮的可访问名称",
+      "file": "components/kokonut-vue/MetricCard/Breakdown.vue",
+      "upstream": "aria-label={focus === i ? `Show all of ${label}` : `Show only ${name}`}",
+      "ours": ":aria-label=\"`${name} ${format(parts[i] ?? 0)} ${share(i).toFixed(0)}%. ${focus === i ? `Show all of ${label}` : `Show only ${name}`}`\"",
+      "rule": "label-content-name-mismatch",
+      "reason": "按钮上可见的文字是名称、金额和百分比，名称里却只有 Show only X，可见文字不在名称里（WCAG 2.5.3）。名称改成和屏幕上读出来的一致（名称 金额 百分比），再接上原来的 Show only X / Show all of X；名称和金额的文字后各补一个空格，让可见文字按词分开（不改变版式）。上游同一位置报同样的错误。",
+      "checkedAt": "2026-11-21"
+    }
+  ],
+  "uptime-card": [
+    {
+      "where": "右上角的“N services affected”",
+      "file": "components/kokonut-vue/UptimeCard/UptimeCard.vue",
+      "upstream": "text-amber-600 text-sm dark:text-amber-400",
+      "ours": "text-amber-700 text-sm dark:text-amber-400",
+      "contrast": {
+        "light": {
+          "background": "white",
+          "before": 3.19,
+          "after": 5.02
+        },
+        "dark": {
+          "background": "zinc-950",
+          "before": 11.92,
+          "after": 11.92
+        }
+      },
+      "checkedAt": "2026-11-21"
+    },
+    {
+      "where": "右上角的“All systems operational”（没有受影响的服务时）",
+      "file": "components/kokonut-vue/UptimeCard/UptimeCard.vue",
+      "upstream": "text-emerald-600 text-sm dark:text-emerald-400",
+      "ours": "text-emerald-700 text-sm dark:text-emerald-400",
+      "contrast": {
+        "light": {
+          "background": "white",
+          "before": 3.77,
+          "after": 5.48
+        },
+        "dark": {
+          "background": "zinc-950",
+          "before": 10.35,
+          "after": 10.35
+        }
+      },
+      "checkedAt": "2026-11-21"
+    },
+    {
+      "where": "条形下方的“90 days ago”和“Today”",
+      "file": "components/kokonut-vue/UptimeCard/UptimeCard.vue",
+      "upstream": "text-xs text-zinc-400 dark:text-zinc-500",
+      "ours": "text-xs text-zinc-500 dark:text-zinc-400",
+      "contrast": {
+        "light": {
+          "background": "white",
+          "before": 2.56,
+          "after": 4.83
+        },
+        "dark": {
+          "background": "zinc-950",
+          "before": 4.12,
+          "after": 7.76
+        }
+      },
+      "checkedAt": "2026-11-21"
+    },
+    {
+      "where": "事件日志里的更新时间（14:02）",
+      "file": "components/kokonut-vue/UptimeCard/UptimeCard.vue",
+      "upstream": "text-zinc-400 tabular-nums dark:text-zinc-500",
+      "ours": "text-zinc-500 tabular-nums dark:text-zinc-400",
+      "contrast": {
+        "light": {
+          "background": "zinc-50",
+          "before": 2.46,
+          "after": 4.63
+        },
+        "dark": {
+          "background": "zinc-900",
+          "before": 3.67,
+          "after": 6.91
+        }
+      },
+      "checkedAt": "2026-11-21"
+    }
+  ],
+  "spending-ring": [
+    {
+      "where": "圆环中间“Same as last month”",
+      "file": "components/kokonut-vue/SpendingRing/SpendingRing.vue",
+      "upstream": "text-zinc-400 dark:text-zinc-500",
+      "ours": "change === 0 && 'text-zinc-500 dark:text-zinc-400'",
+      "contrast": {
+        "light": {
+          "background": "white",
+          "before": 2.56,
+          "after": 4.83
+        },
+        "dark": {
+          "background": "zinc-950",
+          "before": 4.12,
+          "after": 7.76
+        }
+      },
+      "checkedAt": "2026-11-21"
+    },
+    {
+      "where": "圆环中间花费下降的百分比（▼ 6.1% vs last month）",
+      "file": "components/kokonut-vue/SpendingRing/SpendingRing.vue",
+      "upstream": "text-emerald-600 dark:text-emerald-400",
+      "ours": "text-emerald-700 dark:text-emerald-400",
+      "contrast": {
+        "light": {
+          "background": "white",
+          "before": 3.77,
+          "after": 5.48
+        },
+        "dark": {
+          "background": "zinc-950",
+          "before": 10.35,
+          "after": 10.35
+        }
+      },
+      "checkedAt": "2026-11-21"
+    }
+  ],
+  "boarding-pass": [
+    {
+      "where": "航空公司名旁的航班号（NW 214）",
+      "file": "components/kokonut-vue/BoardingPass/BoardingPass.vue",
+      "upstream": "font-normal text-zinc-400 dark:text-zinc-500",
+      "ours": "font-normal text-zinc-500 dark:text-zinc-400",
+      "contrast": {
+        "light": {
+          "background": "white",
+          "before": 2.56,
+          "after": 4.83
+        },
+        "dark": {
+          "background": "zinc-950",
+          "before": 4.12,
+          "after": 7.76
+        }
+      },
+      "checkedAt": "2026-11-21"
+    },
+    {
+      "where": "右下角乘客姓名下的日期（Thu, 12 Nov）",
+      "file": "components/kokonut-vue/BoardingPass/BoardingPass.vue",
+      "upstream": "text-[11px] text-zinc-400 tabular-nums dark:text-zinc-500",
+      "ours": "text-[11px] text-zinc-500 tabular-nums dark:text-zinc-400",
+      "contrast": {
+        "light": {
+          "background": "white",
+          "before": 2.56,
+          "after": 4.83
+        },
+        "dark": {
+          "background": "zinc-950",
+          "before": 4.12,
+          "after": 7.76
+        }
+      },
+      "checkedAt": "2026-11-21"
+    },
+    {
+      "where": "字段值变化后下方划线的旧值（如 B12）",
+      "file": "components/kokonut-vue/BoardingPass/BoardingField.vue",
+      "upstream": "text-[11px] text-zinc-400 tabular-nums line-through decoration-zinc-400/70 dark:text-zinc-500",
+      "ours": "text-[11px] text-zinc-500 tabular-nums line-through decoration-zinc-400/70 dark:text-zinc-400",
+      "contrast": {
+        "light": {
+          "background": "white",
+          "before": 2.56,
+          "after": 4.83
+        },
+        "dark": {
+          "background": "zinc-950",
+          "before": 4.12,
+          "after": 7.76
+        }
+      },
+      "checkedAt": "2026-11-21"
+    },
+    {
+      "where": "变化后的字段值（橙色，如登机口 B12 → C4）",
+      "file": "components/kokonut-vue/BoardingPass/BoardingField.vue",
+      "upstream": "text-orange-600 dark:text-orange-400",
+      "ours": "text-orange-700 dark:text-orange-400",
+      "contrast": {
+        "light": {
+          "background": "white",
+          "before": 3.56,
+          "after": 5.18
+        },
+        "dark": {
+          "background": "zinc-950",
+          "before": 8.79,
+          "after": 8.79
+        }
+      },
+      "reason": "字段值是 16–20px 的 semibold（600），不算 WCAG 的大字，要 4.5:1；静止状态下没有变化的字段，axe 看不到，按同样算法补改。暗色 orange-400 在 zinc-950 上已达标，不变。",
+      "checkedAt": "2026-11-21"
+    },
+    {
+      "where": "变化后的起降时间（橙色，如 08:40 → 09:15）",
+      "file": "components/kokonut-vue/BoardingPass/BoardingPass.vue",
+      "upstream": "text-orange-600 dark:text-orange-400",
+      "ours": "text-orange-700 dark:text-orange-400",
+      "contrast": {
+        "light": {
+          "background": "white",
+          "before": 3.56,
+          "after": 5.18
+        },
+        "dark": {
+          "background": "zinc-950",
+          "before": 8.79,
+          "after": 8.79
+        }
+      },
+      "reason": "和字段值同一处问题：text-xs 的小字要 4.5:1。暗色 orange-400 在 zinc-950 上已达标，不变。",
+      "checkedAt": "2026-11-21"
     }
   ]
 }

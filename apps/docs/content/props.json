@@ -1,4 +1,44 @@
 {
+  "activity-terrain": {
+    "props": [
+      {
+        "name": "data",
+        "type": "number[]",
+        "default": "DEFAULT_DATA",
+        "required": false,
+        "description": "Count per day, oldest first."
+      },
+      {
+        "name": "endDate",
+        "type": "string",
+        "default": "'2026-10-11'",
+        "required": false,
+        "description": "The day of the last value, as YYYY-MM-DD."
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "default": "'Activity'",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "defaultFlat",
+        "type": "boolean",
+        "default": "false",
+        "required": false,
+        "description": "Start in the flat, heatmap view."
+      },
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": "Extra classes merged onto the root element."
+      }
+    ],
+    "events": [],
+    "slots": []
+  },
   "ai-prompt": {
     "props": [
       {
@@ -74,6 +114,39 @@
         "description": "Called with the files picked, dropped or pasted into the prompt."
       }
     ],
+    "slots": []
+  },
+  "apple-activity-card": {
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "default": "'Activity Rings'",
+        "required": false,
+        "description": "Heading shown above the rings."
+      },
+      {
+        "name": "titleAs",
+        "type": "'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6'",
+        "default": "'h2'",
+        "required": false,
+        "description": "Heading level for the title, to fit the page outline."
+      },
+      {
+        "name": "activities",
+        "type": "ActivityData[]",
+        "default": "SAMPLE_ACTIVITIES",
+        "required": false,
+        "description": "Rings, outermost first. Defaults to sample data."
+      },
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": "Extra classes merged onto the root element."
+      }
+    ],
+    "events": [],
     "slots": []
   },
   "attract-button": {
@@ -183,6 +256,233 @@
     ],
     "slots": []
   },
+  "bento-grid": {
+    "props": [
+      {
+        "name": "items",
+        "type": "WidgetGridItem[]",
+        "default": "DEMO_WIDGETS",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "layout",
+        "type": "WidgetLayoutItem[]",
+        "required": false,
+        "description": "Controlled order and spans."
+      },
+      {
+        "name": "defaultLayout",
+        "type": "WidgetLayoutItem[]",
+        "required": false,
+        "description": "Uncontrolled starting order and spans."
+      },
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": "Extra classes merged onto the root element."
+      },
+      {
+        "name": "rowHeight",
+        "type": "number",
+        "default": "176",
+        "required": false,
+        "description": "Height of one row in pixels."
+      }
+    ],
+    "events": [
+      {
+        "name": "layoutChange",
+        "payload": "layout: WidgetLayoutItem[]",
+        "description": "Called on every reorder or resize, including live moves while dragging."
+      },
+      {
+        "name": "update:layout",
+        "payload": "layout: WidgetLayoutItem[]",
+        "description": "Same as `layoutChange`, so `v-model:layout` works."
+      }
+    ],
+    "slots": []
+  },
+  "boarding-pass": {
+    "props": [
+      {
+        "name": "flight",
+        "type": "Flight",
+        "required": false,
+        "description": "Leave out to watch a demo flight get a gate change and a delay."
+      },
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": "Extra classes merged onto the root element."
+      }
+    ],
+    "events": [],
+    "slots": []
+  },
+  "card-flip": {
+    "props": [
+      {
+        "name": "flipped",
+        "type": "boolean",
+        "required": false,
+        "description": "Controlled side: true shows the back."
+      },
+      {
+        "name": "defaultFlipped",
+        "type": "boolean",
+        "default": "false",
+        "required": false,
+        "description": "Starting side when uncontrolled."
+      },
+      {
+        "name": "axis",
+        "type": "'y' | 'x'",
+        "default": "'y'",
+        "required": false,
+        "description": "\"y\" spins left and right like a coin, \"x\" tumbles top over bottom."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "'Event ticket'",
+        "required": false,
+        "description": "Accessible name of the card."
+      },
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": "Extra classes merged onto the root element."
+      },
+      {
+        "name": "faceClassName",
+        "type": "string",
+        "required": false,
+        "description": "Classes for both faces, such as background, border and radius."
+      }
+    ],
+    "events": [
+      {
+        "name": "flippedChange",
+        "payload": "flipped: boolean",
+        "description": "Called when a drag, click or key turns the card to the other side."
+      },
+      {
+        "name": "update:flipped",
+        "payload": "flipped: boolean",
+        "description": "Same value as `flippedChange`, for `v-model:flipped`."
+      }
+    ],
+    "slots": [
+      {
+        "name": "front",
+        "description": "Front face. Defaults to an event ticket."
+      },
+      {
+        "name": "back",
+        "description": "Back face. Defaults to the ticket's entry code and seat."
+      }
+    ]
+  },
+  "card-stack": {
+    "props": [
+      {
+        "name": "cards",
+        "type": "DeckCard[]",
+        "default": "DEFAULT_CARDS",
+        "required": false,
+        "description": "The cards of the deck, first one on top."
+      },
+      {
+        "name": "accent",
+        "type": "string",
+        "default": "'#f97316'",
+        "required": false,
+        "description": "The one accent color, used by the artwork and the primary action."
+      },
+      {
+        "name": "actionLabel",
+        "type": "string",
+        "default": "'Add to cart'",
+        "required": false,
+        "description": "Label of the primary action in the details view."
+      },
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": "Extra classes merged onto the root element."
+      }
+    ],
+    "events": [
+      {
+        "name": "action",
+        "payload": "card: DeckCard",
+        "description": "Called with the card when the primary action of the details view is pressed."
+      },
+      {
+        "name": "change",
+        "payload": "card: DeckCard",
+        "description": "Called with the new top card after the deck cycles."
+      }
+    ],
+    "slots": []
+  },
+  "carousel-cards": {
+    "props": [
+      {
+        "name": "items",
+        "type": "RailItem[]",
+        "default": "DEFAULT_ITEMS",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "default": "'Weekend escapes'",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "default": "'Picked for this autumn'",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "defaultFavorites",
+        "type": "string[]",
+        "default": "[]",
+        "required": false,
+        "description": "Ids saved on first render."
+      },
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": "Extra classes merged onto the root element."
+      }
+    ],
+    "events": [
+      {
+        "name": "select",
+        "payload": "item: RailItem",
+        "description": "Called when a card without an `href` is clicked or activated."
+      },
+      {
+        "name": "toggleFavorite",
+        "payload": "id: string, favorite: boolean",
+        "description": "Called when a card's heart is toggled, with the item id and new state."
+      }
+    ],
+    "slots": []
+  },
   "cart-button": {
     "props": [
       {
@@ -287,6 +587,72 @@
         "default": "0.97",
         "required": false,
         "description": "How much speed a collision keeps, 0 to 1. Steel is about 0.95."
+      }
+    ],
+    "events": [],
+    "slots": []
+  },
+  "currency-transfer": {
+    "props": [
+      {
+        "name": "from",
+        "type": "TransferAccount",
+        "default": "DEFAULT_FROM",
+        "required": false,
+        "description": "Sending account and amount."
+      },
+      {
+        "name": "to",
+        "type": "TransferAccount",
+        "default": "DEFAULT_TO",
+        "required": false,
+        "description": "Receiving account and amount. Its `name` labels the card."
+      },
+      {
+        "name": "rate",
+        "type": "number",
+        "default": "0.92",
+        "required": false,
+        "description": "Units of `to.currency` per one unit of `from.currency`."
+      },
+      {
+        "name": "txnId",
+        "type": "string",
+        "default": "'TXN-DAB3UL494'",
+        "required": false,
+        "description": "Transaction reference, copyable from the footer."
+      },
+      {
+        "name": "timestamp",
+        "type": "string",
+        "default": "'10:45 AM'",
+        "required": false,
+        "description": "When the rate was locked, e.g. \"10:45 AM\"."
+      },
+      {
+        "name": "status",
+        "type": "'processing' | 'completed' | 'failed'",
+        "required": false,
+        "description": "Controlled status. While \"processing\" the steps run up to the last one and wait there. Leave unset for a demo that completes on its own."
+      },
+      {
+        "name": "locale",
+        "type": "string",
+        "default": "'en-US'",
+        "required": false,
+        "description": "BCP 47 locale for amounts, symbols and the rate."
+      },
+      {
+        "name": "onRetry",
+        "type": "() => void",
+        "required": false,
+        "description": "Shows a Retry button when the transfer has failed. Also usable as `@retry`."
+      },
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": "Extra classes merged onto the root element."
       }
     ],
     "events": [],
@@ -549,6 +915,126 @@
       }
     ]
   },
+  "lightbox-grid": {
+    "props": [
+      {
+        "name": "images",
+        "type": "LightboxImage[]",
+        "default": "DEFAULT_IMAGES",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": "Extra classes merged onto the root element."
+      }
+    ],
+    "events": [],
+    "slots": []
+  },
+  "liquid-gauge": {
+    "props": [
+      {
+        "name": "value",
+        "type": "number",
+        "required": false,
+        "description": "Controlled fill, 0 to 100."
+      },
+      {
+        "name": "defaultValue",
+        "type": "number",
+        "default": "72",
+        "required": false,
+        "description": "Initial fill when uncontrolled."
+      },
+      {
+        "name": "readOnly",
+        "type": "boolean",
+        "default": "false",
+        "required": false,
+        "description": "Turns the gauge into a read-only display."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "'Storage'",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "total",
+        "type": "number",
+        "default": "128",
+        "required": false,
+        "description": "Capacity shown in the subline, in `unit`."
+      },
+      {
+        "name": "unit",
+        "type": "string",
+        "default": "'GB'",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "warnAt",
+        "type": "number",
+        "default": "90",
+        "required": false,
+        "description": "From this fill on, the liquid turns red."
+      },
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": "Extra classes merged onto the root element."
+      }
+    ],
+    "events": [
+      {
+        "name": "valueChange",
+        "payload": "value: number",
+        "description": "Called with the new fill (a whole number from 0 to 100) when the user changes it."
+      },
+      {
+        "name": "update:value",
+        "payload": "value: number",
+        "description": "Same as `valueChange`, so `v-model:value` works."
+      }
+    ],
+    "slots": []
+  },
+  "liquid-glass-card": {
+    "props": [
+      {
+        "name": "glassSize",
+        "type": "'default' | 'sm' | 'lg'",
+        "required": false,
+        "description": "Padding of the card: sm, default or lg."
+      },
+      {
+        "name": "glassEffect",
+        "type": "boolean",
+        "default": "false",
+        "required": false,
+        "description": "Adds the inset glass shadow and SVG refraction (Chromium only)."
+      },
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": "Extra classes merged onto the card."
+      }
+    ],
+    "events": [],
+    "slots": [
+      {
+        "name": "default",
+        "description": "Content of the card."
+      }
+    ]
+  },
   "marker-text": {
     "props": [
       {
@@ -590,6 +1076,74 @@
         "description": "The text, with `Mark` around the phrases to mark."
       }
     ]
+  },
+  "metric-card": {
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "default": "'Revenue'",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "segments",
+        "type": "string[]",
+        "default": "['Plans', 'Usage', 'Services']",
+        "required": false,
+        "description": "Names of the parts that add up to the metric."
+      },
+      {
+        "name": "data",
+        "type": "MetricPoint[]",
+        "default": "DEFAULT_DATA",
+        "required": false,
+        "description": "Daily values, oldest first. Needs twice the longest period, so each period has one to compare with."
+      },
+      {
+        "name": "events",
+        "type": "MetricEvent[]",
+        "default": "DEFAULT_EVENTS",
+        "required": false,
+        "description": "Days worth a note, such as a launch or a price change. Pinned on the chart."
+      },
+      {
+        "name": "periods",
+        "type": "number[]",
+        "default": "[7, 30, 90]",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "defaultPeriod",
+        "type": "number",
+        "default": "30",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "format",
+        "type": "'number' | 'currency'",
+        "default": "'currency'",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "currency",
+        "type": "string",
+        "default": "'USD'",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": "Extra classes merged onto the root element."
+      }
+    ],
+    "events": [],
+    "slots": []
   },
   "morph-popover": {
     "props": [
@@ -718,6 +1272,31 @@
         "description": "Icon of a notification, replacing its `icon` component."
       }
     ]
+  },
+  "page-flip": {
+    "props": [
+      {
+        "name": "pages",
+        "type": "PageNode[]",
+        "default": "DEFAULT_PAGES",
+        "required": false,
+        "description": "Pages in reading order. The first is the cover, alone on the right. Each is a component, a vnode, plain text, or `null` for blank paper."
+      },
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": "Extra classes merged onto the root element."
+      }
+    ],
+    "events": [
+      {
+        "name": "spreadChange",
+        "payload": "spread: number",
+        "description": "Called with the spread index after a page settles."
+      }
+    ],
+    "slots": []
   },
   "particle-button": {
     "props": [
@@ -912,6 +1491,76 @@
         "name": "update:checked",
         "payload": "checked: boolean",
         "description": "Same value as `checkedChange`, for `v-model:checked`."
+      }
+    ],
+    "slots": []
+  },
+  "receipt-printer": {
+    "props": [
+      {
+        "name": "merchant",
+        "type": "string",
+        "default": "'Kokonut Coffee'",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "order",
+        "type": "string",
+        "default": "'#4182'",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "date",
+        "type": "string",
+        "default": "'14 Oct 2026 · 08:42'",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "items",
+        "type": "ReceiptItem[]",
+        "default": "DEFAULT_ITEMS",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "tax",
+        "type": "number",
+        "default": "0.08",
+        "required": false,
+        "description": "Tax rate, 0.08 for 8%."
+      },
+      {
+        "name": "currency",
+        "type": "string",
+        "default": "'$'",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "autoPrint",
+        "type": "boolean",
+        "default": "true",
+        "required": false,
+        "description": "Print as soon as the printer scrolls into view."
+      },
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": "Extra classes merged onto the root element."
+      }
+    ],
+    "events": [
+      {
+        "name": "print",
+        "description": "Called when a receipt starts printing."
+      },
+      {
+        "name": "tear",
+        "description": "Called when the receipt is torn off."
       }
     ],
     "slots": []
@@ -1184,6 +1833,39 @@
         "description": "Called with the final breakdown; the sheet closes afterwards."
       }
     ],
+    "slots": []
+  },
+  "spending-ring": {
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "default": "'October spending'",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "categories",
+        "type": "SpendingCategory[]",
+        "default": "DEFAULT_CATEGORIES",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "currency",
+        "type": "string",
+        "default": "'USD'",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": "Extra classes merged onto the root element."
+      }
+    ],
+    "events": [],
     "slots": []
   },
   "split-flap-text": {
@@ -1589,6 +2271,46 @@
         "description": "Called when the action is taken back."
       }
     ],
+    "slots": []
+  },
+  "uptime-card": {
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "default": "'System status'",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "services",
+        "type": "UptimeService[]",
+        "default": "DEFAULT_SERVICES",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "days",
+        "type": "number",
+        "default": "90",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "endDate",
+        "type": "string",
+        "default": "'2026-10-14'",
+        "required": false,
+        "description": "The last day shown, as YYYY-MM-DD."
+      },
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": "Extra classes merged onto the root element."
+      }
+    ],
+    "events": [],
     "slots": []
   },
   "v0-button": {

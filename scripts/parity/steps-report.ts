@@ -70,8 +70,15 @@ export function validateStepOptions(slug: string, options: unknown): string[] {
   const errors: string[] = []
   const record = options as Record<string, unknown>
   for (const key of Object.keys(record)) {
-    if (key !== 'syncStart')
-      errors.push(`${slug}：options 里不认识的字段 ${key}（可用：syncStart）`)
+    if (key !== 'syncStart' && key !== 'repaint' && key !== 'box')
+      errors.push(`${slug}：options 里不认识的字段 ${key}（可用：syncStart、repaint、box）`)
+  }
+  if (record.repaint !== undefined && typeof record.repaint !== 'boolean')
+    errors.push(`${slug}：repaint 要是 true 或 false`)
+  if (record.box !== undefined) {
+    const height = (record.box as { height?: unknown } | null)?.height
+    if (!(typeof height === 'number' && height >= 400 && height <= 720) || Object.keys(record.box as object).some(key => key !== 'height'))
+      errors.push(`${slug}：box 只能是 { height }，高度在 400 到 720 之间`)
   }
   const sync = record.syncStart
   if (sync !== undefined) {
