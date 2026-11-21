@@ -200,7 +200,8 @@ body {
 
 
 
-* { scrollbar-width: thin; scrollbar-color: var(--kv-line) transparent; }
+/* 细滚动条只给文档站界面用：上游没有这条，作用到演示里会改变组件的行为（location-picker 的 SVG 因此变成可聚焦的滚动容器）。 */
+:where(*):not(:where(.stage, .stage *, .spot-stage, .spot-stage *, body > :not(#app), body > :not(#app) *)) { scrollbar-width: thin; scrollbar-color: var(--kv-line) transparent; }
 
 
 .mono { font-family: var(--kv-mono); }

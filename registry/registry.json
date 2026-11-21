@@ -1441,6 +1441,491 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "file-upload",
+      "type": "registry:component",
+      "title": "File Upload",
+      "description": "A multi-file upload queue with per-file progress, retry and cancel.",
+      "dependencies": [
+        "@lucide/vue",
+        "motion-v"
+      ],
+      "files": [
+        {
+          "path": "components/kokonut-vue/FileUpload/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/FileUpload/upload.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/FileUpload/DoneCheck.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/FileUpload/FileUpload.vue",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "avatar-picker",
+      "type": "registry:component",
+      "title": "Avatar Picker",
+      "description": "Generated avatars from a name, morphing as you type, on a 3D coin you can flick, tap or shuffle.",
+      "dependencies": [
+        "@lucide/vue",
+        "motion-v"
+      ],
+      "files": [
+        {
+          "path": "components/kokonut-vue/AvatarPicker/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AvatarPicker/face.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AvatarPicker/defaults.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AvatarPicker/motion.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AvatarPicker/FaceArt.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AvatarPicker/MorphingFace.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AvatarPicker/Coin.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AvatarPicker/AvatarPicker.vue",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "team-selector",
+      "type": "registry:component",
+      "title": "Team Selector",
+      "description": "Seat picker with a scrubbable number, generated avatars and an optional rolling price line.",
+      "dependencies": [
+        "@lucide/vue",
+        "motion-v"
+      ],
+      "files": [
+        {
+          "path": "components/kokonut-vue/TeamSelector/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/TeamSelector/team.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/TeamSelector/RollingText.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/TeamSelector/SeatAvatar.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/TeamSelector/TeamSelector.vue",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "loader",
+      "type": "registry:component",
+      "title": "Loader",
+      "description": "Animated loading indicator with rotating gradient rings, size variants and customizable title text. Built with React and Tailwind CSS.",
+      "files": [
+        {
+          "path": "components/kokonut-vue/Loader/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/Loader/loader.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/Loader/Loader.vue",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "detent-dial",
+      "type": "registry:component",
+      "title": "Detent Dial",
+      "description": "Rotary knob that clicks from notch to notch and coasts when flicked, built with React and Motion.",
+      "dependencies": [
+        "motion-v"
+      ],
+      "files": [
+        {
+          "path": "components/kokonut-vue/DetentDial/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/DetentDial/dial.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/DetentDial/RollingValue.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/DetentDial/DetentDial.vue",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "wheel-picker",
+      "type": "registry:component",
+      "title": "Wheel Picker",
+      "description": "iOS-style 3D drum picker with flick momentum, built with React and Motion.",
+      "dependencies": [
+        "motion-v"
+      ],
+      "files": [
+        {
+          "path": "components/kokonut-vue/WheelPicker/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/WheelPicker/wheel.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/WheelPicker/WheelDrum.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/WheelPicker/WheelColumn.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/WheelPicker/WheelPicker.vue",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "liquid-slider",
+      "type": "registry:component",
+      "title": "Liquid Slider",
+      "description": "A vertical slider you fill like a glass, with a sloshing surface and rising bubbles.",
+      "files": [
+        {
+          "path": "components/kokonut-vue/LiquidSlider/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/LiquidSlider/slider.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/LiquidSlider/LiquidSlider.vue",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "signature-pad",
+      "type": "registry:component",
+      "title": "Signature Pad",
+      "description": "A signature field with a sprung pen tip, speed-weighted ink and SVG output.",
+      "files": [
+        {
+          "path": "components/kokonut-vue/SignaturePad/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/SignaturePad/ink.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/SignaturePad/SignaturePad.vue",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "timezone-planner",
+      "type": "registry:component",
+      "title": "Time Zone Planner",
+      "description": "Find a meeting time across time zones. Turn the meeting round a 24-hour dial where each ring is someone's day.",
+      "dependencies": [
+        "motion-v"
+      ],
+      "files": [
+        {
+          "path": "components/kokonut-vue/TimezonePlanner/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/TimezonePlanner/planner.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/TimezonePlanner/defaults.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/TimezonePlanner/RollingText.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/TimezonePlanner/StepButton.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/TimezonePlanner/PersonRow.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/TimezonePlanner/DialRings.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/TimezonePlanner/TimezonePlanner.vue",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "amount-pad",
+      "type": "registry:component",
+      "title": "Amount Pad",
+      "description": "A keypad for sending money. Digits spring into place, commas slide them along, and the amount shrinks to fit as it grows.",
+      "dependencies": [
+        "@lucide/vue",
+        "motion-v"
+      ],
+      "files": [
+        {
+          "path": "components/kokonut-vue/AmountPad/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AmountPad/amount.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AmountPad/AmountPad.vue",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "seat-map",
+      "type": "registry:component",
+      "title": "Seat Map",
+      "description": "Pick seats for a show. Drag along a row to take several, and it points out any single seat you'd leave stranded.",
+      "dependencies": [
+        "@lucide/vue",
+        "motion-v"
+      ],
+      "files": [
+        {
+          "path": "components/kokonut-vue/SeatMap/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/SeatMap/seats.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/SeatMap/defaults.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/SeatMap/Legend.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/SeatMap/SeatMap.vue",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "card-field",
+      "type": "registry:component",
+      "title": "Card Field",
+      "description": "A one-row card input for checkout. The number groups the way the brand prints it, then slides to its last four to make room for expiry and CVC.",
+      "dependencies": [
+        "@lucide/vue",
+        "motion-v"
+      ],
+      "files": [
+        {
+          "path": "components/kokonut-vue/CardField/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/CardField/card.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/CardField/BrandMark.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/CardField/CardField.vue",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "stay-picker",
+      "type": "registry:component",
+      "title": "Stay Picker",
+      "description": "A date range picker for booking stays. Every night shows its price, sold-out nights are hatched, and your stay is one pill that wraps across weeks.",
+      "dependencies": [
+        "@lucide/vue",
+        "motion-v"
+      ],
+      "files": [
+        {
+          "path": "components/kokonut-vue/StayPicker/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/StayPicker/stay.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/StayPicker/DayCell.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/StayPicker/StayPicker.vue",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "slot-picker",
+      "type": "registry:component",
+      "title": "Slot Picker",
+      "description": "Book a meeting on a day rail. Drag a meeting into a free gap; it hops over existing bookings, resizes in place and shows the host's local time.",
+      "dependencies": [
+        "@lucide/vue",
+        "motion-v"
+      ],
+      "files": [
+        {
+          "path": "components/kokonut-vue/SlotPicker/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/SlotPicker/slot.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/SlotPicker/defaults.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/SlotPicker/Blocked.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/SlotPicker/DayStrip.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/SlotPicker/ConfirmBar.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/SlotPicker/SlotPicker.vue",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "tip-selector",
+      "type": "registry:component",
+      "title": "Tip Selector",
+      "description": "A tip picker for checkout, set on a tape you drag and flick. The ticks you pass fill in, the amounts roll, and Round up makes the total a whole amount.",
+      "dependencies": [
+        "@lucide/vue",
+        "motion-v"
+      ],
+      "files": [
+        {
+          "path": "components/kokonut-vue/TipSelector/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/TipSelector/tip.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/TipSelector/Rolling.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/TipSelector/Ticks.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/TipSelector/TipSelector.vue",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "location-picker",
+      "type": "registry:component",
+      "title": "Location Picker",
+      "description": "Set a pickup point the way ride apps do. Drag the map under a fixed pin; it lifts off its shadow, glides onto the nearest curb, drops, and the street rolls in.",
+      "dependencies": [
+        "@lucide/vue",
+        "motion-v"
+      ],
+      "files": [
+        {
+          "path": "components/kokonut-vue/LocationPicker/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/LocationPicker/town.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/LocationPicker/Town.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/LocationPicker/Pin.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/LocationPicker/AddressLine.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/LocationPicker/LocationPicker.vue",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }

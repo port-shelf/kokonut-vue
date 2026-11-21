@@ -9,6 +9,11 @@
     "upstreamBlob": "816e156fcfbd28b24aa3cfb9a9f1d410a0d6f08e",
     "status": "ported"
   },
+  "amount-pad": {
+    "upstreamPath": "components/kokonutui/amount-pad.tsx",
+    "upstreamBlob": "898d6dcf528fb1d3c67f5bb06c1448c7fa045a79",
+    "status": "ported"
+  },
   "apple-activity-card": {
     "upstreamPath": "components/kokonutui/apple-activity-card.tsx",
     "upstreamBlob": "3645ad49f79751e9001f2fcabbf779db45540286",
@@ -17,6 +22,11 @@
   "attract-button": {
     "upstreamPath": "components/kokonutui/attract-button.tsx",
     "upstreamBlob": "0f3efdabef25af4c7102d4ce3b055a62c99d2f92",
+    "status": "ported"
+  },
+  "avatar-picker": {
+    "upstreamPath": "components/kokonutui/avatar-picker.tsx",
+    "upstreamBlob": "a9f05d0b9fd70d39921e2d6ae194407a411d9ff1",
     "status": "ported"
   },
   "bell-button": {
@@ -32,6 +42,11 @@
   "boarding-pass": {
     "upstreamPath": "components/kokonutui/boarding-pass.tsx",
     "upstreamBlob": "d451434dfee2f448adb0da2ff88f9526d32849d8",
+    "status": "ported"
+  },
+  "card-field": {
+    "upstreamPath": "components/kokonutui/card-field.tsx",
+    "upstreamBlob": "6a67041800521238f42eb17fb3d74f2f5dc6ced4",
     "status": "ported"
   },
   "card-flip": {
@@ -69,9 +84,19 @@
     "upstreamBlob": "61369aa5b996046d85058af4036680e8ed97189e",
     "status": "ported"
   },
+  "detent-dial": {
+    "upstreamPath": "components/kokonutui/detent-dial.tsx",
+    "upstreamBlob": "79c37dad883bec3edaeb53f6e39d3bb99cec1c8d",
+    "status": "ported"
+  },
   "dynamic-text": {
     "upstreamPath": "components/kokonutui/dynamic-text.tsx",
     "upstreamBlob": "70f8d75b492b70e24ddcf7d2dfe471564b4ea0ea",
+    "status": "ported"
+  },
+  "file-upload": {
+    "upstreamPath": "components/kokonutui/file-upload.tsx",
+    "upstreamBlob": "582a40fb36cc59ffb75d852eaed6d35f82ef6025",
     "status": "ported"
   },
   "glitch-text": {
@@ -107,6 +132,21 @@
   "liquid-glass-card": {
     "upstreamPath": "components/kokonutui/liquid-glass-card.tsx",
     "upstreamBlob": "55e187420dc3ab65ac972eb0af388902212af747",
+    "status": "ported"
+  },
+  "liquid-slider": {
+    "upstreamPath": "components/kokonutui/liquid-slider.tsx",
+    "upstreamBlob": "874b924e3ed66dc89cbbe7be370ec7bc9b0348f4",
+    "status": "ported"
+  },
+  "loader": {
+    "upstreamPath": "components/kokonutui/loader.tsx",
+    "upstreamBlob": "086a2b5ec6d49022b7b1926bbc405eca50948dbc",
+    "status": "ported"
+  },
+  "location-picker": {
+    "upstreamPath": "components/kokonutui/location-picker.tsx",
+    "upstreamBlob": "96a8317cd1d022922775ce7d2c702782452c8c37",
     "status": "ported"
   },
   "marker-text": {
@@ -164,9 +204,19 @@
     "upstreamBlob": "90f68be512c9dc4c6be99167031a8dcc37adcca8",
     "status": "ported"
   },
+  "seat-map": {
+    "upstreamPath": "components/kokonutui/seat-map.tsx",
+    "upstreamBlob": "25c59abc47270c6dfc369fc35587ea93a2b3333a",
+    "status": "ported"
+  },
   "shadow-text": {
     "upstreamPath": "components/kokonutui/shadow-text.tsx",
     "upstreamBlob": "37254ae460ee61d33cc4127f364acb7979d7e402",
+    "status": "ported"
+  },
+  "signature-pad": {
+    "upstreamPath": "components/kokonutui/signature-pad.tsx",
+    "upstreamBlob": "07cc986dcaeab667da9e592514d956c313715c26",
     "status": "ported"
   },
   "slide-text-button": {
@@ -177,6 +227,11 @@
   "slide-to-confirm": {
     "upstreamPath": "components/kokonutui/slide-to-confirm.tsx",
     "upstreamBlob": "5aac18ccf4dca1915df5c1320571f377f0712627",
+    "status": "ported"
+  },
+  "slot-picker": {
+    "upstreamPath": "components/kokonutui/slot-picker.tsx",
+    "upstreamBlob": "987f41c490d11327b600c0728756a5b6a5917ecb",
     "status": "ported"
   },
   "smooth-drawer": {
@@ -199,6 +254,11 @@
     "upstreamBlob": "d509b95f1004749d9e5b3424a6a71984797d0129",
     "status": "ported"
   },
+  "stay-picker": {
+    "upstreamPath": "components/kokonutui/stay-picker.tsx",
+    "upstreamBlob": "b6499450660dc1bf4c6ce4488d5cd427512095a6",
+    "status": "ported"
+  },
   "switch-button": {
     "upstreamPath": "components/kokonutui/switch-button.tsx",
     "upstreamBlob": "aaaa83e2c1edb56f3d0ad86950c328d286dd9a58",
@@ -209,9 +269,24 @@
     "upstreamBlob": "f251136b466283e5161808a6a4d680e302c9163c",
     "status": "ported"
   },
+  "team-selector": {
+    "upstreamPath": "components/kokonutui/team-selector.tsx",
+    "upstreamBlob": "0a00843a0dee5654234832f932020355ebf89f45",
+    "status": "ported"
+  },
   "tear-button": {
     "upstreamPath": "components/kokonutui/tear-button.tsx",
     "upstreamBlob": "3dc47362ce4f8d51df83de474e23b1498292d5ed",
+    "status": "ported"
+  },
+  "timezone-planner": {
+    "upstreamPath": "components/kokonutui/timezone-planner.tsx",
+    "upstreamBlob": "23d52454905a353af086445fc964db4321e36f5b",
+    "status": "ported"
+  },
+  "tip-selector": {
+    "upstreamPath": "components/kokonutui/tip-selector.tsx",
+    "upstreamBlob": "781477c2d80a7f9e7f8f9e42af052db528a46e4b",
     "status": "ported"
   },
   "type-writer": {
@@ -257,6 +332,11 @@
   "v0-button": {
     "upstreamPath": "components/kokonutui/v0-button.tsx",
     "upstreamBlob": "d8ef124f1d4bc84e63e0a02c32e047e3e84980eb",
+    "status": "ported"
+  },
+  "wheel-picker": {
+    "upstreamPath": "components/kokonutui/wheel-picker.tsx",
+    "upstreamBlob": "f2dbe9bab1d0c26347c152cd9f30cfad7990f8a1",
     "status": "ported"
   }
 }

@@ -1,6 +1,7 @@
 /** 交互步骤对比的校验、判定和报告（FR-9、T9b）。不碰浏览器，方便单测。 */
 import type { Scheme } from './report.ts'
 import type { Step } from './step.ts'
+import { MAX_BOX_HEIGHT } from './page.ts'
 import { DIFF_RATIO_LIMIT } from './report.ts'
 
 /** 步骤名转成文件名用的片段：小写字母数字加连字符。 */
@@ -70,15 +71,17 @@ export function validateStepOptions(slug: string, options: unknown): string[] {
   const errors: string[] = []
   const record = options as Record<string, unknown>
   for (const key of Object.keys(record)) {
-    if (key !== 'syncStart' && key !== 'repaint' && key !== 'box')
-      errors.push(`${slug}：options 里不认识的字段 ${key}（可用：syncStart、repaint、box）`)
+    if (key !== 'syncStart' && key !== 'repaint' && key !== 'box' && key !== 'upstreamCss')
+      errors.push(`${slug}：options 里不认识的字段 ${key}（可用：syncStart、repaint、box、upstreamCss）`)
   }
+  if (record.upstreamCss !== undefined && !(typeof record.upstreamCss === 'string' && record.upstreamCss.includes('.preview-surface')))
+    errors.push(`${slug}：upstreamCss 要是字符串，选择器从 .preview-surface 出发`)
   if (record.repaint !== undefined && typeof record.repaint !== 'boolean')
     errors.push(`${slug}：repaint 要是 true 或 false`)
   if (record.box !== undefined) {
     const height = (record.box as { height?: unknown } | null)?.height
-    if (!(typeof height === 'number' && height >= 400 && height <= 720) || Object.keys(record.box as object).some(key => key !== 'height'))
-      errors.push(`${slug}：box 只能是 { height }，高度在 400 到 720 之间`)
+    if (!(typeof height === 'number' && height >= 400 && height <= MAX_BOX_HEIGHT) || Object.keys(record.box as object).some(key => key !== 'height'))
+      errors.push(`${slug}：box 只能是 { height }，高度在 400 到 ${MAX_BOX_HEIGHT} 之间`)
   }
   const sync = record.syncStart
   if (sync !== undefined) {

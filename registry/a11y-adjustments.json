@@ -651,5 +651,907 @@
       "reason": "和字段值同一处问题：text-xs 的小字要 4.5:1。暗色 orange-400 在 zinc-950 上已达标，不变。",
       "checkedAt": "2026-11-21"
     }
+  ],
+  "file-upload": [
+    {
+      "where": "失败行的 Retry 文字（和 X 图标）；只在出现失败行后才有，axe 静止扫描看不到",
+      "file": "components/kokonut-vue/FileUpload/upload.ts",
+      "upstream": "rounded-md text-zinc-400 outline-none",
+      "ours": "rounded-md text-zinc-500 outline-none",
+      "contrast": {
+        "light": {
+          "background": "white",
+          "before": 2.63,
+          "after": 4.83
+        },
+        "dark": {
+          "background": "zinc-950",
+          "before": 4.12,
+          "after": 7.76
+        }
+      },
+      "reason": "上游 text-zinc-400 dark:text-zinc-500 的 Retry 小字不达标，暗色 zinc-500 在 zinc-950 上也只有 4.12。悬停时文字变 zinc-900/zinc-100，已达标。",
+      "checkedAt": "2026-11-21"
+    },
+    {
+      "where": "拖放区下方的提示（Any file up to 5 MB · 5 max），在 zinc-100 底色（拖入文件悬停、按下）上",
+      "file": "components/kokonut-vue/FileUpload/FileUpload.vue",
+      "upstream": "text-xs text-zinc-500 tabular-nums dark:text-zinc-400",
+      "ours": "over && 'text-zinc-600 dark:text-zinc-400'",
+      "contrast": {
+        "light": {
+          "background": "zinc-100",
+          "before": 4.4,
+          "after": 7.03
+        },
+        "dark": {
+          "background": "zinc-900",
+          "before": 6.74,
+          "after": 6.74
+        }
+      },
+      "reason": "拖入文件（over）和按下（active）时拖放区底色是 zinc-100，zinc-500 在上面只有 4.40:1，只在这两个状态改成 zinc-600，静止状态不变。暗色 zinc-400 在 zinc-900 上已达标。",
+      "checkedAt": "2026-11-21"
+    }
+  ],
+  "avatar-picker": [
+    {
+      "where": "硬币下方的编号（No. 000）",
+      "file": "components/kokonut-vue/AvatarPicker/AvatarPicker.vue",
+      "upstream": "font-mono text-zinc-400 tabular-nums dark:text-zinc-500",
+      "ours": "font-mono text-zinc-500 tabular-nums dark:text-zinc-400",
+      "contrast": {
+        "light": {
+          "background": "white",
+          "before": 2.56,
+          "after": 4.83
+        },
+        "dark": {
+          "background": "zinc-950",
+          "before": 4.12,
+          "after": 7.97
+        }
+      },
+      "checkedAt": "2026-11-21"
+    },
+    {
+      "where": "名字输入框的占位文字（Your name，清空输入框时才出现，axe 静止扫描看不到）",
+      "file": "components/kokonut-vue/AvatarPicker/AvatarPicker.vue",
+      "upstream": "placeholder:text-zinc-400",
+      "ours": "placeholder:text-zinc-500 focus-visible:border-zinc-400 focus-visible:ring-2 focus-visible:ring-zinc-900/10 dark:border-zinc-800 dark:placeholder:text-zinc-400",
+      "contrast": {
+        "light": {
+          "background": "white",
+          "before": 2.56,
+          "after": 4.83
+        },
+        "dark": {
+          "background": "zinc-950",
+          "before": 7.97,
+          "after": 7.97
+        }
+      },
+      "checkedAt": "2026-11-21"
+    }
+  ],
+  "team-selector": [
+    {
+      "where": "数字下方的单位文字（seats）；按住拖动时底色是 zinc-100，zinc-500 只有 4.40，所以亮色用 zinc-600",
+      "file": "components/kokonut-vue/TeamSelector/TeamSelector.vue",
+      "upstream": "text-[11px] text-zinc-400 dark:text-zinc-500",
+      "ours": "text-[11px] text-zinc-600 dark:text-zinc-400",
+      "contrast": {
+        "light": {
+          "background": "white",
+          "before": 2.56,
+          "after": 7.73
+        },
+        "dark": {
+          "background": "zinc-900",
+          "before": 3.67,
+          "after": 6.91
+        }
+      },
+      "checkedAt": "2026-11-21"
+    },
+    {
+      "where": "空座位头像里的序号（只在人数超过成员数后出现，axe 静止扫描看不到）",
+      "file": "components/kokonut-vue/TeamSelector/SeatAvatar.vue",
+      "upstream": "text-zinc-400 tabular-nums outline-dashed outline-1 outline-zinc-300 -outline-offset-3 dark:bg-zinc-900 dark:text-zinc-500",
+      "ours": "text-zinc-500 tabular-nums outline-dashed outline-1 outline-zinc-300 -outline-offset-3 dark:bg-zinc-900 dark:text-zinc-400",
+      "contrast": {
+        "light": {
+          "background": "white",
+          "before": 2.56,
+          "after": 4.83
+        },
+        "dark": {
+          "background": "zinc-900",
+          "before": 3.67,
+          "after": 6.91
+        }
+      },
+      "checkedAt": "2026-11-21"
+    }
+  ],
+  "detent-dial": [
+    {
+      "where": "转盘两端的刻度文字（16.0°、30.0°，aria-hidden，axe 扫描看不到）",
+      "file": "components/kokonut-vue/DetentDial/DetentDial.vue",
+      "upstream": "text-[11px] text-zinc-400 tabular-nums",
+      "ours": "text-[11px] text-zinc-500 tabular-nums dark:text-zinc-400",
+      "contrast": {
+        "light": {
+          "background": "white",
+          "before": 2.56,
+          "after": 4.83
+        },
+        "dark": {
+          "background": "zinc-950",
+          "before": 7.73,
+          "after": 7.73
+        }
+      },
+      "checkedAt": "2026-11-21"
+    }
+  ],
+  "wheel-picker": [
+    {
+      "where": "滚轮里未选中的行文字（aria-hidden，axe 扫描看不到；选中带内的深色副本盖在上面）",
+      "file": "components/kokonut-vue/WheelPicker/WheelColumn.vue",
+      "upstream": "text-zinc-400 dark:text-zinc-500",
+      "ours": "text-zinc-500 dark:text-zinc-400",
+      "contrast": {
+        "light": {
+          "background": "white",
+          "before": 2.56,
+          "after": 4.83
+        },
+        "dark": {
+          "background": "zinc-950",
+          "before": 4.12,
+          "after": 7.76
+        }
+      },
+      "checkedAt": "2026-11-21"
+    }
+  ],
+  "liquid-slider": [
+    {
+      "where": "标题（Water today）；暗色下 zinc-500 在 zinc-950 上不到 4.5:1",
+      "file": "components/kokonut-vue/LiquidSlider/LiquidSlider.vue",
+      "upstream": "text-sm text-zinc-500",
+      "ours": "text-sm text-zinc-500 dark:text-zinc-400",
+      "contrast": {
+        "light": {
+          "background": "white",
+          "before": 4.83,
+          "after": 4.83
+        },
+        "dark": {
+          "background": "zinc-950",
+          "before": 4.12,
+          "after": 7.76
+        }
+      },
+      "checkedAt": "2026-11-21"
+    },
+    {
+      "where": "读数后面的单位（ml）",
+      "file": "components/kokonut-vue/LiquidSlider/LiquidSlider.vue",
+      "upstream": "ml-1 text-base text-zinc-400",
+      "ours": "ml-1 text-base text-zinc-500 dark:text-zinc-400",
+      "contrast": {
+        "light": {
+          "background": "white",
+          "before": 2.56,
+          "after": 4.83
+        },
+        "dark": {
+          "background": "zinc-950",
+          "before": 7.76,
+          "after": 7.76
+        }
+      },
+      "checkedAt": "2026-11-21"
+    },
+    {
+      "where": "杯壁右侧的刻度数字（SVG 在 aria-hidden 里，axe 扫描看不到）",
+      "file": "components/kokonut-vue/LiquidSlider/LiquidSlider.vue",
+      "upstream": "fill-zinc-400 text-[10px] tabular-nums dark:fill-zinc-500",
+      "ours": "fill-zinc-500 text-[10px] tabular-nums dark:fill-zinc-400",
+      "contrast": {
+        "light": {
+          "background": "white",
+          "before": 2.56,
+          "after": 4.83
+        },
+        "dark": {
+          "background": "zinc-950",
+          "before": 4.12,
+          "after": 7.76
+        }
+      },
+      "checkedAt": "2026-11-21"
+    }
+  ],
+  "signature-pad": [
+    {
+      "where": "签名线上的 ×（aria-hidden，axe 扫描看不到）",
+      "file": "components/kokonut-vue/SignaturePad/SignaturePad.vue",
+      "upstream": "text-lg text-zinc-400 leading-none dark:text-zinc-600",
+      "ours": "text-lg text-zinc-500 leading-none dark:text-zinc-400",
+      "contrast": {
+        "light": {
+          "background": "white",
+          "before": 2.56,
+          "after": 4.83
+        },
+        "dark": {
+          "background": "zinc-950",
+          "before": 2.58,
+          "after": 7.76
+        }
+      },
+      "checkedAt": "2026-11-21"
+    },
+    {
+      "where": "签名线上的 Sign here 提示（aria-hidden，axe 扫描看不到）",
+      "file": "components/kokonut-vue/SignaturePad/SignaturePad.vue",
+      "upstream": "text-sm text-zinc-400 transition-[opacity,filter] duration-200 ease-out dark:text-zinc-600",
+      "ours": "text-sm text-zinc-500 transition-[opacity,filter] duration-200 ease-out dark:text-zinc-400",
+      "contrast": {
+        "light": {
+          "background": "white",
+          "before": 2.56,
+          "after": 4.83
+        },
+        "dark": {
+          "background": "zinc-950",
+          "before": 2.58,
+          "after": 7.76
+        }
+      },
+      "checkedAt": "2026-11-21"
+    },
+    {
+      "where": "底栏左侧的状态文字（Draw your signature / Signed）",
+      "file": "components/kokonut-vue/SignaturePad/SignaturePad.vue",
+      "upstream": "truncate text-sm text-zinc-500",
+      "ours": "truncate text-sm text-zinc-500 dark:text-zinc-400",
+      "contrast": {
+        "light": {
+          "background": "white",
+          "before": 4.83,
+          "after": 4.83
+        },
+        "dark": {
+          "background": "zinc-950",
+          "before": 4.12,
+          "after": 7.76
+        }
+      },
+      "checkedAt": "2026-11-21"
+    }
+  ],
+  "timezone-planner": [
+    {
+      "where": "人员行右侧的状态文字（Working 的绿色，Asleep 的灰色；11px）",
+      "file": "components/kokonut-vue/TimezonePlanner/planner.ts",
+      "upstream": "working: \"text-emerald-600 dark:text-emerald-400\"",
+      "ours": "working: 'text-emerald-700 dark:text-emerald-400'",
+      "contrast": {
+        "light": {
+          "background": "white",
+          "before": 3.77,
+          "after": 5.48
+        },
+        "dark": {
+          "background": "zinc-900",
+          "before": 9.24,
+          "after": 9.24
+        }
+      },
+      "checkedAt": "2026-11-21"
+    },
+    {
+      "where": "人员行 Asleep 状态文字（11px，静止时可见）",
+      "file": "components/kokonut-vue/TimezonePlanner/planner.ts",
+      "upstream": "asleep: \"text-zinc-400 dark:text-zinc-500\"",
+      "ours": "asleep: 'text-zinc-500 dark:text-zinc-400'",
+      "contrast": {
+        "light": {
+          "background": "white",
+          "before": 2.56,
+          "after": 4.83
+        },
+        "dark": {
+          "background": "zinc-900",
+          "before": 3.67,
+          "after": 6.91
+        }
+      },
+      "checkedAt": "2026-11-21"
+    },
+    {
+      "where": "城市名旁的时差标签（−6h、+4h30；11px）",
+      "file": "components/kokonut-vue/TimezonePlanner/PersonRow.vue",
+      "upstream": "shrink-0 text-[11px] text-zinc-400 tabular-nums dark:text-zinc-500",
+      "ours": "shrink-0 text-[11px] text-zinc-500 tabular-nums dark:text-zinc-400",
+      "contrast": {
+        "light": {
+          "background": "white",
+          "before": 2.56,
+          "after": 4.83
+        },
+        "dark": {
+          "background": "zinc-900",
+          "before": 3.67,
+          "after": 6.91
+        }
+      },
+      "checkedAt": "2026-11-21"
+    },
+    {
+      "where": "表盘一圈的小时刻度文字（SVG text，aria-hidden，axe 看不到）",
+      "file": "components/kokonut-vue/TimezonePlanner/TimezonePlanner.vue",
+      "upstream": "fill-zinc-400 font-medium text-[9.5px] tabular-nums dark:fill-zinc-500",
+      "ours": "fill-zinc-500 font-medium text-[9.5px] tabular-nums dark:fill-zinc-400",
+      "contrast": {
+        "light": {
+          "background": "white",
+          "before": 2.56,
+          "after": 4.83
+        },
+        "dark": {
+          "background": "zinc-900",
+          "before": 3.67,
+          "after": 6.91
+        }
+      },
+      "checkedAt": "2026-11-21"
+    },
+    {
+      "where": "页脚右侧所有人都在工作时间时的绿色文字（“5 of 5 in working hours”，仅在交互后出现）",
+      "file": "components/kokonut-vue/TimezonePlanner/TimezonePlanner.vue",
+      "upstream": "text-emerald-600 dark:text-emerald-400",
+      "ours": "text-emerald-700 dark:text-emerald-400",
+      "contrast": {
+        "light": {
+          "background": "white",
+          "before": 3.77,
+          "after": 5.48
+        },
+        "dark": {
+          "background": "zinc-900",
+          "before": 9.24,
+          "after": 9.24
+        }
+      },
+      "checkedAt": "2026-11-21"
+    }
+  ],
+  "amount-pad": [
+    {
+      "where": "收款人名字后面的账号（@maya）",
+      "file": "components/kokonut-vue/AmountPad/AmountPad.vue",
+      "upstream": "font-normal text-zinc-400 dark:text-zinc-500",
+      "ours": "font-normal text-zinc-500 dark:text-zinc-400",
+      "contrast": {
+        "light": {
+          "background": "white",
+          "before": 2.56,
+          "after": 4.83
+        },
+        "dark": {
+          "background": "zinc-950",
+          "before": 4.12,
+          "after": 7.76
+        }
+      },
+      "checkedAt": "2026-11-21"
+    },
+    {
+      "where": "金额前的货币符号（$）",
+      "file": "components/kokonut-vue/AmountPad/AmountPad.vue",
+      "upstream": "text-zinc-400 dark:text-zinc-500（空时 text-zinc-300 dark:text-zinc-700）",
+      "ours": "mr-0.5 text-zinc-500 dark:text-zinc-500",
+      "contrast": {
+        "light": {
+          "background": "white",
+          "before": 1.48,
+          "after": 4.83
+        },
+        "dark": {
+          "background": "zinc-950",
+          "before": 1.91,
+          "after": 4.12
+        }
+      },
+      "largeText": true,
+      "reason": "金额是 56px 的大字，WCAG AA 只要 3:1：亮色 zinc-400（2.56）不够，改 zinc-500；暗色 zinc-500 在 zinc-950 上 4.12 已够，不必更浅。",
+      "checkedAt": "2026-11-21"
+    },
+    {
+      "where": "还没输入时的占位 0（aria-hidden，axe 看不到）",
+      "file": "components/kokonut-vue/AmountPad/AmountPad.vue",
+      "upstream": "text-zinc-300 dark:text-zinc-700",
+      "ours": "class=\"text-zinc-500 dark:text-zinc-500\"",
+      "contrast": {
+        "light": {
+          "background": "white",
+          "before": 1.48,
+          "after": 4.83
+        },
+        "dark": {
+          "background": "zinc-950",
+          "before": 1.91,
+          "after": 4.12
+        }
+      },
+      "largeText": true,
+      "reason": "金额是 56px 的大字，WCAG AA 只要 3:1：亮色 zinc-400（2.56）不够，改 zinc-500；暗色 zinc-500 在 zinc-950 上 4.12 已够，不必更浅。",
+      "checkedAt": "2026-11-21"
+    },
+    {
+      "where": "小数点后还没输入的淡色 0（aria-hidden，axe 看不到）",
+      "file": "components/kokonut-vue/AmountPad/AmountPad.vue",
+      "upstream": "glyph.kind === 'ghost' && 'text-zinc-300 dark:text-zinc-700'",
+      "ours": "glyph.kind === 'ghost' && 'text-zinc-500 dark:text-zinc-500'",
+      "contrast": {
+        "light": {
+          "background": "white",
+          "before": 1.48,
+          "after": 4.83
+        },
+        "dark": {
+          "background": "zinc-950",
+          "before": 1.91,
+          "after": 4.12
+        }
+      },
+      "largeText": true,
+      "reason": "金额是 56px 的大字，WCAG AA 只要 3:1：亮色 zinc-400（2.56）不够，改 zinc-500；暗色 zinc-500 在 zinc-950 上 4.12 已够，不必更浅。",
+      "checkedAt": "2026-11-21"
+    },
+    {
+      "where": "金额里的逗号和小数点（aria-hidden，axe 看不到）",
+      "file": "components/kokonut-vue/AmountPad/AmountPad.vue",
+      "upstream": "glyph.kind === 'sep' && 'text-zinc-400 dark:text-zinc-500'",
+      "ours": "glyph.kind === 'sep' && 'text-zinc-500 dark:text-zinc-500'",
+      "contrast": {
+        "light": {
+          "background": "white",
+          "before": 2.56,
+          "after": 4.83
+        },
+        "dark": {
+          "background": "zinc-950",
+          "before": 4.12,
+          "after": 4.12
+        }
+      },
+      "largeText": true,
+      "reason": "金额是 56px 的大字，WCAG AA 只要 3:1：亮色 zinc-400（2.56）不够，改 zinc-500；暗色 zinc-500 在 zinc-950 上 4.12 已够，不必更浅。",
+      "checkedAt": "2026-11-21"
+    },
+    {
+      "where": "发送成功后按钮上的白字（“Sent $50”，仅在交互后出现）",
+      "file": "components/kokonut-vue/AmountPad/AmountPad.vue",
+      "upstream": "bg-emerald-600 text-white dark:bg-emerald-500 dark:text-emerald-950",
+      "ours": "bg-emerald-700 text-white dark:bg-emerald-500 dark:text-emerald-950",
+      "contrast": {
+        "light": {
+          "background": "emerald-700",
+          "before": 3.77,
+          "after": 5.48
+        },
+        "dark": {
+          "background": "emerald-500",
+          "before": 5.97,
+          "after": 5.97
+        }
+      },
+      "checkedAt": "2026-11-21"
+    }
+  ],
+  "seat-map": [
+    {
+      "where": "银幕下的 SCREEN 标签（aria-hidden 的 10px 小字，axe 看不到）",
+      "file": "components/kokonut-vue/SeatMap/SeatMap.vue",
+      "upstream": "text-center text-[10px] text-zinc-400 tracking-[0.2em] dark:text-zinc-500",
+      "ours": "text-center text-[10px] text-zinc-500 tracking-[0.2em] dark:text-zinc-400",
+      "contrast": {
+        "light": {
+          "background": "white",
+          "before": 2.56,
+          "after": 4.83
+        },
+        "dark": {
+          "background": "zinc-950",
+          "before": 4.12,
+          "after": 7.76
+        }
+      },
+      "checkedAt": "2026-11-21"
+    },
+    {
+      "where": "分区标题（Front · $11 等，11px 小字）",
+      "file": "components/kokonut-vue/SeatMap/SeatMap.vue",
+      "upstream": "mb-1.5 flex items-center gap-2 text-[11px] text-zinc-400 dark:text-zinc-500",
+      "ours": "mb-1.5 flex items-center gap-2 text-[11px] text-zinc-500 dark:text-zinc-400",
+      "contrast": {
+        "light": {
+          "background": "white",
+          "before": 2.56,
+          "after": 4.83
+        },
+        "dark": {
+          "background": "zinc-950",
+          "before": 4.12,
+          "after": 7.76
+        }
+      },
+      "checkedAt": "2026-11-21"
+    },
+    {
+      "where": "两侧的排字母（A、B……，10px 小字）",
+      "file": "components/kokonut-vue/SeatMap/SeatMap.vue",
+      "upstream": "w-3 text-center font-medium text-[10px] text-zinc-400 dark:text-zinc-500",
+      "ours": "w-3 text-center font-medium text-[10px] text-zinc-500 dark:text-zinc-400",
+      "contrast": {
+        "light": {
+          "background": "white",
+          "before": 2.56,
+          "after": 4.83
+        },
+        "dark": {
+          "background": "zinc-950",
+          "before": 4.12,
+          "after": 7.76
+        }
+      },
+      "checkedAt": "2026-11-21"
+    },
+    {
+      "where": "还没选座位时的 No seats yet",
+      "file": "components/kokonut-vue/SeatMap/SeatMap.vue",
+      "upstream": "text-sm text-zinc-400 leading-7 dark:text-zinc-500",
+      "ours": "text-sm text-zinc-500 leading-7 dark:text-zinc-400",
+      "contrast": {
+        "light": {
+          "background": "white",
+          "before": 2.56,
+          "after": 4.83
+        },
+        "dark": {
+          "background": "zinc-950",
+          "before": 4.12,
+          "after": 7.76
+        }
+      },
+      "checkedAt": "2026-11-21"
+    },
+    {
+      "where": "孤座和座位上限提示（橙色 text-xs，只在交互后出现）",
+      "file": "components/kokonut-vue/SeatMap/SeatMap.vue",
+      "upstream": "text-orange-600 text-xs dark:text-orange-400",
+      "ours": "text-orange-700 text-xs dark:text-orange-400",
+      "contrast": {
+        "light": {
+          "background": "white",
+          "before": 3.56,
+          "after": 5.18
+        },
+        "dark": {
+          "background": "zinc-950",
+          "before": 8.79,
+          "after": 8.79
+        }
+      },
+      "reason": "12px 小字要 4.5:1：orange-600 在白底上 3.56，改 orange-700（5.18）。暗色 orange-400 在 zinc-950 上已达标，不变。",
+      "checkedAt": "2026-11-21"
+    }
+  ],
+  "card-field": [
+    {
+      "where": "号码框里的淡色占位文字（Card number，静止时就显示）",
+      "file": "components/kokonut-vue/CardField/CardField.vue",
+      "upstream": "text-[15px] text-zinc-400 dark:text-zinc-500",
+      "ours": "text-[15px] text-zinc-500 dark:text-zinc-400",
+      "contrast": {
+        "light": {
+          "background": "white",
+          "before": 2.56,
+          "after": 4.83
+        },
+        "dark": {
+          "background": "zinc-950",
+          "before": 4.12,
+          "after": 7.76
+        }
+      },
+      "checkedAt": "2026-11-21"
+    },
+    {
+      "where": "有效期、安全码输入框的 placeholder（MM / YY、CVC，收起号码后才出现）",
+      "file": "components/kokonut-vue/CardField/CardField.vue",
+      "upstream": "placeholder:text-zinc-400 dark:placeholder:text-zinc-500",
+      "ours": "placeholder:text-zinc-500 dark:placeholder:text-zinc-400",
+      "contrast": {
+        "light": {
+          "background": "white",
+          "before": 2.56,
+          "after": 4.83
+        },
+        "dark": {
+          "background": "zinc-950",
+          "before": 4.12,
+          "after": 7.76
+        }
+      },
+      "checkedAt": "2026-11-21"
+    },
+    {
+      "where": "号码里还没输入的淡色 0（ghost digits，aria-hidden，聚焦号码框后才显示）",
+      "file": "components/kokonut-vue/CardField/CardField.vue",
+      "upstream": "text-zinc-300 transition-opacity duration-150 dark:text-zinc-700",
+      "ours": "text-zinc-500 transition-opacity duration-150 dark:text-zinc-400",
+      "contrast": {
+        "light": {
+          "background": "white",
+          "before": 1.48,
+          "after": 4.83
+        },
+        "dark": {
+          "background": "zinc-950",
+          "before": 1.91,
+          "after": 7.76
+        }
+      },
+      "reason": "15px 小字要 4.5:1；axe 看不到（aria-hidden 且静止时透明），按颜色手算。",
+      "checkedAt": "2026-11-21"
+    },
+    {
+      "where": "付款成功后按钮上的白字（Paid $48.00，只在交互后出现）",
+      "file": "components/kokonut-vue/CardField/card.ts",
+      "upstream": "bg-emerald-600 text-white dark:bg-emerald-500 dark:text-emerald-950",
+      "ours": "bg-emerald-700 text-white dark:bg-emerald-500 dark:text-emerald-950",
+      "contrast": {
+        "light": {
+          "background": "emerald-700",
+          "before": 3.77,
+          "after": 5.48
+        },
+        "dark": {
+          "background": "emerald-500",
+          "before": 5.97,
+          "after": 5.97
+        }
+      },
+      "reason": "14px 中等粗细小字要 4.5:1：白字在 emerald-600 上 3.77，改 emerald-700（5.48）。暗色已达标，不变。",
+      "checkedAt": "2026-11-21"
+    }
+  ],
+  "stay-picker": [
+    {
+      "where": "星期标题（Mo、Tu……，11px 小字）",
+      "file": "components/kokonut-vue/StayPicker/StayPicker.vue",
+      "upstream": "mt-3 grid grid-cols-7 text-center text-[11px] text-zinc-400 dark:text-zinc-500",
+      "ours": "mt-3 grid grid-cols-7 text-center text-[11px] text-zinc-500 dark:text-zinc-400",
+      "contrast": {
+        "light": { "background": "white", "before": 2.56, "after": 4.83 },
+        "dark": { "background": "zinc-950", "before": 4.12, "after": 7.76 }
+      },
+      "checkedAt": "2026-11-21"
+    },
+    {
+      "where": "日期格里的每晚价格（10px 小字；药丸 zinc-100 底上 zinc-500 只有 4.40，所以亮色改 zinc-600）",
+      "file": "components/kokonut-vue/StayPicker/stay.ts",
+      "upstream": "text-zinc-400 dark:text-zinc-500",
+      "ours": "text-zinc-600 dark:text-zinc-400",
+      "contrast": {
+        "light": { "background": "zinc-100", "before": 2.33, "after": 7.03 },
+        "dark": { "background": "zinc-800/70", "before": 3.44, "after": 6.49 }
+      },
+      "reason": "白底上 zinc-400 为 2.56，药丸（zinc-100）上 2.35；zinc-500 在药丸上 4.40 仍不够，取 zinc-600。暗色 zinc-500 在 zinc-950 上 4.12，改 zinc-400（药丸 zinc-800/70 上 6.49）。",
+      "checkedAt": "2026-11-21"
+    },
+    {
+      "where": "本月最低价（绿色 10px 小字）",
+      "file": "components/kokonut-vue/StayPicker/stay.ts",
+      "upstream": "text-emerald-600 dark:text-emerald-400",
+      "ours": "text-emerald-700 dark:text-emerald-400",
+      "contrast": {
+        "light": { "background": "zinc-100", "before": 3.43, "after": 4.99 },
+        "dark": { "background": "zinc-800/70", "before": 8.65, "after": 8.65 }
+      },
+      "reason": "emerald-600 在白底上 3.77、在药丸 zinc-100 上 3.45，改 emerald-700（白底 5.48，药丸 4.99）。暗色已达标，不变。",
+      "checkedAt": "2026-11-21"
+    },
+    {
+      "where": "入住、退房日圆里的价格（暗色下 zinc-100 底上的 zinc-900/60）",
+      "file": "components/kokonut-vue/StayPicker/stay.ts",
+      "upstream": "text-white/70 dark:text-zinc-900/60",
+      "ours": "text-white/70 dark:text-zinc-900/65",
+      "contrast": {
+        "light": { "background": "zinc-900", "before": 9.11, "after": 9.11 },
+        "dark": { "background": "zinc-100", "before": 4.49, "after": 5.29 }
+      },
+      "reason": "暗色 10px 小字只有 4.49:1，透明度 60 → 65（5.29:1）。亮色已达标，不变。",
+      "checkedAt": "2026-11-21"
+    },
+    {
+      "where": "超出范围、已售罄等橙色提示（text-xs，只在交互后出现）",
+      "file": "components/kokonut-vue/StayPicker/StayPicker.vue",
+      "upstream": "text-orange-600 dark:text-orange-400",
+      "ours": "text-orange-700 dark:text-orange-400",
+      "contrast": {
+        "light": { "background": "white", "before": 3.56, "after": 5.18 },
+        "dark": { "background": "zinc-950", "before": 8.79, "after": 8.79 }
+      },
+      "reason": "12px 小字要 4.5:1：orange-600 在白底上 3.56，改 orange-700（5.18）。暗色已达标，不变。",
+      "checkedAt": "2026-11-21"
+    },
+    {
+      "where": "预订后 Reserved 按钮的白字（只在点击后出现）",
+      "file": "components/kokonut-vue/StayPicker/StayPicker.vue",
+      "upstream": "bg-emerald-600 text-white dark:bg-emerald-500 dark:text-emerald-950",
+      "ours": "bg-emerald-700 text-white dark:bg-emerald-500 dark:text-emerald-950",
+      "contrast": {
+        "light": { "background": "emerald-700", "before": 3.77, "after": 5.48 },
+        "dark": { "background": "emerald-500", "before": 5.97, "after": 5.97 }
+      },
+      "reason": "14px 中等粗细小字要 4.5:1：白字在 emerald-600 上 3.77，改 emerald-700（5.48）。暗色已达标，不变。",
+      "checkedAt": "2026-11-21"
+    },
+    {
+      "kind": "aria",
+      "where": "每个可选日期按钮的可访问名称",
+      "file": "components/kokonut-vue/StayPicker/DayCell.vue",
+      "upstream": "aria-label={`${shortDate(day)}, ${night.blocked ? \"sold out\" : `${money(night.price)} a night`}`}",
+      "ours": ":aria-label=\"`${night.blocked ? '' : `${label} ${night.price}, `}${shortDate(day)}, ${night.blocked ? 'sold out' : `${money(night.price)} a night`}`\"",
+      "rule": "label-content-name-mismatch",
+      "reason": "屏幕上可见的是日期数字和价格（如 “1 166”），名称 “Nov 1, $166 a night” 里没有（WCAG 2.5.3）。有价格的日子名称先写可见的 “日期 价格”，再接上游的名称；售罄的日子只显示日期数字，名称原有的 “Nov 11” 已包含它，不变。axe 读可见文字时把日期数字和价格两个块级 span 直接拼成 “1166”，所以日期数字的文字后补一个空格（DayCell.vue，不改变版式）。",
+      "checkedAt": "2026-11-21"
+    }
+  ],
+  "slot-picker": [
+    {
+      "where": "日期条里每天下方的 “4h free” 绿字（10px）",
+      "file": "components/kokonut-vue/SlotPicker/DayStrip.vue",
+      "upstream": "text-emerald-600 dark:text-emerald-400",
+      "ours": "text-emerald-700 dark:text-emerald-400",
+      "contrast": {
+        "light": { "background": "white", "before": 3.77, "after": 5.48 },
+        "dark": { "background": "zinc-950", "before": 10.35, "after": 10.35 }
+      },
+      "reason": "10px 小字要 4.5:1：emerald-600 在白底上 3.77，改 emerald-700（5.48，悬停的 zinc-50 底上 5.25）。暗色已达标，不变。",
+      "checkedAt": "2026-11-21"
+    },
+    {
+      "where": "长度切换条里未选中的 “1 hr”“1.5 hr”（12px，zinc-100 底）",
+      "file": "components/kokonut-vue/SlotPicker/SlotPicker.vue",
+      "upstream": "text-zinc-500 hover:text-zinc-800 dark:text-zinc-400 dark:hover:text-zinc-200",
+      "ours": "text-zinc-600 hover:text-zinc-800 dark:text-zinc-400 dark:hover:text-zinc-200",
+      "contrast": {
+        "light": { "background": "zinc-100", "before": 4.4, "after": 7.03 },
+        "dark": { "background": "zinc-900", "before": 6.91, "after": 6.91 }
+      },
+      "reason": "12px 中等粗细小字要 4.5:1：zinc-500 在切换条的 zinc-100 底上只有 4.40，改 zinc-600（7.03）。暗色已达标，不变。",
+      "checkedAt": "2026-11-21"
+    },
+    {
+      "where": "轨道左侧的整点刻度（9am……，10px，aria-hidden，axe 不扫但文字可见）",
+      "file": "components/kokonut-vue/SlotPicker/SlotPicker.vue",
+      "upstream": "text-zinc-400 tabular-nums dark:text-zinc-500",
+      "ours": "text-zinc-500 tabular-nums dark:text-zinc-400",
+      "contrast": {
+        "light": { "background": "white", "before": 2.56, "after": 4.83 },
+        "dark": { "background": "zinc-950", "before": 4.12, "after": 7.76 }
+      },
+      "reason": "10px 小字要 4.5:1：亮色 zinc-400 在白底上 2.56 改 zinc-500（4.83）；暗色 zinc-500 在 zinc-950 上 4.12 改 zinc-400（7.76）。",
+      "checkedAt": "2026-11-21"
+    },
+    {
+      "where": "放好的会议块（蓝色，11px 白字，放下后才出现）",
+      "file": "components/kokonut-vue/SlotPicker/SlotPicker.vue",
+      "upstream": "bg-sky-600 text-white shadow-[0_1px_2px_rgb(2_132_199/0.3)] dark:bg-sky-500 dark:text-sky-950",
+      "ours": "bg-sky-700 text-white shadow-[0_1px_2px_rgb(2_132_199/0.3)] dark:bg-sky-500 dark:text-sky-950",
+      "contrast": {
+        "light": { "background": "sky-700", "before": 4.1, "after": 5.93 },
+        "dark": { "background": "sky-500", "before": 5.01, "after": 5.01 }
+      },
+      "reason": "11px 中等粗细小字要 4.5:1：白字在 sky-600 上 4.10，改 sky-700（5.93）。暗色已达标，不变。整块底色变深会让放好会议之后的 strict 步骤差异上升（约 2.6%、5.1%、7.6%，按块的高度），这些步骤写了 limit。",
+      "checkedAt": "2026-11-21"
+    },
+    {
+      "where": "订好后的会议块（绿色，白字，点 Confirm 后才出现）",
+      "file": "components/kokonut-vue/SlotPicker/SlotPicker.vue",
+      "upstream": "bg-emerald-600 text-white dark:bg-emerald-500 dark:text-emerald-950",
+      "ours": "bg-emerald-700 text-white dark:bg-emerald-500 dark:text-emerald-950",
+      "contrast": {
+        "light": { "background": "emerald-700", "before": 3.77, "after": 5.48 },
+        "dark": { "background": "emerald-500", "before": 5.97, "after": 5.97 }
+      },
+      "reason": "11px 中等粗细小字要 4.5:1：白字在 emerald-600 上 3.77，改 emerald-700（5.48）。暗色已达标，不变。",
+      "checkedAt": "2026-11-21"
+    },
+    {
+      "where": "订好后的 Booked 按钮（绿色，12px 白字，点 Confirm 后才出现）",
+      "file": "components/kokonut-vue/SlotPicker/ConfirmBar.vue",
+      "upstream": "bg-emerald-600 text-white dark:bg-emerald-500 dark:text-emerald-950",
+      "ours": "bg-emerald-700 text-white dark:bg-emerald-500 dark:text-emerald-950",
+      "contrast": {
+        "light": { "background": "emerald-700", "before": 3.77, "after": 5.48 },
+        "dark": { "background": "emerald-500", "before": 5.97, "after": 5.97 }
+      },
+      "reason": "12px 中等粗细小字要 4.5:1：白字在 emerald-600 上 3.77，改 emerald-700（5.48）。暗色已达标，不变。",
+      "checkedAt": "2026-11-21"
+    }
+  ],
+  "tip-selector": [
+    {
+      "where": "刻度尺上没选中的百分比标签（0%、15%、20%、30%，10px，aria-hidden 所以 axe 看不到）",
+      "file": "components/kokonut-vue/TipSelector/TipSelector.vue",
+      "upstream": "text-zinc-400 dark:text-zinc-500",
+      "ours": "text-zinc-500 dark:text-zinc-400",
+      "contrast": {
+        "light": { "background": "white", "before": 2.56, "after": 4.83 },
+        "dark": { "background": "zinc-950", "before": 4.12, "after": 7.76 }
+      },
+      "reason": "10px 小字要 4.5:1：zinc-400 在白底上 2.56，改 zinc-500（4.83）；暗色 zinc-500 在 zinc-950 上 4.12，改 zinc-400（7.76）。",
+      "checkedAt": "2026-11-21"
+    },
+    {
+      "where": "付款后的 “Paid, thank you” 按钮（绿底白字，点 Place order 后才出现，14px）",
+      "file": "components/kokonut-vue/TipSelector/TipSelector.vue",
+      "upstream": "bg-emerald-600 text-white dark:bg-emerald-500 dark:text-emerald-950",
+      "ours": "bg-emerald-700 text-white dark:bg-emerald-500 dark:text-emerald-950",
+      "contrast": {
+        "light": { "background": "emerald-700", "before": 3.77, "after": 5.48 },
+        "dark": { "background": "emerald-500", "before": 5.97, "after": 5.97 }
+      },
+      "reason": "14px 中等粗细小字要 4.5:1：白字在 emerald-600 上 3.77，改 emerald-700（5.48）。暗色已达标，不变。",
+      "checkedAt": "2026-11-21"
+    }
+  ],
+  "location-picker": [
+    {
+      "where": "地图上的街道名（Mercer Ave、1st St 等，14px，SVG 文字且 aria-hidden，axe 看不到；底色按最差的建筑块算）",
+      "file": "components/kokonut-vue/LocationPicker/Town.vue",
+      "upstream": "fill-zinc-400 font-medium text-[14px] dark:fill-zinc-500",
+      "ours": "fill-zinc-600 font-medium text-[14px] dark:fill-zinc-400",
+      "contrast": {
+        "light": { "background": "zinc-200", "before": 2.07, "after": 6.1 },
+        "dark": { "background": "zinc-800", "before": 3.08, "after": 5.66 }
+      },
+      "reason": "14px 小字要 4.5:1。标签压在建筑块（亮色 zinc-200、暗色 zinc-800）上：zinc-400 在 zinc-200 上 2.07，zinc-500 也只有 3.81，改 zinc-600（6.10）；暗色 zinc-500 在 zinc-800 上 3.08，改 zinc-400（5.66）。",
+      "checkedAt": "2026-11-21"
+    },
+    {
+      "where": "地图上的河名 Mill River（15px 斜体，SVG 文字且 aria-hidden）",
+      "file": "components/kokonut-vue/LocationPicker/Town.vue",
+      "upstream": "fill-sky-600 text-[15px] italic dark:fill-sky-400",
+      "ours": "fill-sky-700 text-[15px] italic dark:fill-sky-400",
+      "contrast": {
+        "light": { "background": "sky-100", "before": 3.5, "after": 5.1 },
+        "dark": { "background": "sky-950", "before": 6.37, "after": 6.37 }
+      },
+      "reason": "15px 小字要 4.5:1：sky-600 在 sky-100 上 3.50，改 sky-700（5.10）。暗色已达标，不变。",
+      "checkedAt": "2026-11-21"
+    },
+    {
+      "where": "确认后的 “Driver on the way” 按钮（绿底白字，点 Confirm pickup 后才出现，14px）",
+      "file": "components/kokonut-vue/LocationPicker/LocationPicker.vue",
+      "upstream": "bg-emerald-600 text-white dark:bg-emerald-500 dark:text-emerald-950",
+      "ours": "bg-emerald-700 text-white dark:bg-emerald-500 dark:text-emerald-950",
+      "contrast": {
+        "light": { "background": "emerald-700", "before": 3.77, "after": 5.48 },
+        "dark": { "background": "emerald-500", "before": 5.97, "after": 5.97 }
+      },
+      "reason": "14px 中等粗细小字要 4.5:1：白字在 emerald-600 上 3.77，改 emerald-700（5.48）。暗色已达标，不变。",
+      "checkedAt": "2026-11-21"
+    }
   ]
 }

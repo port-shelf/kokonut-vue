@@ -116,9 +116,16 @@ describe('validateStepOptions', () => {
     expect(validateStepOptions('demo', { repaint: 'yes' })).toEqual([expect.stringContaining('repaint')])
   })
 
-  it('box 只接受 400 到 720 之间的高度', () => {
+  it('upstreamCss 要是从 .preview-surface 出发的样式', () => {
+    expect(validateStepOptions('demo', { upstreamCss: '.preview-surface .bg-sky-600 { background-color: red !important; }' })).toEqual([])
+    expect(validateStepOptions('demo', { upstreamCss: '.bg-sky-600 { color: red }' })).toEqual([expect.stringContaining('upstreamCss')])
+    expect(validateStepOptions('demo', { upstreamCss: 1 })).toEqual([expect.stringContaining('upstreamCss')])
+  })
+
+  it('box 只接受 400 到 960 之间的高度', () => {
     expect(validateStepOptions('demo', { box: { height: 640 } })).toEqual([])
-    expect(validateStepOptions('demo', { box: { height: 900 } })).toEqual([expect.stringContaining('box')])
+    expect(validateStepOptions('demo', { box: { height: 900 } })).toEqual([])
+    expect(validateStepOptions('demo', { box: { height: 1000 } })).toEqual([expect.stringContaining('box')])
     expect(validateStepOptions('demo', { box: { width: 800, height: 600 } })).toEqual([expect.stringContaining('box')])
   })
 })

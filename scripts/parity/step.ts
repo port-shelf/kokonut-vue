@@ -79,9 +79,15 @@ export interface StepOptions {
   repaint?: boolean
   /**
    * 演示比默认的 720×400 容器高时（截图会裁掉下半部分，下面的交互也点不到），把容器加高（静止截图和交互步骤都生效）。
-   * 只改高度，宽度固定 720，保证响应式布局两边一样；最大 720（视口高度）。
+   * 只改高度，宽度固定 720，保证响应式布局两边一样；最大 960。比 720 高时这个组件的视口也加高到同样高度（两边一样），'viewport' 截图也随之变高。
    */
   box?: { height: number }
+  /**
+   * 注入到上游页面的样式（静止截图和交互步骤都生效），只用来把 registry/a11y-adjustments.json 里记录过的对比度调整套到上游上，
+   * 让比较只看这些有意改动以外的部分，不用给步骤放宽 limit。选择器从演示容器 `.preview-surface` 出发，颜色写 Tailwind 调色板里的具体值。
+   * 例：`.preview-surface .bg-sky-600 { background-color: oklch(50% 0.134 242.749) !important; }`。
+   */
+  upstreamCss?: string
 }
 
 export function defineStepOptions(options: StepOptions): StepOptions {

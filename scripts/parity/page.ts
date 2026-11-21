@@ -6,6 +6,13 @@ import { chromium } from 'playwright'
 import { advanceClock } from './step.ts'
 
 export const VIEWPORT = { width: 1280, height: 720 }
+/** box 的最大高度。比视口高的 box 会让这一个组件的视口加高到同样高度（见 viewportFor）。 */
+export const MAX_BOX_HEIGHT = 960
+
+/** 视口：默认 1280×720；box 比 720 高时把视口加高到 box 的高度，否则截图会被视口裁掉。 */
+export function viewportFor(box: { height: number } = { height: 0 }): { width: number, height: number } {
+  return { width: VIEWPORT.width, height: Math.max(VIEWPORT.height, box.height) }
+}
 export const BOX = { width: 720, height: 400 }
 export const START = Date.parse('2026-01-01T00:00:00Z')
 /** 加载完后统一快进到的时刻（假时钟），要比页面加载用的时间长。 */
@@ -67,6 +74,8 @@ export interface OpenDemoOptions {
   repaint?: boolean
   /** 演示容器的尺寸，默认 BOX；见 StepOptions.box。 */
   box?: BoxSize
+  /** 加载完后额外注入的样式（只给上游传，见 StepOptions.upstreamCss）。 */
+  css?: string
 }
 
 /**
@@ -98,7 +107,7 @@ export async function openDemo(context: BrowserContext, url: string, selector: s
   }
 }
 
-async function openDemoOnce(context: BrowserContext, url: string, selector: string, scheme: Scheme, { syncStart = false, repaint: shouldRepaint = false, box = BOX }: OpenDemoOptions): Promise<Page> {
+async function openDemoOnce(context: BrowserContext, url: string, selector: string, scheme: Scheme, { syncStart = false, repaint: shouldRepaint = false, box = BOX, css }: OpenDemoOptions): Promise<Page> {
   const page = await context.newPage()
   try {
     await page.clock.install({ time: START })
@@ -114,6 +123,8 @@ async function openDemoOnce(context: BrowserContext, url: string, selector: stri
     if (!syncStart && now >= SETTLE_AT)
       throw new Error(`页面加载用了 ${now - START}ms（假时钟），超过了快进点，调大 SETTLE_AT`)
     await page.addStyleTag({ content: boxCss(selector, scheme, box) })
+    if (css)
+      await page.addStyleTag({ content: css })
     if (shouldRepaint)
       await repaint(page, selector)
     await page.evaluate((attr) => {

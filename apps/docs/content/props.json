@@ -116,6 +116,59 @@
     ],
     "slots": []
   },
+  "amount-pad": {
+    "props": [
+      {
+        "name": "recipient",
+        "type": "{ name: string; handle?: string | undefined; }",
+        "default": "{ name: 'Maya Chen', handle: '@maya' }",
+        "required": false,
+        "description": "Who the money goes to."
+      },
+      {
+        "name": "currency",
+        "type": "string",
+        "default": "'$'",
+        "required": false,
+        "description": "Currency sign drawn before the amount."
+      },
+      {
+        "name": "max",
+        "type": "number",
+        "default": "2500",
+        "required": false,
+        "description": "Largest amount allowed in one go."
+      },
+      {
+        "name": "balance",
+        "type": "number",
+        "default": "3204.18",
+        "required": false,
+        "description": "Shown under the amount until you hit the cap."
+      },
+      {
+        "name": "presets",
+        "type": "number[]",
+        "default": "[20, 50, 100]",
+        "required": false,
+        "description": "One-tap amounts."
+      },
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": "Extra classes merged onto the root element."
+      }
+    ],
+    "events": [
+      {
+        "name": "send",
+        "payload": "amount: number",
+        "description": "Called with the amount when Send is pressed."
+      }
+    ],
+    "slots": []
+  },
   "apple-activity-card": {
     "props": [
       {
@@ -191,6 +244,73 @@
         "description": "Button label. Defaults to \"Get started\"."
       }
     ]
+  },
+  "avatar-picker": {
+    "props": [
+      {
+        "name": "value",
+        "type": "AvatarValue",
+        "required": false,
+        "description": "Controlled value."
+      },
+      {
+        "name": "defaultValue",
+        "type": "Partial<AvatarValue>",
+        "required": false,
+        "description": "Initial value when uncontrolled."
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "required": false,
+        "description": "Form field name; a hidden input carries the avatar seed."
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "default": "'Pick your avatar'",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "default": "'Made from your name. Spin it or pick one.'",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "submitLabel",
+        "type": "string",
+        "default": "'Continue'",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": "Extra classes merged onto the root element."
+      }
+    ],
+    "events": [
+      {
+        "name": "complete",
+        "payload": "value: AvatarValue & { seed: string; }",
+        "description": "Called by the submit button."
+      },
+      {
+        "name": "change",
+        "payload": "value: AvatarValue & { seed: string; description: string; }",
+        "description": "Called when the name changes or a face lands."
+      },
+      {
+        "name": "update:value",
+        "payload": "value: AvatarValue",
+        "description": "Called when the name changes or a face lands, with the plain value, so `v-model:value` works."
+      }
+    ],
+    "slots": []
   },
   "bell-button": {
     "props": [
@@ -312,6 +432,45 @@
         "type": "Flight",
         "required": false,
         "description": "Leave out to watch a demo flight get a gate change and a delay."
+      },
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": "Extra classes merged onto the root element."
+      }
+    ],
+    "events": [],
+    "slots": []
+  },
+  "card-field": {
+    "props": [
+      {
+        "name": "amount",
+        "type": "number",
+        "default": "48",
+        "required": false,
+        "description": "What the button charges."
+      },
+      {
+        "name": "currency",
+        "type": "string",
+        "default": "'$'",
+        "required": false,
+        "description": "Currency sign drawn before the amount."
+      },
+      {
+        "name": "onPay",
+        "type": "((card: CardDetails) => void | Promise<void>)",
+        "required": false,
+        "description": "Charge the card. Return a promise and the button waits for it."
+      },
+      {
+        "name": "testMode",
+        "type": "boolean",
+        "default": "true",
+        "required": false,
+        "description": "Shows a \"Use test card\" link that types 4242… in for you."
       },
       {
         "name": "class",
@@ -658,6 +817,91 @@
     "events": [],
     "slots": []
   },
+  "detent-dial": {
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "default": "'Temperature'",
+        "required": false,
+        "description": "Accessible name, also shown inside the knob."
+      },
+      {
+        "name": "min",
+        "type": "number",
+        "default": "16",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "max",
+        "type": "number",
+        "default": "30",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "step",
+        "type": "number",
+        "default": "0.5",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "defaultValue",
+        "type": "number",
+        "default": "21",
+        "required": false,
+        "description": "Initial value when uncontrolled. Double-clicking the knob returns here."
+      },
+      {
+        "name": "value",
+        "type": "number",
+        "required": false,
+        "description": "Controlled value."
+      },
+      {
+        "name": "formatValue",
+        "type": "(value: number) => string",
+        "default": "`${v.toFixed(1)}°`",
+        "required": false,
+        "description": "Formats the readout, the end labels and `aria-valuetext`."
+      },
+      {
+        "name": "size",
+        "type": "number",
+        "default": "240",
+        "required": false,
+        "description": "Diameter in px."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": "Extra classes merged onto the root element."
+      }
+    ],
+    "events": [
+      {
+        "name": "valueChange",
+        "payload": "value: number",
+        "description": "Called with the new value each time the dial crosses into a new notch."
+      },
+      {
+        "name": "update:value",
+        "payload": "value: number",
+        "description": "Called with the new value each time the dial crosses into a new notch, so `v-model:value` works."
+      }
+    ],
+    "slots": []
+  },
   "dynamic-text": {
     "props": [
       {
@@ -702,6 +946,93 @@
       {
         "name": "complete",
         "description": "Called once the last word is shown. Never emitted when looping."
+      }
+    ],
+    "slots": []
+  },
+  "file-upload": {
+    "props": [
+      {
+        "name": "onUpload",
+        "type": "(file: File, helpers: UploadHelpers) => Promise<void>",
+        "required": false,
+        "description": "Uploads one file. Called once per file, a few at a time. Resolve to mark the row done, reject to show the error with a Retry button. When omitted, uploads are simulated over `uploadDelay`."
+      },
+      {
+        "name": "acceptedFileTypes",
+        "type": "string[]",
+        "default": "[]",
+        "required": false,
+        "description": "MIME types (\"image/png\"), wildcards (\"image/*\") or extensions (\".pdf\")."
+      },
+      {
+        "name": "maxFileSize",
+        "type": "number",
+        "default": "DEFAULT_MAX_FILE_SIZE",
+        "required": false,
+        "description": "Maximum size of each file in bytes. Defaults to 5 MB."
+      },
+      {
+        "name": "multiple",
+        "type": "boolean",
+        "default": "true",
+        "required": false,
+        "description": "Accept several files at once. Defaults to true."
+      },
+      {
+        "name": "maxFiles",
+        "type": "number",
+        "default": "5",
+        "required": false,
+        "description": "Maximum number of files in the list. Defaults to 5."
+      },
+      {
+        "name": "uploadDelay",
+        "type": "number",
+        "default": "2000",
+        "required": false,
+        "description": "Simulated upload duration per file in ms, used without `onUpload`."
+      },
+      {
+        "name": "simulateFailure",
+        "type": "boolean",
+        "default": "false",
+        "required": false,
+        "description": "Simulated uploads only: the first attempt of every third file fails."
+      },
+      {
+        "name": "validateFile",
+        "type": "((file: File) => FileError | null)",
+        "required": false,
+        "description": "Extra validation for each file. Return an error to reject it, or null to accept it."
+      },
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": "Extra classes merged onto the root element."
+      }
+    ],
+    "events": [
+      {
+        "name": "complete",
+        "payload": "files: File[]",
+        "description": "Called with every uploaded file once nothing is queued or in flight."
+      },
+      {
+        "name": "uploadSuccess",
+        "payload": "file: File",
+        "description": "Called after a file finished uploading."
+      },
+      {
+        "name": "uploadError",
+        "payload": "error: FileError, file: File",
+        "description": "Called for validation errors and failed uploads."
+      },
+      {
+        "name": "fileRemove",
+        "payload": "file: File",
+        "description": "Called when a row is removed (cancelling its upload if needed)."
       }
     ],
     "slots": []
@@ -1034,6 +1365,135 @@
         "description": "Content of the card."
       }
     ]
+  },
+  "liquid-slider": {
+    "props": [
+      {
+        "name": "value",
+        "type": "number",
+        "required": false,
+        "description": "Controlled value."
+      },
+      {
+        "name": "defaultValue",
+        "type": "number",
+        "default": "1250",
+        "required": false,
+        "description": "Initial value when uncontrolled."
+      },
+      {
+        "name": "min",
+        "type": "number",
+        "default": "0",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "max",
+        "type": "number",
+        "default": "2000",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "step",
+        "type": "number",
+        "default": "50",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "unit",
+        "type": "string",
+        "default": "'ml'",
+        "required": false,
+        "description": "Shown after the number."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "'Water today'",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "formatValue",
+        "type": "(value: number) => string",
+        "default": "value.toLocaleString('en-US')",
+        "required": false,
+        "description": "Formats the readout and `aria-valuetext`."
+      },
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": "Extra classes merged onto the root element."
+      }
+    ],
+    "events": [
+      {
+        "name": "valueChange",
+        "payload": "value: number",
+        "description": "Called with the new value when the user changes it."
+      },
+      {
+        "name": "update:value",
+        "payload": "value: number",
+        "description": "Same as `valueChange`, so `v-model:value` works."
+      }
+    ],
+    "slots": []
+  },
+  "loader": {
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "default": "'Configuring your account...'",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "subtitle",
+        "type": "string",
+        "default": "'Please wait while we prepare everything for you'",
+        "required": false,
+        "description": "Pass an empty string to show the title alone."
+      },
+      {
+        "name": "size",
+        "type": "'sm' | 'lg' | 'md'",
+        "default": "'md'",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": "Extra classes merged onto the root element."
+      }
+    ],
+    "events": [],
+    "slots": []
+  },
+  "location-picker": {
+    "props": [
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": "Extra classes merged onto the root element."
+      }
+    ],
+    "events": [
+      {
+        "name": "confirm",
+        "payload": "pickup: { address: string; x: number; y: number; }",
+        "description": "Called with the street address when the pickup is confirmed."
+      }
+    ],
+    "slots": []
   },
   "marker-text": {
     "props": [
@@ -1612,6 +2072,92 @@
     ],
     "slots": []
   },
+  "seat-map": {
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "default": "'Dune: Part Three'",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "subtitle",
+        "type": "string",
+        "default": "'Today · 19:30 · Screen 4'",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "tiers",
+        "type": "SeatTier[]",
+        "default": "DEFAULT_TIERS",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "blocks",
+        "type": "number[]",
+        "default": "[3, 6, 3]",
+        "required": false,
+        "description": "Seats per block, left to right, with an aisle between blocks."
+      },
+      {
+        "name": "taken",
+        "type": "string[]",
+        "default": "DEFAULT_TAKEN",
+        "required": false,
+        "description": "Seat ids already sold, like \"D7\"."
+      },
+      {
+        "name": "accessible",
+        "type": "string[]",
+        "default": "['A1', 'A12']",
+        "required": false,
+        "description": "Seats with wheelchair space."
+      },
+      {
+        "name": "defaultSelected",
+        "type": "string[]",
+        "default": "[]",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "maxSeats",
+        "type": "number",
+        "default": "8",
+        "required": false,
+        "description": "Most seats one booking can hold."
+      },
+      {
+        "name": "currency",
+        "type": "string",
+        "default": "'$'",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": "Extra classes merged onto the root element."
+      }
+    ],
+    "events": [
+      {
+        "name": "change",
+        "payload": "seats: string[]",
+        "description": "Called with the picked seat ids whenever the selection changes."
+      },
+      {
+        "name": "continue",
+        "payload": "seats: string[], total: number",
+        "description": "Called with the picked seat ids and the total price when Continue is pressed."
+      }
+    ],
+    "slots": []
+  },
   "shadow-text": {
     "props": [
       {
@@ -1656,6 +2202,31 @@
         "description": "The text to light. Plain text only."
       }
     ]
+  },
+  "signature-pad": {
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "default": "'Signature'",
+        "required": false,
+        "description": "Accessible name of the drawing area."
+      },
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": "Extra classes merged onto the root element."
+      }
+    ],
+    "events": [
+      {
+        "name": "change",
+        "payload": "svg: string | null",
+        "description": "Called after each stroke, undo or clear, with the signature as SVG, or null once it's empty."
+      }
+    ],
+    "slots": []
   },
   "slide-text-button": {
     "props": [
@@ -1755,6 +2326,52 @@
       }
     ],
     "events": [],
+    "slots": []
+  },
+  "slot-picker": {
+    "props": [
+      {
+        "name": "host",
+        "type": "SlotHost",
+        "default": "DEFAULT_HOST",
+        "required": false,
+        "description": "Who you're booking. `offset` is their clock minus yours, in minutes."
+      },
+      {
+        "name": "days",
+        "type": "SlotDay[]",
+        "default": "DEMO_DAYS",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "durations",
+        "type": "number[]",
+        "default": "[30, 60, 90]",
+        "required": false,
+        "description": "Lengths offered, in minutes."
+      },
+      {
+        "name": "timezone",
+        "type": "string",
+        "default": "'Eastern Time, New York'",
+        "required": false,
+        "description": "The guest's time zone, shown under the rail."
+      },
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": "Extra classes merged onto the root element."
+      }
+    ],
+    "events": [
+      {
+        "name": "book",
+        "payload": "slot: { date: string; start: number; minutes: number; }",
+        "description": "Called with the date, start (minutes from midnight) and length when Confirm is pressed."
+      }
+    ],
     "slots": []
   },
   "smooth-drawer": {
@@ -1924,6 +2541,52 @@
     "events": [],
     "slots": []
   },
+  "stay-picker": {
+    "props": [
+      {
+        "name": "month",
+        "type": "string",
+        "default": "'2026-11'",
+        "required": false,
+        "description": "First month shown, as YYYY-MM."
+      },
+      {
+        "name": "getNight",
+        "type": "(date: string) => Night",
+        "default": "demoNight",
+        "required": false,
+        "description": "Price and availability for one night, by date (YYYY-MM-DD)."
+      },
+      {
+        "name": "minNights",
+        "type": "number",
+        "default": "2",
+        "required": false,
+        "description": "Fewest nights one booking can be."
+      },
+      {
+        "name": "currency",
+        "type": "string",
+        "default": "'$'",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": "Extra classes merged onto the root element."
+      }
+    ],
+    "events": [
+      {
+        "name": "reserve",
+        "payload": "stay: { checkIn: string; checkOut: string; total: number; }",
+        "description": "Called with the check-in and check-out dates (YYYY-MM-DD) and the total price when Reserve is pressed."
+      }
+    ],
+    "slots": []
+  },
   "switch-button": {
     "props": [
       {
@@ -2033,6 +2696,83 @@
     "events": [],
     "slots": []
   },
+  "team-selector": {
+    "props": [
+      {
+        "name": "members",
+        "type": "TeamMember[]",
+        "default": "DEFAULT_MEMBERS",
+        "required": false,
+        "description": "Known people. Seats beyond this list show as open, numbered slots."
+      },
+      {
+        "name": "defaultValue",
+        "type": "number",
+        "default": "3",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "value",
+        "type": "number",
+        "required": false,
+        "description": "Controlled seat count. Pair it with `onChange`."
+      },
+      {
+        "name": "min",
+        "type": "number",
+        "default": "1",
+        "required": false,
+        "description": "Smallest allowed seat count. Defaults to 1."
+      },
+      {
+        "name": "max",
+        "type": "number",
+        "default": "12",
+        "required": false,
+        "description": "Largest allowed seat count, independent of `members`. Defaults to 12."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "'Team size'",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "pricePerSeat",
+        "type": "number",
+        "required": false,
+        "description": "When set, shows the per-seat price and the monthly total."
+      },
+      {
+        "name": "currency",
+        "type": "string",
+        "default": "'USD'",
+        "required": false,
+        "description": "ISO 4217 code for the price line. Defaults to \"USD\"."
+      },
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": "Extra classes merged onto the root element."
+      }
+    ],
+    "events": [
+      {
+        "name": "change",
+        "payload": "size: number",
+        "description": "Called with the new seat count whenever it changes."
+      },
+      {
+        "name": "update:value",
+        "payload": "size: number",
+        "description": "Called with the new seat count, so `v-model:value` works."
+      }
+    ],
+    "slots": []
+  },
   "tear-button": {
     "props": [
       {
@@ -2103,6 +2843,116 @@
         "description": "Icon shown in the round chip until the stub is torn. Without this slot a trash can is shown; passing the slot empty (`<template #icon />`) shows no icon."
       }
     ]
+  },
+  "timezone-planner": {
+    "props": [
+      {
+        "name": "people",
+        "type": "PlannerPerson[]",
+        "default": "DEFAULT_PEOPLE",
+        "required": false,
+        "description": "The first person is \"you\": the dial runs on their clock."
+      },
+      {
+        "name": "date",
+        "type": "Date",
+        "required": false,
+        "description": "The day to plan. Defaults to today."
+      },
+      {
+        "name": "defaultStart",
+        "type": "number",
+        "default": "16 * 60",
+        "required": false,
+        "description": "Start of the meeting in minutes after midnight, on the first person's clock."
+      },
+      {
+        "name": "defaultDuration",
+        "type": "number",
+        "default": "60",
+        "required": false,
+        "description": "Length of the meeting in minutes."
+      },
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": "Extra classes merged onto the root element."
+      }
+    ],
+    "events": [
+      {
+        "name": "change",
+        "payload": "slot: PlannerSlot",
+        "description": "Called when the slot settles: after a drag, a key press or Best time."
+      }
+    ],
+    "slots": []
+  },
+  "tip-selector": {
+    "props": [
+      {
+        "name": "subtotal",
+        "type": "number",
+        "default": "42.6",
+        "required": false,
+        "description": "The order before the tip."
+      },
+      {
+        "name": "recipient",
+        "type": "{ name: string; note?: string | undefined; }",
+        "default": "{ name: 'Sam', note: 'Your courier · 6 min early' }",
+        "required": false,
+        "description": "Who the tip goes to."
+      },
+      {
+        "name": "percents",
+        "type": "number[]",
+        "default": "[15, 18, 20]",
+        "required": false,
+        "description": "Marked on the tape and offered as shortcuts, in percent."
+      },
+      {
+        "name": "defaultPercent",
+        "type": "number",
+        "default": "18",
+        "required": false,
+        "description": "Where the tape starts."
+      },
+      {
+        "name": "max",
+        "type": "number",
+        "default": "30",
+        "required": false,
+        "description": "The far end of the tape, in percent."
+      },
+      {
+        "name": "currency",
+        "type": "string",
+        "default": "'$'",
+        "required": false,
+        "description": "Currency sign drawn before every amount."
+      },
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": "Extra classes merged onto the root element."
+      }
+    ],
+    "events": [
+      {
+        "name": "change",
+        "payload": "tip: number",
+        "description": "Called with the tip amount whenever it changes."
+      },
+      {
+        "name": "pay",
+        "payload": "total: number",
+        "description": "Called with the total when Place order is pressed."
+      }
+    ],
+    "slots": []
   },
   "type-writer": {
     "props": [
@@ -2348,6 +3198,56 @@
       }
     ],
     "events": [],
+    "slots": []
+  },
+  "wheel-picker": {
+    "props": [
+      {
+        "name": "columns",
+        "type": "WheelColumn[]",
+        "default": "DEFAULT_COLUMNS",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "value",
+        "type": "Record<string, string>",
+        "required": false,
+        "description": "Controlled selection, keyed by column id."
+      },
+      {
+        "name": "defaultValue",
+        "type": "Record<string, string>",
+        "default": "DEFAULT_VALUE",
+        "required": false,
+        "description": "Initial selection when uncontrolled."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "'Time'",
+        "required": false,
+        "description": "Accessible name for the whole picker."
+      },
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": "Extra classes merged onto the root element."
+      }
+    ],
+    "events": [
+      {
+        "name": "valueChange",
+        "payload": "value: Record<string, string>",
+        "description": "Called once a wheel comes to rest on a new option."
+      },
+      {
+        "name": "update:value",
+        "payload": "value: Record<string, string>",
+        "description": "Called once a wheel comes to rest on a new option, so `v-model:value` works."
+      }
+    ],
     "slots": []
   }
 }

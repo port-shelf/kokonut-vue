@@ -1,0 +1,40 @@
+import type { SeatTier } from './seats'
+
+export const DEFAULT_TIERS: SeatTier[] = [
+  { name: 'Front', price: 11, rows: ['A', 'B'] },
+  { name: 'Standard', price: 15, rows: ['C', 'D', 'E', 'F', 'G'] },
+  { name: 'Premium', price: 21, rows: ['H', 'I'] },
+]
+
+export const DEFAULT_TAKEN: string[] = [
+  'A5',
+  'A6',
+  'B4',
+  'B5',
+  'B6',
+  'B7',
+  'C2',
+  'C3',
+  'C8',
+  'D5',
+  'D6',
+  'D7',
+  'D8',
+  'E1',
+  'E2',
+  'E10',
+  'F6',
+  'F7',
+  'G4',
+  'G5',
+  'G9',
+  'G10',
+  'H3',
+  'H4',
+  'H5',
+  'H6',
+  'I7',
+  'I8',
+  'I11',
+  'I12',
+]

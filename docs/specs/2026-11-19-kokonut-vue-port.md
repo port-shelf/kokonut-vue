@@ -292,3 +292,10 @@ project: kokonut-vue
   - 加上和上游（next/font）一样的 `Geist Fallback`（调过尺寸的本地 Arial），Geist 里没有的符号（▲ 等）不再落到 PingFang（metric-card 整行偏 1px）。
   - 上游全局 `[role="dialog"] { margin-bottom: 20px }` 的镜像规则扩展到直接传送到 body 下的对话框（lightbox-grid 的全屏查看器）。
   - 每次改完都跑了全部组件的静止对比，没有变差的。
+- 2026-11-21 卡片类提交（8b9c33c）。
+- 2026-11-21 输入类 16 个组件完成（未提交）。对比工具新增：
+  - `box` 高度上限从 720 放宽到 960，超过 720 时这个组件的浏览器视口加高到同样高度（seat-map 761px、slot-picker 736px）。
+  - 步骤选项 `upstreamCss`：把 a11y-adjustments.json 里记录的对比度调整用同样的颜色套到上游页面上，比较只看有意改动以外的部分。之前对比度修正（整块按钮、会议块换深一档的底色）让好几个组件的步骤要放宽 limit 到 2%–19%，会把别的回归藏起来；改用 `upstreamCss` 后都回到 0.00%–0.01%，仓库里不再有放宽的 limit。
+  - a11y 调整记录支持 `largeText`：WCAG 的大字只要 3:1，按最小改动修（amount-pad 56px 的金额，暗色不再多改一档）。
+- 2026-11-21 又对齐一处文档站环境：全局的 `scrollbar-width: thin` 只作用于文档站界面，不再进演示区（上游没有这条，它让 location-picker 地图里的 SVG 变成可聚焦的滚动容器）。
+- 2026-11-21 已知的工具限制：motion-v 依赖的 motion-dom 14 在 `time.now()` 不变时跳过第二次渲染请求，假时钟下弹簧结束后 `jump()` 回原位的样式可能停在旧值（avatar-picker 拖到半途的转盘；真实时钟下正常）。步骤里把落在静止点上的操作做成 strict、留有残差的做成 info。

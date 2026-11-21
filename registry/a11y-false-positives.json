@@ -3,5 +3,10 @@
     "rules": ["color-contrast"],
     "reason": "axe 不识别 clip-path：静止时填充层被 inset(0 100% 0 0) 完全裁掉，axe 却把它算进文字背景（red 得出 #f5cecf，emerald 得出 #c9e9dd）。实际背景是 red-50 / emerald-50，对比度 5.87:1 和 5.09:1。上游同一位置报同样的误报。",
     "checkedAt": "2026-11-19"
+  },
+  "location-picker": {
+    "rules": ["label-content-name-mismatch"],
+    "reason": "地图按钮的可访问名称是 “Pickup map. Pickup at …. Drag or use arrow keys to move it.”，axe 把按钮里 aria-hidden 的 SVG 手绘地图上的街名、公园名、河名（Mercer Ave、Linden Park……）当成可见文字，要求名称包含它们。这些文字是插画的一部分，读屏用户拿到的是当前接送点地址，把几十个地名塞进名称反而更糟。上游同一位置（.h-72）报同样的规则。",
+    "checkedAt": "2026-11-21"
   }
 }

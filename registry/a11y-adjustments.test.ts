@@ -15,6 +15,8 @@ interface Adjustment {
   ours: string
   /** kind 为 contrast 时必填。 */
   contrast?: Record<'light' | 'dark', { background: string, before: number, after: number }>
+  /** WCAG 的大字（24px 以上，或 18.66px 以上且 font-weight ≥ 700）：AA 只要 3:1。用了要在 reason 里写字号。 */
+  largeText?: boolean
   /** kind 为 aria 时必填：axe 规则 id 和原因。 */
   rule?: string
   reason?: string
@@ -39,7 +41,10 @@ describe('a11y 调整记录', () => {
       expect(item.reason?.trim(), 'aria 类要写原因').toBeTruthy()
       return
     }
+    const minimum = item.largeText ? 3 : 4.5
+    if (item.largeText)
+      expect(item.reason?.trim(), '大字要在 reason 里写字号').toBeTruthy()
     for (const scheme of ['light', 'dark'] as const)
-      expect(item.contrast?.[scheme].after, `${scheme} 调整后仍低于 4.5:1`).toBeGreaterThanOrEqual(4.5)
+      expect(item.contrast?.[scheme].after, `${scheme} 调整后仍低于 ${minimum}:1`).toBeGreaterThanOrEqual(minimum)
   })
 })

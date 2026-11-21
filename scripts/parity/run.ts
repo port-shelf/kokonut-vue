@@ -34,7 +34,7 @@ import process from 'node:process'
 import AxeBuilder from '@axe-core/playwright'
 import { SITE_BASE } from '../../apps/docs/site.config.ts'
 import { compareImages, sideBySide } from './image.ts'
-import { capture, launch, SELECTORS, VIEWPORT } from './page.ts'
+import { capture, launch, SELECTORS, VIEWPORT, viewportFor } from './page.ts'
 import { checkExceptions, checkFalsePositives, formatReport, judge } from './report.ts'
 import { serveDist } from './serve.ts'
 import { formatStepsReport, selectStepSlugs, stepsFailed } from './steps-report.ts'
@@ -169,9 +169,9 @@ async function main(): Promise<void> {
       const stepOptions = stepSlugs.has(slug) ? (await loadSteps(slug)).options : {}
       const open = { repaint: stepOptions.repaint, syncStart: !!stepOptions.syncStart, advanceMs: stepOptions.syncStart ? STATIC_SYNC_MS : 0, box: stepBox(stepOptions) }
       for (const scheme of schemes) {
-        const context = await browser.newContext({ viewport: VIEWPORT, deviceScaleFactor: 1, colorScheme: scheme, reducedMotion: 'reduce', locale: 'en-US' })
+        const context = await browser.newContext({ viewport: viewportFor(open.box), deviceScaleFactor: 1, colorScheme: scheme, reducedMotion: 'reduce', locale: 'en-US' })
         try {
-          const upstream = await capture(context, `${upstreamOrigin}/docs/${category}/${slug}`, SELECTORS.upstream, scheme, open)
+          const upstream = await capture(context, `${upstreamOrigin}/docs/${category}/${slug}`, SELECTORS.upstream, scheme, { ...open, css: stepOptions.upstreamCss })
           const mine = await capture(context, ours(`docs/${category}/${slug}/`), SELECTORS.ours, scheme, open)
           const compared = compareImages(upstream, mine)
           const dir = join(OUT, slug)
