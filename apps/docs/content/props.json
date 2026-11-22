@@ -1016,6 +1016,38 @@
     ],
     "slots": []
   },
+  "empty-state": {
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "default": "'No projects yet'",
+        "required": false,
+        "description": "Headline shown while the list is empty."
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "default": "'A project keeps your pages, assets and deploys in one place.'",
+        "required": false,
+        "description": "Text under the headline."
+      },
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": "Extra classes merged onto the root element."
+      }
+    ],
+    "events": [
+      {
+        "name": "create",
+        "payload": "project: EmptyProject",
+        "description": "Called with the project once it has been made: when it is added, or when an import has finished."
+      }
+    ],
+    "slots": []
+  },
   "file-upload": {
     "props": [
       {
@@ -1235,6 +1267,31 @@
       }
     ]
   },
+  "helpful-rating": {
+    "props": [
+      {
+        "name": "question",
+        "type": "string",
+        "default": "'Was this page helpful?'",
+        "required": false,
+        "description": "The question asked above the faces."
+      },
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": "Extra classes merged onto the root element."
+      }
+    ],
+    "events": [
+      {
+        "name": "submit",
+        "payload": "feedback: { rating: number; reasons: string[]; note: string; }",
+        "description": "Called when Send feedback is pressed, with the rating (1 to 5), the reasons picked and the note."
+      }
+    ],
+    "slots": []
+  },
   "hold-button": {
     "props": [
       {
@@ -1311,6 +1368,44 @@
         "description": "Label once the hold completes. Replaces `completeLabel`."
       }
     ]
+  },
+  "inline-alert": {
+    "props": [
+      {
+        "name": "checks",
+        "type": "AlertCheck[]",
+        "default": "defaultChecks()",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "target",
+        "type": "string",
+        "default": "'main · 4f2a91c'",
+        "required": false,
+        "description": "Where the checks ran, shown in the message."
+      },
+      {
+        "name": "retryMs",
+        "type": "number",
+        "default": "900",
+        "required": false,
+        "description": "ms each failed check takes to pass again."
+      },
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": "Extra classes merged onto the root element."
+      }
+    ],
+    "events": [
+      {
+        "name": "deploy",
+        "description": "Called when the deploy finishes."
+      }
+    ],
+    "slots": []
   },
   "lightbox-grid": {
     "props": [
@@ -2107,6 +2202,18 @@
     ],
     "slots": []
   },
+  "promise-toast": {
+    "props": [
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": "Extra classes merged onto the card."
+      }
+    ],
+    "events": [],
+    "slots": []
+  },
   "pull-cord": {
     "props": [
       {
@@ -2265,6 +2372,46 @@
         "description": "Called when the item is removed from saved."
       }
     ],
+    "slots": []
+  },
+  "save-status": {
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "default": "'Launch notes'",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "defaultText",
+        "type": "string",
+        "default": "DEMO_TEXT",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "idleMs",
+        "type": "number",
+        "default": "700",
+        "required": false,
+        "description": "Pause after typing before a save starts, in ms."
+      },
+      {
+        "name": "onSave",
+        "type": "(text: string) => Promise<void>",
+        "default": "new Promise<void>(resolve => window.setTimeout(resolve, 650))",
+        "required": false,
+        "description": "Stand-in for your save call: resolve when the server has it."
+      },
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": "Extra classes merged onto the root element."
+      }
+    ],
+    "events": [],
     "slots": []
   },
   "scroll-index": {

@@ -274,6 +274,7 @@ function handleClick(event: MouseEvent): void {
             <template v-else-if="status === 'success'">
               <svg aria-hidden="true" fill="none" viewBox="0 0 16 16">
                 <motion.path
+                  tabindex="-1"
                   d="M3.5 8.5 6.5 11.5 12.5 4.5"
                   stroke="currentColor"
                   stroke-linecap="round"

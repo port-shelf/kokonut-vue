@@ -1,0 +1,3 @@
+export type { EmptyProject } from './defaults'
+export { default as EmptyState } from './EmptyState.vue'
+export type { EmptyStateProps } from './EmptyState.vue'

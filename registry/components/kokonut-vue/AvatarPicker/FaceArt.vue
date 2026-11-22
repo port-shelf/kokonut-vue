@@ -103,7 +103,7 @@ const g = computed(() => {
       <path :d="g.browL" />
       <path :d="g.browR" />
     </g>
-    <motion.g :style="look ? { x: look.x, y: look.y } : undefined">
+    <motion.g tabindex="-1" :style="look ? { x: look.x, y: look.y } : undefined">
       <g
         :ref="blinkRef"
         class="transition-transform duration-75 ease-out"

@@ -289,6 +289,7 @@ const ariaLabel = computed(() => ({
       <title>Time left to undo</title>
       <motion.path
         ref="path"
+        tabindex="-1"
         :animate="{ opacity: phase === 'pending' ? 1 : 0 }"
         class="stroke-zinc-900 dark:stroke-zinc-100"
         fill="none"

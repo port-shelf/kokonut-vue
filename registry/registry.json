@@ -2284,6 +2284,206 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "promise-toast",
+      "type": "registry:component",
+      "title": "Promise Toast",
+      "description": "A toast that follows a task: the ring spins while it works, closes into a check or a warning when it lands, and offers Undo or Retry. Toasts stack, fan out on hover and swipe away.",
+      "dependencies": [
+        "@lucide/vue",
+        "motion-v"
+      ],
+      "files": [
+        {
+          "path": "components/kokonut-vue/PromiseToast/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/PromiseToast/usePromiseToast.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/PromiseToast/StatusIcon.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/PromiseToast/ActionButton.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/PromiseToast/CountedText.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/PromiseToast/ToastItem.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/PromiseToast/Toaster.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/PromiseToast/PromiseToast.vue",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "inline-alert",
+      "type": "registry:component",
+      "title": "Inline Alert",
+      "description": "An alert that does something about the problem: it lists the failed checks, re-runs them one by one, and turns from red to green when they pass.",
+      "dependencies": [
+        "@lucide/vue",
+        "motion-v"
+      ],
+      "files": [
+        {
+          "path": "components/kokonut-vue/InlineAlert/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/InlineAlert/defaults.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/InlineAlert/PhaseIcon.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/InlineAlert/CheckGlyph.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/InlineAlert/AlertButton.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/InlineAlert/CheckRow.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/InlineAlert/InlineAlert.vue",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "save-status",
+      "type": "registry:component",
+      "title": "Save Status",
+      "description": "An autosave pill for editors that says Editing, Saving or Saved, counts changes while offline, and syncs them when the connection comes back.",
+      "dependencies": [
+        "@lucide/vue",
+        "motion-v"
+      ],
+      "files": [
+        {
+          "path": "components/kokonut-vue/SaveStatus/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/SaveStatus/defaults.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/SaveStatus/Kbd.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/SaveStatus/Spinner.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/SaveStatus/DrawnCheck.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/SaveStatus/Roll.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/SaveStatus/Pill.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/SaveStatus/SaveStatus.vue",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "empty-state",
+      "type": "registry:component",
+      "title": "Empty State",
+      "description": "An empty list that shows what is missing and turns into it: the card in the drawing becomes your first project, ready to rename.",
+      "dependencies": [
+        "@lucide/vue",
+        "motion-v"
+      ],
+      "files": [
+        {
+          "path": "components/kokonut-vue/EmptyState/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/EmptyState/defaults.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/EmptyState/Roll.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/EmptyState/Drawing.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/EmptyState/Row.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/EmptyState/EmptyState.vue",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "helpful-rating",
+      "type": "registry:component",
+      "title": "Helpful Rating",
+      "description": "A page rating whose face changes with each answer, then asks what went wrong or what helped, with quick reasons and an optional note.",
+      "dependencies": [
+        "@lucide/vue",
+        "motion-v"
+      ],
+      "files": [
+        {
+          "path": "components/kokonut-vue/HelpfulRating/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/HelpfulRating/defaults.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/HelpfulRating/MiniFace.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/HelpfulRating/Chip.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/HelpfulRating/Face.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/HelpfulRating/HelpfulRating.vue",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }

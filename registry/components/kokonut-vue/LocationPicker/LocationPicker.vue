@@ -205,6 +205,7 @@ function confirm(): void {
         @pointerup="onUp"
       >
         <motion.svg
+          tabindex="-1"
           aria-hidden="true"
           class="absolute"
           :height="H * ZOOM"
@@ -215,6 +216,7 @@ function confirm(): void {
           <Town />
           <!-- The walk from you to the pickup. -->
           <motion.line
+            tabindex="-1"
             :animate="{ opacity: status === 'ready' ? 1 : 0 }"
             class="stroke-sky-500"
             :initial="false"

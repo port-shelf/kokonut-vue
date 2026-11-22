@@ -61,6 +61,17 @@
   - 模板里的 SVG 属性：`maskUnits` 这类本身是驼峰的属性照写驼峰，`stroke-dasharray`、`fill-opacity` 这类写短横线。
   - 也不要在演示里加 class 来抵消环境差异：演示的 class 会最后合并，盖掉组件按状态切换的类（比如错误态的颜色），而且会出现在代码标签里。
 - 上游本身有真实的无障碍问题（不是误报，上游同一位置也报）时，按 WCAG AA 做最小调整，记进 `registry/a11y-adjustments.json`：配色对比度写前后对比度；可访问名称这类 ARIA 问题用 `kind: "aria"`，写 axe 规则 id 和原因（格式见 `registry/a11y-adjustments.test.ts`）。不要为这类问题加误报条目。 上游用 `text-<颜色>/<透明度>` 做次要文字时，先算出达到 4.5:1 的最小透明度再改（例：red-600 上的白字只能是不透明白色，4.77:1）。 修可访问名称时要让读出来的话和屏幕上一致（例：switch-button 显示标签时名称是 “Light theme” / “Dark theme”），不要拼出只为过检查的名称；`ours` 要是文件里原样出现的一行。编辑这个 JSON 时只追加或改自己的条目。
+- motion-v 的几个坑（promise-toast 发现）：
+  - 带 `drag` 或 `layout` 的 motion 元素，如果由 `animate` 保持一个非零的位移或缩放，树里任何 motion 元素重新渲染时，投影会把它的 transform 重置成 `none`，没有东西写回去（例：堆叠的 toast 状态一变就全叠到最前面那张上）。用 `transformTemplate`：`generated` 为空时返回当前姿态，静止时返回 `none`。状态切换后检查这类元素的内联 `style.transform`。
+  - motion-v 给每个 motion 元素挂 `focus`/`blur` 监听，Chrome 会把带焦点监听的 SVG 元素当成 Tab 停靠点。`motion.svg`/`motion.path`/`motion.circle` 这类 SVG 元素加 `tabindex="-1"`，否则 Tab 会多停几下。
+  - `AnimatePresence` 里，离开的元素用的是它最后一次渲染时的 exit：如果 exit 依赖于和移除同一刻设置的状态（例：滑走的方向），先设状态、`await nextTick()`，再移除（和 flushSync 的对应规则一样）。
+- empty-state 发现的几条：
+  - 给 `v-if` 刚出现的输入框聚焦、全选，用 `onMounted` 加不带 `immediate` 的 post watch；`immediate` + `flush: 'post'` 会在输入框挂载前就跑。
+  - 给带 `hover:text-*` 的元素加 `dark:text-*` 时，要同时加 `dark:hover:text-*`，否则暗色下悬停色被盖掉。
+  - 有入场错开动画的组件，第一个步骤也要 settle。
+  - 文档站的 `::selection` 是绿色，演示里也一样（Chrome 的高亮继承，排除不掉）；比较选中文字的步骤在 `upstreamCss` 里把上游的选中色对齐过来。
+  - motion-v 把 `scaleX` 这类动画交给 WAAPI，假时钟跳过去后它的 `currentTime` 会停在负值，截图里进度条是空的；真实时钟下正常（在真实时间里采样宽度确认），这一行的差异写进汇报，不改组件。
+- 键盘步骤要断言 `document.activeElement`（两边一致）：多出来的 Tab 停靠点或焦点落点不同，在截图上往往只差一个 ring，1% 的阈值看不出来。
 
 ## 2. 接到文档站和 registry
 
@@ -78,13 +89,14 @@
    - 假时钟只管 JS 计时器和 rAF，CSS 过渡走真实时间（比如按键时键帽下沉的 transition）。推进假时钟之后如果还有 CSS 过渡在播，strict 步骤要在 `run` 末尾再等一段真实时间（几百毫秒），别截到过渡中途。上游依赖 `transitionend` 的行为（比如 vaul 关闭后才还焦点）要在 `run` 里额外 `await page.waitForTimeout(…)` 等真实时间，否则两边截到的是不同阶段。
    - 进出场动画（motion 的 AnimatePresence、initial/exit）之后的 strict 步骤，在 `run` 末尾调用 `finishAnimations(page)`（`step.ts`）：Web Animations 在假时钟下不会自己走完，上游 motion/react 又要在结束回调里才写最终值，不这样做两边会截到不同状态。按钮名有包含关系时用 `{ name: 'Save', exact: true }`。步骤文件要过 `style/max-statements-per-line`，多条语句写成辅助函数。
    - 推进假时钟一律用 `advanceClock`（50ms 切片），不要直接 `page.clock.runFor`，否则上游 React 的渲染插不进去。按住连发的步骤，松开前要推进到最后一次触发之后足够久（如 900ms），让两边的滚动和提示都播完。
-   - 自动播放或循环的组件，启动时间取决于各自页面的真实加载时间，快进之后两边会停在循环的不同位置。在步骤文件里 `export const options = defineStepOptions({ syncStart: { ready } })`：页面加载期间假时钟暂停，之后每边以 50ms 切片推进直到 `ready(ctx)` 为真，这一刻是两边共同的起点。`ready` 用组件自己的状态做标记（例：type-writer 打出第一个字），不要用“页面加载完”。 `ready` 里只用不会等待的判断（`locator.count()`、`:text-is()` 过滤），不要用 `textContent()` 这类会等元素出现的调用：时钟暂停时上游的演示还没渲染，它会卡 30 秒后报错。 标记最好选第一次状态变化之后才出现的东西（例：glitch-text 的旧文字层），这样上游还没水合的页面不会被误判为已就绪。画布组件没有 DOM 状态可看，可以用 ResizeObserver 写上的 `canvas[width]` 属性做标记（例：activity-terrain 的进场动画由 IntersectionObserver 触发）。注意：截图会把 Web Animations 直接跳到终点，靠它做的爆闪、抖动只能比较落定后的状态。
+   - 自动播放或循环的组件，启动时间取决于各自页面的真实加载时间，快进之后两边会停在循环的不同位置。在步骤文件里 `export const options = defineStepOptions({ syncStart: { ready } })`：页面加载期间假时钟暂停，之后每边以 50ms 切片推进直到 `ready(ctx)` 为真，这一刻是两边共同的起点。`ready` 用组件自己的状态做标记（例：type-writer 打出第一个字），不要用“页面加载完”。依赖 `Date.now()` 的组件（相对时间）也用 `syncStart`，以水合完成为起点：上游看元素上有没有 `__reactFiber*` 属性，我们看 `Symbol(_vei)`（`__vueParentComponent` 只在开发构建里有，例：save-status）。 `ready` 里只用不会等待的判断（`locator.count()`、`:text-is()` 过滤），不要用 `textContent()` 这类会等元素出现的调用：时钟暂停时上游的演示还没渲染，它会卡 30 秒后报错。 标记最好选第一次状态变化之后才出现的东西（例：glitch-text 的旧文字层），这样上游还没水合的页面不会被误判为已就绪。画布组件没有 DOM 状态可看，可以用 ResizeObserver 写上的 `canvas[width]` 属性做标记（例：activity-terrain 的进场动画由 IntersectionObserver 触发）。注意：截图会把 Web Animations 直接跳到终点，靠它做的爆闪、抖动只能比较落定后的状态。
    - 步骤里要聚焦演示里的按钮时，用定位器 `waitFor()` 后 `.focus()`，不要从 body 按 Tab：文档站的导航在演示前面，Tab 会落到导航上，接着按 Enter 会把页面导航走（例：receipt-printer）。释放速度用真实 `event.timeStamp` 算的甩动只能用 info，慢拖、键盘操作可以 strict。
    - 指针悬停会让格子变宽（swell）的组件，点同一个 x 坐标会点到别的格子；要选中特定一格时用键盘（End 再按 N 次 ArrowLeft）（例：uptime-card）。
    - `capture: 'viewport'` 的步骤里演示容器仍固定在左上角 720 宽、层级最高，会挡住落在那里的点击和拖动（步骤照样 0.00% 但什么都没发生）：点击、拖动放在 x > 720 的地方，被挡住的按钮用聚焦加 Enter；拖动之后焦点会落到 body，按键前先重新聚焦对话框里的按钮。传送到 body 的全屏对话框先查上游 `globals.css` 里的 `[role="dialog"]` 规则（例：lightbox-grid）。步骤文件也会做类型检查，定位用的辅助函数参数写 `string | RegExp`。
    - 文件输入：在隐藏的 `input[type=file]` 上用 `setInputFiles` 喂文件，不要打开系统对话框；拖放状态用带 `DataTransfer`（里面放一个文件）的合成 `dragenter`、`dragleave` 事件（例：file-upload）。步骤文件里用 `Buffer` 要 `import { Buffer } from 'node:buffer'`。
    - 可滚动列表里的行可能在滚动边缘之外：`ctx.click` 点的是滚动前的中心点，会点到别的行，而两边一起点错时差异照样是 0。先 `locator.scrollIntoViewIfNeeded()`，再看 side 图里有没有和步骤名不符的状态（例：action-search-bar）。全选用 `ControlOrMeta+a`，macOS 上 `Control+a` 只是把光标移到行首。`pnpm parity` 的输出不要接 `head`：SIGPIPE 会中断运行，`report.md` 停在上一次的结果；重定向到文件再读。
-   - 线上上游用的 lucide-react 比我们的 `@lucide/vue` 旧，少数图标被重画过（Pen、BookOpen、CalendarDays），差异 0.01–0.05% 只落在这些图标上。确认办法：把两边这个图标的 SVG 路径导出来比较；确认后在汇报里写明，不要为此改图标或依赖。
+   - 线上上游用的 lucide-react 比我们的 `@lucide/vue` 旧，少数图标被重画过（Pen、BookOpen、CalendarDays、CloudOff，可能还有 WifiOff），差异 0.01–0.05% 只落在这些图标上。确认办法：把两边这个图标的 SVG 路径导出来比较；确认后在汇报里写明，不要为此改图标或依赖。
+   - 文字里插了变量（`Retry {n} failed`）：React 渲染成三个文本节点，Vue 是一个，Chrome 按节点分别排版，宽度差 1/64px，这一行右边的字形抗锯齿跟着变（inline-alert，0.01–0.08%）。确认办法：在我们页面里手动把文本节点拆成三个，宽度应当和上游一致；确认后写进汇报，不要为此拆节点。
    - Playwright 按名字找元素默认是子串匹配（`getByRole('menuitem', { name: 'Switch account' })` 会同时命中 “Back to Switch account”），字符串名字加 `exact: true`。
    - 已知的工具限制：motion-v 依赖的 motion-dom 14 里 `scheduleRender` 在 `time.now()` 不变时会跳过第二次渲染请求，假时钟下弹簧结束后 `jump()` 回原位的样式可能停在旧值（真实时钟下正常）。遇到“动画结束后残留旋转、位移”时，先用实验脚本在真实时钟下确认组件没问题，再把落在静止点上的操作做成 strict、留有残差的操作做成 info，不要为此改组件（例：avatar-picker 的 drag-back / drag-leftover）。拖动结束前在同一位置多发几次 `pointermove`，让两边的释放速度都是 0。
    - 释放速度从哪来决定拖动步骤怎么停：用事件 `timeStamp` 算的，松手前在同一位置发 10 次以上 `pointermove`、每次之间等约 20ms 真实时间（按事件衰减的速度每次只乘 0.6 左右，发一两次不够，例：tip-selector）；用 MotionValue `getVelocity()` 的，motion-dom 要假时钟 30ms 没有更新才归零，松手前要 `advanceClock(page, 100)`，只等真实时间没用（例：timezone-planner）。组件事件不要叫 `hover`（`vue-a11y/mouse-events-have-key-events` 会报）。

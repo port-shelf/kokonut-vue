@@ -204,6 +204,8 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* 选中文字用文档站的绿色，演示里也一样（上游演示是浏览器默认的蓝色）。没法只给文档站界面用：Chrome 的 ::selection 按高亮继承
+   从祖先传下来，演示里的元素排除掉也照样是绿色；步骤里比较选中文字时，用 upstreamCss 把上游的选中色对齐过来（例：empty-state）。 */
 ::selection { background: rgb(21 133 42 / 0.2); }
 :root.dark ::selection { background: rgb(76 199 100 / 0.3); }
 

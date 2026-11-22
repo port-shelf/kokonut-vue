@@ -186,6 +186,7 @@ function complete(): void {
             :style="{ width: `${BEZEL}px`, height: `${BEZEL}px` }"
           >
             <motion.svg
+              tabindex="-1"
               aria-hidden="true"
               class="absolute inset-0 text-zinc-300 dark:text-zinc-700"
               :style="{ transform: bezelRotate }"

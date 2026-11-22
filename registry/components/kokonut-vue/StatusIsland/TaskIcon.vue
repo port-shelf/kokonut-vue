@@ -29,6 +29,7 @@ const progress = computed(() => known.value ? Math.min(1, Math.max(0, props.task
   >
     <circle cx="8" cy="8" fill="currentColor" opacity="0.18" r="8" />
     <motion.path
+      tabindex="-1"
       :animate="{ pathLength: 1 }"
       d="M4.75 8.25 7 10.5l4.25-4.75"
       :initial="{ pathLength: 0 }"

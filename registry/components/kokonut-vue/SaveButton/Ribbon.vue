@@ -40,6 +40,7 @@ const ribbonTransition = computed(() => {
     </defs>
     <g :clip-path="`url(#${clip})`">
       <motion.rect
+        tabindex="-1"
         :animate="{ y: saved ? 0 : -16 }"
         class="fill-current"
         height="16"
