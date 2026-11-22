@@ -17,6 +17,8 @@ interface Adjustment {
   contrast?: Record<'light' | 'dark', { background: string, before: number, after: number }>
   /** WCAG 的大字（24px 以上，或 18.66px 以上且 font-weight ≥ 700）：AA 只要 3:1。用了要在 reason 里写字号。 */
   largeText?: boolean
+  /** 文字之外的图形对象（图标、控件边界，WCAG 1.4.11）：AA 只要 3:1。用了要在 reason 里写是什么图形。 */
+  nonText?: boolean
   /** kind 为 aria 时必填：axe 规则 id 和原因。 */
   rule?: string
   reason?: string
@@ -41,9 +43,12 @@ describe('a11y 调整记录', () => {
       expect(item.reason?.trim(), 'aria 类要写原因').toBeTruthy()
       return
     }
-    const minimum = item.largeText ? 3 : 4.5
+    expect(item.largeText && item.nonText, 'largeText 和 nonText 只能二选一').toBeFalsy()
+    const minimum = item.largeText || item.nonText ? 3 : 4.5
     if (item.largeText)
       expect(item.reason?.trim(), '大字要在 reason 里写字号').toBeTruthy()
+    if (item.nonText)
+      expect(item.reason?.trim(), '图形对象要在 reason 里写是什么').toBeTruthy()
     for (const scheme of ['light', 'dark'] as const)
       expect(item.contrast?.[scheme].after, `${scheme} 调整后仍低于 ${minimum}:1`).toBeGreaterThanOrEqual(minimum)
   })

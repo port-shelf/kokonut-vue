@@ -90,6 +90,21 @@ async function repaint(page: Page, selector: string): Promise<void> {
   await page.waitForTimeout(50)
 }
 
+/**
+ * 套上盒子后容器尺寸变了，组件的 ResizeObserver 回调要等浏览器下一次真实渲染才送达；截图抢在它前面时，
+ * 用 ResizeObserver 量容器的组件还停在旧尺寸的位置（例：toolbar 偶尔偏 17px）。
+ * 同一次渲染里各个观察者按创建顺序送达，这里新建的一个最后送达，等到它就说明页面里的回调都跑过了，不靠等时间。
+ */
+async function resizeDelivered(page: Page): Promise<void> {
+  await page.evaluate(() => new Promise<void>((resolve) => {
+    const observer = new ResizeObserver(() => {
+      observer.disconnect()
+      resolve()
+    })
+    observer.observe(document.documentElement)
+  }))
+}
+
 /** 上游站点偶尔很慢或连不上；这类错误（网络超时、加载超过快进点）换一个新页面重试。 */
 const RETRYABLE = /Timeout \d+ms exceeded|net::ERR_|超过了快进点/
 const ATTEMPTS = 3
@@ -125,6 +140,7 @@ async function openDemoOnce(context: BrowserContext, url: string, selector: stri
     await page.addStyleTag({ content: boxCss(selector, scheme, box) })
     if (css)
       await page.addStyleTag({ content: css })
+    await resizeDelivered(page)
     if (shouldRepaint)
       await repaint(page, selector)
     await page.evaluate((attr) => {

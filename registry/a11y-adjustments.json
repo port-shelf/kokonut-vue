@@ -1553,5 +1553,391 @@
       "reason": "14px 中等粗细小字要 4.5:1：白字在 emerald-600 上 3.77，改 emerald-700（5.48）。暗色已达标，不变。",
       "checkedAt": "2026-11-21"
     }
+  ],
+  "toolbar": [
+    {
+      "where": "子工具菜单里未选中项右侧的快捷键 kbd（10px，文字色 opacity-70 叠在白色 / zinc-900 的菜单底上）",
+      "file": "components/kokonut-vue/Toolbar/Flyout.vue",
+      "upstream": "opacity-70",
+      "ours": "opacity-80",
+      "contrast": {
+        "light": { "background": "white", "before": 3.62, "after": 4.6 },
+        "dark": { "background": "zinc-900", "before": 4.04, "after": 4.88 }
+      },
+      "reason": "10px 小字要 4.5:1：zinc-600 在 70% 不透明度下叠白底只有 3.62，zinc-400 叠 zinc-900 只有 4.04；最小的 80% 即达标（4.60 / 4.88）。只改未选中项；选中项（zinc-900 / zinc-50 叠 zinc-100 / zinc-800 底，6.26 以上）和悬停项（文字变 zinc-900 / zinc-50）已达标。提示气泡里的 kbd（白叠 zinc-900 9.11，zinc-900 叠 zinc-100 6.26）已达标，不变。",
+      "checkedAt": "2026-11-21"
+    },
+    {
+      "where": "工具条左端的拖动把手图标（Move toolbar，亮色白底上的 zinc-400）",
+      "file": "components/kokonut-vue/Toolbar/DockGrip.vue",
+      "upstream": "text-zinc-400 transition-colors duration-150 hover:text-zinc-700 dark:text-zinc-500 dark:hover:text-zinc-200",
+      "ours": "text-zinc-500 transition-colors duration-150 hover:text-zinc-700 dark:hover:text-zinc-200",
+      "contrast": {
+        "light": { "background": "white", "before": 2.56, "after": 4.83 },
+        "dark": { "background": "zinc-900", "before": 3.67, "after": 3.67 }
+      },
+      "nonText": true,
+      "reason": "图形：拖动把手的点阵图标。它是只有图标的按钮，没有文字标签，也是拖动停靠的唯一视觉线索，要 3:1：zinc-400 在白色工具条上只有 2.56，改 zinc-500（4.83）。暗色 zinc-500 在 zinc-900 上 3.67 已达标，不变（把手没有悬停底色，悬停时文字变深）。",
+      "checkedAt": "2026-11-21"
+    },
+    {
+      "where": "有子工具的按钮右下角的小三角（打开子菜单的按钮，亮色的 zinc-400）",
+      "file": "components/kokonut-vue/Toolbar/ToolSlot.vue",
+      "upstream": "text-zinc-400 hover:text-zinc-900 dark:text-zinc-500 dark:hover:text-zinc-50",
+      "ours": "text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-50",
+      "contrast": {
+        "light": { "background": "white", "before": 2.56, "after": 4.83 },
+        "dark": { "background": "zinc-900", "before": 3.67, "after": 3.67 }
+      },
+      "nonText": true,
+      "reason": "图形：右下角的三角角标。它是这个工具带有子菜单的唯一视觉线索（没有文字，按钮本身的图标不变），要 3:1：zinc-400 在白色上 2.56、在按钮悬停的 zinc-100 底上 2.33，改 zinc-500（4.83，zinc-100 底上 4.40）。暗色 zinc-500 在 zinc-900 上 3.67、悬停的 zinc-800 底上 3.08 已达标，不变。选中时三角在 zinc-900 / zinc-100 的底板上（白 70% 或 zinc-900 60%），已远高于 3:1，不变。",
+      "checkedAt": "2026-11-21"
+    },
+    {
+      "where": "所有按钮的键盘聚焦环（工具按钮、拖动把手、子菜单项；亮色的 ring-zinc-400）",
+      "file": "components/kokonut-vue/Toolbar/dock.ts",
+      "upstream": "focus-visible:ring-2 focus-visible:ring-zinc-400 dark:focus-visible:ring-zinc-500",
+      "ours": "focus-visible:ring-2 focus-visible:ring-zinc-500",
+      "contrast": {
+        "light": { "background": "white", "before": 2.56, "after": 4.83 },
+        "dark": { "background": "zinc-900", "before": 3.67, "after": 3.67 }
+      },
+      "nonText": true,
+      "reason": "图形：聚焦环。键盘聚焦时它是焦点位置的唯一视觉线索，要 3:1：zinc-400 在白色工具条 / 菜单上 2.56、在选中菜单项的 zinc-100 底上 2.33，改 zinc-500（4.83，zinc-100 上 4.40）。暗色的 zinc-500 在 zinc-900 上 3.67、选中菜单项的 zinc-800 底上 3.08 已达标，不变（所以去掉重复的 dark: 写法，暗色颜色没变）。",
+      "checkedAt": "2026-11-21"
+    }
+  ],
+  "smooth-tab": [
+    {
+      "where": "标签栏里未选中的标签文字（14px 中等粗细，可点击，zinc-100 的胶囊底；悬停时已是 zinc-900）",
+      "file": "components/kokonut-vue/SmoothTab/SmoothTab.vue",
+      "upstream": "text-zinc-500 transition-colors duration-150 ease-out hover:text-zinc-900",
+      "ours": "text-zinc-600 transition-colors duration-150 ease-out hover:text-zinc-900",
+      "contrast": {
+        "light": { "background": "zinc-100", "before": 4.4, "after": 7.03 },
+        "dark": { "background": "zinc-900", "before": 6.92, "after": 6.92 }
+      },
+      "reason": "14px 小字要 4.5:1：zinc-500 在 zinc-100 上 4.40，下一档 zinc-600 为 7.03。暗色（zinc-400 叠 zinc-900）已达标，不变。选中的标签被蒙层里的同名文字盖住，底下这层同色，不影响。",
+      "checkedAt": "2026-11-21"
+    },
+    {
+      "where": "概览面板里三张统计卡的小标题（11px，Requests / Errors / p95，zinc-100 卡片底）",
+      "file": "components/kokonut-vue/SmoothTab/Stat.vue",
+      "upstream": "text-[11px] text-zinc-500 dark:text-zinc-400",
+      "ours": "text-[11px] text-zinc-600 dark:text-zinc-400",
+      "contrast": {
+        "light": { "background": "zinc-100", "before": 4.4, "after": 7.03 },
+        "dark": { "background": "zinc-900", "before": 6.92, "after": 6.92 }
+      },
+      "reason": "11px 小字要 4.5:1：zinc-500 在 zinc-100 上 4.40，下一档 zinc-600 为 7.03。暗色已达标，不变。",
+      "checkedAt": "2026-11-21"
+    },
+    {
+      "where": "活动面板里每条记录右侧的时间（12px，2m / 14m / 1h / 3h，白色面板底；上游亮暗都是 zinc-400）",
+      "file": "components/kokonut-vue/SmoothTab/ActivityPanel.vue",
+      "upstream": "shrink-0 text-xs text-zinc-400 tabular-nums",
+      "ours": "shrink-0 text-xs text-zinc-500 tabular-nums dark:text-zinc-400",
+      "contrast": {
+        "light": { "background": "white", "before": 2.56, "after": 4.83 },
+        "dark": { "background": "zinc-950", "before": 7.73, "after": 7.73 }
+      },
+      "reason": "12px 小字要 4.5:1：zinc-400 在白底上只有 2.56，改 zinc-500（4.83）。暗色保持 zinc-400（叠 zinc-950 为 7.73），不变。",
+      "checkedAt": "2026-11-21"
+    }
+  ],
+  "profile-dropdown": [
+    {
+      "where": "菜单页眉右上角的套餐名（12px，Pro / Team / Free，白色面板底）",
+      "file": "components/kokonut-vue/ProfileDropdown/MainPage.vue",
+      "upstream": "shrink-0 pt-0.5 text-xs text-zinc-400 dark:text-zinc-500",
+      "ours": "shrink-0 pt-0.5 text-xs text-zinc-500 dark:text-zinc-400",
+      "contrast": {
+        "light": { "background": "white", "before": 2.62, "after": 4.83 },
+        "dark": { "background": "zinc-900", "before": 3.67, "after": 6.75 }
+      },
+      "reason": "12px 小字要 4.5:1：zinc-400 在白底上只有 2.62、暗色 zinc-500 在 zinc-900 上 3.67，改成 zinc-500 / dark zinc-400（4.83 / 6.75）。",
+      "checkedAt": "2026-11-21"
+    },
+    {
+      "where": "条目右侧的快捷键提示（12px，⌘,；菜单里键盘或悬停选中时是 zinc-100 / zinc-800 底）",
+      "file": "components/kokonut-vue/ProfileDropdown/LinkItem.vue",
+      "upstream": "text-xs text-zinc-400 dark:text-zinc-500",
+      "ours": "text-xs text-zinc-600 dark:text-zinc-400",
+      "contrast": {
+        "light": { "background": "zinc-100", "before": 2.39, "after": 7.02 },
+        "dark": { "background": "zinc-800", "before": 3.09, "after": 5.68 }
+      },
+      "reason": "12px 小字要 4.5:1：条目选中时的底是 zinc-100，zinc-500 只有 4.40，所以直接用 zinc-600（7.02，白底 7.72）；暗色 zinc-500 在 zinc-800 上 3.09，改 zinc-400（5.68，zinc-900 上 6.75）。",
+      "checkedAt": "2026-11-21"
+    },
+    {
+      "where": "Switch account 页每个账号下面的邮箱（12px，选中或悬停时是 zinc-100 底）",
+      "file": "components/kokonut-vue/ProfileDropdown/AccountsPage.vue",
+      "upstream": "truncate text-xs text-zinc-500 dark:text-zinc-400",
+      "ours": "truncate text-xs text-zinc-600 dark:text-zinc-400",
+      "contrast": {
+        "light": { "background": "zinc-100", "before": 4.4, "after": 7.02 },
+        "dark": { "background": "zinc-800", "before": 5.68, "after": 5.68 }
+      },
+      "reason": "12px 小字要 4.5:1：账号行选中时的底是 zinc-100，zinc-500 只有 4.40，改 zinc-600（7.02）。暗色已达标，不变。",
+      "checkedAt": "2026-11-21"
+    },
+    {
+      "where": "状态单选里未选中的标签（12px，Online / Away / DND，选中或悬停时是 zinc-100 底）",
+      "file": "components/kokonut-vue/ProfileDropdown/StatusRow.vue",
+      "upstream": "focus:bg-zinc-100 aria-checked:text-zinc-900",
+      "ours": "focus:bg-zinc-100 focus:text-zinc-600 aria-checked:text-zinc-900",
+      "contrast": {
+        "light": { "background": "zinc-100", "before": 4.4, "after": 7.02 },
+        "dark": { "background": "zinc-800", "before": 5.68, "after": 5.68 }
+      },
+      "reason": "12px 小字要 4.5:1：未选中的标签是 zinc-500，获得焦点时的底是 zinc-100，只有 4.40；只在 focus 时改 zinc-600（7.02），静止时的 zinc-500（白底 4.83）不变。暗色的 dark:text-zinc-400 排在后面，照常生效，不变。",
+      "checkedAt": "2026-11-21"
+    },
+    {
+      "where": "第三种头像的首字母（11px 和 7px，zinc-100 底；aria-hidden，axe 看不到）",
+      "file": "components/kokonut-vue/ProfileDropdown/profile.ts",
+      "upstream": "bg-zinc-100 text-zinc-500 ring-1 ring-zinc-200 ring-inset dark:bg-zinc-800 dark:text-zinc-300 dark:ring-zinc-700",
+      "ours": "bg-zinc-100 text-zinc-600 ring-1 ring-zinc-200 ring-inset dark:bg-zinc-800 dark:text-zinc-300 dark:ring-zinc-700",
+      "contrast": {
+        "light": { "background": "zinc-100", "before": 4.4, "after": 7.02 },
+        "dark": { "background": "zinc-800", "before": 10.08, "after": 10.08 }
+      },
+      "reason": "小字要 4.5:1：zinc-500 在 zinc-100 上只有 4.40，改 zinc-600（7.02）。暗色已达标，不变。",
+      "checkedAt": "2026-11-21"
+    },
+    {
+      "where": "Sign out 行右侧的 “Hold” / “Keep holding”（12px，opacity-60 叠在 zinc-700 字色上，选中时 zinc-100 底）",
+      "file": "components/kokonut-vue/ProfileDropdown/HoldSignOut.vue",
+      "upstream": "<span className=\"text-xs opacity-60\">",
+      "ours": "<span class=\"text-xs opacity-80 dark:opacity-60\">",
+      "contrast": {
+        "light": { "background": "zinc-100", "before": 3.24, "after": 5.41 },
+        "dark": { "background": "zinc-800", "before": 4.61, "after": 4.61 }
+      },
+      "reason": "12px 小字要 4.5:1：zinc-700 字色叠 60% 不透明度，在 zinc-100 上 3.24（白底 3.36），70% 仍只有 4.15，改 80%（5.41）。暗色（zinc-300 叠 60%，zinc-800 上 4.61）已达标，保持 60%。",
+      "checkedAt": "2026-11-21"
+    },
+    {
+      "where": "Sign out 填充层里的 “Hold” / “Keep holding”（暗色下 zinc-900 字色叠 60% 不透明度在 zinc-100 填充上；aria-hidden）",
+      "file": "components/kokonut-vue/ProfileDropdown/HoldSignOut.vue",
+      "upstream": "<span className=\"text-xs opacity-60\">",
+      "ours": "<span class=\"text-xs opacity-60 dark:opacity-70\">",
+      "contrast": {
+        "light": { "background": "zinc-900", "before": 6.75, "after": 6.75 },
+        "dark": { "background": "zinc-100", "before": 4.49, "after": 6.26 }
+      },
+      "reason": "12px 小字要 4.5:1：暗色填充是 zinc-100 底，zinc-900 字色叠 60% 只有 4.49（差 0.01），改 70%（6.26）。亮色（zinc-50 叠 60%，zinc-900 底 6.75）已达标，不变。",
+      "checkedAt": "2026-11-21"
+    }
+  ],
+  "action-search-bar": [
+    {
+      "where": "输入框的占位文字（14px，Search or jump to…，白色 / zinc-950 底；placeholder 伪元素，axe 看不到）",
+      "file": "components/kokonut-vue/ActionSearchBar/ActionSearchBar.vue",
+      "upstream": "placeholder:text-zinc-400 dark:text-zinc-100 dark:placeholder:text-zinc-500",
+      "ours": "placeholder:text-zinc-500 dark:text-zinc-100 dark:placeholder:text-zinc-400",
+      "contrast": {
+        "light": { "background": "white", "before": 2.62, "after": 4.83 },
+        "dark": { "background": "zinc-950", "before": 4.12, "after": 7.59 }
+      },
+      "reason": "14px 小字要 4.5:1：亮色 zinc-400 在白底上只有 2.62，改 zinc-500（4.83）；暗色 zinc-500 在 zinc-950 上 4.12，改 zinc-400（7.59）。",
+      "checkedAt": "2026-11-21"
+    },
+    {
+      "where": "搜索结果和 Recent 里行首的父级前缀（14px，Change theme ›；选中的行是 zinc-100 / zinc-800 70% 底，只有搜索子项或 Recent 里的子项才出现）",
+      "file": "components/kokonut-vue/ActionSearchBar/ActionSearchBar.vue",
+      "upstream": "class=\"text-zinc-400 dark:text-zinc-500\"",
+      "ours": "class=\"text-zinc-600 dark:text-zinc-400\"",
+      "contrast": {
+        "light": { "background": "zinc-100", "before": 2.39, "after": 7.02 },
+        "dark": { "background": "zinc-800/70 over zinc-950", "before": 3.45, "after": 6.34 }
+      },
+      "reason": "14px 小字要 4.5:1：亮色 zinc-400 只有 2.39（选中行 zinc-100 底），zinc-500 在 zinc-100 上也只有 4.39，直接用 zinc-600（7.02，白底 7.72）；暗色 zinc-500 在选中行底上 3.45（zinc-950 上 4.12），改 zinc-400（6.34 / 7.59）。",
+      "checkedAt": "2026-11-21"
+    }
+  ],
+  "marking-menu": [
+    {
+      "where": "演示页里的提示 Right click opens it too（12px，zinc-50 / zinc-950 底）",
+      "file": "components/kokonut-vue/MarkingMenu/MarkingMenu.vue",
+      "upstream": "text-xs text-zinc-400 dark:text-zinc-500",
+      "ours": "text-xs text-zinc-500 dark:text-zinc-400",
+      "contrast": {
+        "light": { "background": "zinc-50", "before": 2.51, "after": 4.62 },
+        "dark": { "background": "zinc-950", "before": 4.12, "after": 7.59 }
+      },
+      "reason": "12px 小字要 4.5:1：亮色 zinc-400 在 zinc-50 上 2.51，改 zinc-500（4.62）；暗色 zinc-500 在 zinc-950 上 4.12，改 zinc-400（7.59）。",
+      "checkedAt": "2026-11-21"
+    },
+    {
+      "where": "打开的菜单里未选中的图标（18px 线条图标，白底；axe 看不到，文字之外的图形对象按 WCAG 1.4.11 要 3:1）",
+      "file": "components/kokonut-vue/MarkingMenu/MarkingMenu.vue",
+      "upstream": "text-zinc-400 dark:text-zinc-500",
+      "ours": "? 'text-zinc-900 dark:text-white'\n              : 'text-zinc-500',",
+      "contrast": {
+        "light": { "background": "white", "before": 2.62, "after": 4.83 },
+        "dark": { "background": "zinc-900", "before": 3.67, "after": 3.67 }
+      },
+      "nonText": true,
+      "reason": "图标是非文字的图形对象，WCAG 1.4.11 只要 3:1：亮色 zinc-400 在白底上 2.62，没有介于 400 和 500 之间的档，改 zinc-500（4.83）；暗色 zinc-500 在 zinc-900 上 3.67 已够，不改（类里亮暗都写 zinc-500）。",
+      "checkedAt": "2026-11-21"
+    }
+  ],
+  "scroll-index": [
+    {
+      "where": "示例文章顶部的 Field notes · 8 min read（12px，白 / zinc-950 底）",
+      "file": "components/kokonut-vue/ScrollIndex/SampleArticle.vue",
+      "upstream": "font-medium text-xs text-zinc-400 dark:text-zinc-500",
+      "ours": "font-medium text-xs text-zinc-500 dark:text-zinc-400",
+      "contrast": {
+        "light": { "background": "white", "before": 2.62, "after": 4.83 },
+        "dark": { "background": "zinc-950", "before": 4.12, "after": 7.59 }
+      },
+      "reason": "12px 小字要 4.5:1：亮色 zinc-400 在白底上 2.62，改 zinc-500（4.83）；暗色 zinc-500 在 zinc-950 上 4.12，改 zinc-400（7.59）。",
+      "checkedAt": "2026-11-21"
+    },
+    {
+      "where": "右侧索引条上还没读到的刻度线（1.5px 横线，白 / zinc-950 底；刻度是按钮唯一的可见标识，axe 看不到，文字之外的图形对象按 WCAG 1.4.11 要 3:1）",
+      "file": "components/kokonut-vue/ScrollIndex/ScrollIndex.vue",
+      "upstream": "bg-zinc-300 in-data-[state=current]:bg-blue-500 in-data-[state=passed]:bg-zinc-900 transition-colors duration-200 ease-out dark:bg-zinc-700",
+      "ours": "rounded-full bg-zinc-500 in-data-[state=current]:bg-blue-500 in-data-[state=passed]:bg-zinc-900 transition-colors duration-200 ease-out dark:bg-zinc-500",
+      "contrast": {
+        "light": { "background": "white", "before": 1.48, "after": 4.83 },
+        "dark": { "background": "zinc-950", "before": 1.91, "after": 4.12 }
+      },
+      "nonText": true,
+      "reason": "还没读到的刻度（data-state=ahead）是 1.5px 的线形图形：亮色 zinc-300 在白底上 1.48，zinc-400 只有 2.62，改 zinc-500（4.83）；暗色 zinc-700 在 zinc-950 上 1.91，zinc-600 只有 2.57，改 zinc-500（4.12）。已读过的 zinc-900 / zinc-100 和当前的 blue-500（3.68）/ blue-400（7.83）本来就够。",
+      "checkedAt": "2026-11-21"
+    },
+    {
+      "where": "刻度按钮和可滚动文章框获得键盘焦点时的 2px 焦点环（白底）",
+      "file": "components/kokonut-vue/ScrollIndex/ScrollIndex.vue",
+      "upstream": "focus-visible:ring-2 focus-visible:ring-zinc-400",
+      "ours": "focus-visible:ring-zinc-500 dark:focus-visible:ring-zinc-400",
+      "contrast": {
+        "light": { "background": "white", "before": 2.62, "after": 4.83 },
+        "dark": { "background": "zinc-950", "before": 7.59, "after": 7.59 }
+      },
+      "nonText": true,
+      "reason": "焦点环是非文字的图形对象，WCAG 1.4.11 要 3:1：亮色 zinc-400 在白底上 2.62，改 zinc-500（4.83）；暗色 zinc-400 在 zinc-950 上 7.59 已够，不改（类里加 dark:focus-visible:ring-zinc-400 保持原值）。文章框的环（ring-inset）同样处理。",
+      "checkedAt": "2026-11-21"
+    }
+  ],
+  "status-island": [
+    {
+      "where": "演示里没有任务时的提示文字（Start a task, then hover the island，14px）",
+      "file": "components/kokonut-vue/StatusIsland/StatusIslandDemo.vue",
+      "upstream": "text-sm text-zinc-400 dark:text-zinc-500",
+      "ours": "text-sm text-zinc-500 dark:text-zinc-400",
+      "contrast": {
+        "light": { "background": "white", "before": 2.56, "after": 4.83 },
+        "dark": { "background": "zinc-950", "before": 4.12, "after": 7.76 }
+      },
+      "checkedAt": "2026-11-21"
+    },
+    {
+      "where": "岛关着时露在它上方的那一层（后面还有任务的提示）的边框",
+      "file": "components/kokonut-vue/StatusIsland/StatusIsland.vue",
+      "upstream": "ring-1 ring-white/5 dark:bg-zinc-800",
+      "ours": "ring-1 ring-white/5 dark:bg-zinc-800 dark:ring-white/70",
+      "contrast": {
+        "light": { "background": "white", "before": 14.89, "after": 14.89 },
+        "dark": { "background": "zinc-950", "before": 1.34, "after": 5.15 }
+      },
+      "nonText": true,
+      "reason": "后面还有别的任务时，从岛上方露出来的那一条圆角层是唯一的视觉线索（读屏靠按钮名字里的任务数，视觉上没有别的提示）。亮色 zinc-800 在白底上 14.89，不改；暗色填充 zinc-800 在 zinc-950 上只有 1.34，按最小改动只加强边框不动填充：ring 用 dark:ring-white/70：第一层整层 opacity 是 0.7，边框实际是 49% 白，在 zinc-950 上 5.15（纯黑底 5.10）；1px 细线在缩放和偏移 5px 的层上会被抗锯齿抹开，实测最亮一行 3.0 到 3.5（黑底 3.14 到 3.71），所以不能用刚好 3:1 的 white/50（实测只有 2.09）。露在页面上的这一边够了，和岛相接的那一边（zinc-800 对 zinc-900，1.19）不用改。第二层 opacity 是 0.4，边框实际 28%（2.39），它只是第一层之外的补充条（多出一条表示更多），“还有任务”这个线索已经由第一层给出，不再加。",
+      "checkedAt": "2026-11-22"
+    }
+  ],
+  "stack-panel": [
+    {
+      "where": "每一节下面的小字说明（footer，12px，在页面底色上）",
+      "file": "components/kokonut-vue/StackPanel/StackPageView.vue",
+      "upstream": "mt-1.5 px-3 text-xs text-zinc-400 leading-5 dark:text-zinc-500",
+      "ours": "mt-1.5 px-3 text-xs text-zinc-500 leading-5 dark:text-zinc-400",
+      "contrast": {
+        "light": { "background": "white", "before": 2.63, "after": 4.83 },
+        "dark": { "background": "zinc-950", "before": 4.12, "after": 7.56 }
+      },
+      "reason": "12px 小字要 4.5:1：亮色 zinc-400 在白底上 2.63，改 zinc-500（4.83）；暗色 zinc-500 在 zinc-950 上 4.12，改 zinc-400（7.56）。",
+      "checkedAt": "2026-11-22"
+    },
+    {
+      "where": "行右边的灰色详情文字（detail，14px），在悬停、聚焦、按下的底色 zinc-100 上",
+      "file": "components/kokonut-vue/StackPanel/StackRowView.vue",
+      "upstream": "max-w-[45%] shrink-0 truncate text-sm text-zinc-500 dark:text-zinc-400",
+      "ours": "max-w-[45%] shrink-0 truncate text-sm text-zinc-600 dark:text-zinc-400",
+      "contrast": {
+        "light": { "background": "zinc-100", "before": 4.39, "after": 7.02 },
+        "dark": { "background": "zinc-800", "before": 5.66, "after": 5.66 }
+      },
+      "reason": "静止时 zinc-500 在行底 zinc-50 上是 4.62，够；但可点的行悬停、聚焦、按下时底色是 zinc-100，zinc-500 只有 4.39（页面上最差的状态，axe 静止扫描看不到），改 zinc-600（7.02，在 zinc-50 上 7.40）。暗色 zinc-400 在 zinc-800（聚焦、按下）上 5.66，在 zinc-900 上 6.74，不改。",
+      "checkedAt": "2026-11-22"
+    },
+    {
+      "where": "Sign out 行的红色文字（15px），悬停、聚焦、按下的底色 zinc-100 上",
+      "file": "components/kokonut-vue/StackPanel/StackRowView.vue",
+      "upstream": "text-red-600 dark:text-red-400",
+      "ours": "text-red-700 dark:text-red-400",
+      "contrast": {
+        "light": { "background": "zinc-100", "before": 4.33, "after": 5.83 },
+        "dark": { "background": "zinc-800", "before": 5.15, "after": 5.15 }
+      },
+      "reason": "静止时 red-600 在行底 zinc-50 上是 4.56，够；悬停、聚焦、按下时底色 zinc-100 上只有 4.33，改 red-700（5.83，在 zinc-50 上 6.15）。暗色 red-400 在 zinc-800 上 5.15，在 zinc-900 上 6.13，不改。",
+      "checkedAt": "2026-11-22"
+    },
+    {
+      "where": "行右边的右箭头（表示这一行会打开下一页；行里的文字没有说“会打开”，箭头是唯一的视觉线索）",
+      "file": "components/kokonut-vue/StackPanel/StackRowView.vue",
+      "upstream": "-mr-1 size-4 shrink-0 text-zinc-400 dark:text-zinc-500",
+      "ours": "-mr-1 size-4 shrink-0 text-zinc-500",
+      "contrast": {
+        "light": { "background": "zinc-100", "before": 2.39, "after": 4.39 },
+        "dark": { "background": "zinc-800", "before": 3.08, "after": 3.08 }
+      },
+      "nonText": true,
+      "reason": "钻入下一页的唯一视觉线索是图标，WCAG 1.4.11 要 3:1：亮色 zinc-400 在行底 zinc-50 上 2.52、悬停的 zinc-100 上 2.39，改 zinc-500（4.62 / 4.39）；暗色 zinc-500 在 zinc-900 上 3.67、悬停 3.33、聚焦或按下的 zinc-800 上 3.08，都够，不改（类里写成同值的单个 text-zinc-500）。",
+      "checkedAt": "2026-11-22"
+    },
+    {
+      "where": "通知页开关的关闭状态（轨道和白色旋钮；行的文字不说开关状态，开关本身是唯一的视觉线索）",
+      "file": "components/kokonut-vue/StackPanel/StackToggle.vue",
+      "upstream": "on ? \"bg-zinc-900 dark:bg-zinc-100\" : \"bg-zinc-200 dark:bg-zinc-700\"",
+      "ours": "on ? 'bg-zinc-900 dark:bg-zinc-100' : 'bg-zinc-500'",
+      "contrast": {
+        "light": { "background": "zinc-100", "before": 1.15, "after": 4.39 },
+        "dark": { "background": "zinc-800", "before": 1.42, "after": 3.08 }
+      },
+      "nonText": true,
+      "reason": "关闭的轨道是表示状态的图形，WCAG 1.4.11 要 3:1：亮色 zinc-200 在行底 zinc-50 上 1.21、悬停的 zinc-100 上 1.15，暗色 zinc-700 在 zinc-900 上 1.70、聚焦或按下的 zinc-800 上 1.42，两边都改 zinc-500（亮色 4.62 / 4.39；暗色 3.67 / 3.33 / 3.08）。轨道里的旋钮跟着对比：白色在 zinc-500 上 4.83，暗色的 zinc-950 在 zinc-500 上 4.12，所以旋钮的颜色不用改。开启状态（zinc-900 / zinc-100）本来就够。",
+      "checkedAt": "2026-11-22"
+    },
+    {
+      "where": "Back 按钮获得键盘焦点时的 2px 焦点环（顶栏白底）",
+      "file": "components/kokonut-vue/StackPanel/StackPanel.vue",
+      "upstream": "focus-visible:ring-2 focus-visible:ring-zinc-400",
+      "ours": "focus-visible:ring-2 focus-visible:ring-zinc-500",
+      "contrast": {
+        "light": { "background": "white", "before": 2.63, "after": 4.83 },
+        "dark": { "background": "zinc-950", "before": 7.56, "after": 7.56 }
+      },
+      "nonText": true,
+      "reason": "焦点环是非文字的图形对象，WCAG 1.4.11 要 3:1：亮色 zinc-400 在白底上 2.63，改 zinc-500（4.83）；暗色 zinc-400 在 zinc-950 上 7.56 已够，不改（类里加 dark:focus-visible:ring-zinc-400 保持原值）。可点的行另见下一条。",
+      "checkedAt": "2026-11-22"
+    },
+    {
+      "where": "可点的行（跳转行、选项行、开关行）获得键盘焦点时：上游只有底色变 zinc-100（对行底 zinc-50 约 1.05:1），键盘用户几乎看不出焦点在哪",
+      "file": "components/kokonut-vue/StackPanel/StackRowView.vue",
+      "upstream": "hover:bg-zinc-100 focus-visible:bg-zinc-100 active:bg-zinc-100",
+      "ours": "focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-zinc-500 dark:focus-visible:ring-zinc-400",
+      "contrast": {
+        "light": { "background": "zinc-100", "before": 1.05, "after": 4.39 },
+        "dark": { "background": "zinc-800", "before": 1.19, "after": 5.66 }
+      },
+      "nonText": true,
+      "reason": "聚焦时只靠底色变化指示焦点，是唯一的视觉线索，WCAG 1.4.11 要 3:1。保留原来的底色，只在 focus-visible（键盘）时加一圈 2px 的内嵌环（ring-inset，不会被面板和列表的 overflow-hidden 裁掉），颜色和 Back 按钮的环一致：亮色 zinc-500 在聚焦底色 zinc-100 上 4.39、在白底（行外的页面）上 4.83；暗色 zinc-400 在聚焦底色 zinc-800 上 5.66、在 zinc-950 上 7.56。鼠标点击不会出现（focus-visible）。",
+      "checkedAt": "2026-11-22"
+    }
   ]
 }

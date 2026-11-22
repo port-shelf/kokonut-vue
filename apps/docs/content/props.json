@@ -1,4 +1,70 @@
 {
+  "action-search-bar": {
+    "props": [
+      {
+        "name": "items",
+        "type": "CommandItem[]",
+        "default": "SAMPLE_ITEMS",
+        "required": false,
+        "description": "The commands, grouped by their `group`. Rows with `children` open a nested page."
+      },
+      {
+        "name": "defaultRecent",
+        "type": "string[]",
+        "default": "['copy-link', 'theme-dark']",
+        "required": false,
+        "description": "Ids shown under \"Recent\" before anything is typed. Running a row adds it."
+      },
+      {
+        "name": "onSelect",
+        "type": "(item: CommandItem, path: CommandItem[]) => unknown",
+        "required": false,
+        "description": "Called when a row without children is chosen. Return a Promise to show a spinner in the row until it settles; a rejection leaves the palette open. `@select` works too."
+      },
+      {
+        "name": "defaultOpen",
+        "type": "boolean",
+        "default": "false",
+        "required": false,
+        "description": "Whether the palette starts open."
+      },
+      {
+        "name": "shortcut",
+        "type": "boolean",
+        "default": "false",
+        "required": false,
+        "description": "⌘K / Ctrl+K toggles the palette. By default it only does so while the palette is focused or hovered, so the host page keeps its own ⌘K. Set `true` to take ⌘K page-wide whenever the palette is on screen."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "'Search commands'",
+        "required": false,
+        "description": "The accessible name of the input."
+      },
+      {
+        "name": "placeholder",
+        "type": "string",
+        "default": "'Search or jump to…'",
+        "required": false,
+        "description": "The input's placeholder on the first page."
+      },
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": "Extra classes merged onto the root element."
+      }
+    ],
+    "events": [
+      {
+        "name": "openChange",
+        "payload": "open: boolean",
+        "description": "Called with the new state whenever the palette opens or closes."
+      }
+    ],
+    "slots": []
+  },
   "activity-terrain": {
     "props": [
       {
@@ -1537,6 +1603,36 @@
       }
     ]
   },
+  "marking-menu": {
+    "props": [
+      {
+        "name": "items",
+        "type": "MarkingMenuItem[]",
+        "default": "DEFAULT_ITEMS",
+        "required": false,
+        "description": "Up to eight destinations, laid out clockwise from the top."
+      },
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": "Classes for the surface the menu opens over."
+      }
+    ],
+    "events": [
+      {
+        "name": "select",
+        "payload": "item: MarkingMenuItem",
+        "description": "Called with the item picked, by menu, flick or keyboard."
+      }
+    ],
+    "slots": [
+      {
+        "name": "default",
+        "description": "The surface the menu opens over. Defaults to a small demo page."
+      }
+    ]
+  },
   "metric-card": {
     "props": [
       {
@@ -1912,6 +2008,105 @@
     "events": [],
     "slots": []
   },
+  "profile-dropdown": {
+    "props": [
+      {
+        "name": "accounts",
+        "type": "Account[]",
+        "default": "SAMPLE_ACCOUNTS",
+        "required": false,
+        "description": "The accounts offered in Switch account."
+      },
+      {
+        "name": "defaultAccountId",
+        "type": "string",
+        "required": false,
+        "description": "The id of the account shown first. Defaults to the first account."
+      },
+      {
+        "name": "items",
+        "type": "ProfileMenuItem[]",
+        "default": "SAMPLE_ITEMS",
+        "required": false,
+        "description": "Menu entries between the settings rows and Switch account."
+      },
+      {
+        "name": "theme",
+        "type": "'light' | 'dark' | 'system'",
+        "required": false,
+        "description": "Controlled theme. Leave it out to keep the choice in local state."
+      },
+      {
+        "name": "defaultTheme",
+        "type": "'light' | 'dark' | 'system'",
+        "default": "'system'",
+        "required": false,
+        "description": "The theme chosen at first, when `theme` is not set."
+      },
+      {
+        "name": "status",
+        "type": "'online' | 'away' | 'busy'",
+        "required": false,
+        "description": "Controlled status. Leave it out to keep the choice in local state."
+      },
+      {
+        "name": "defaultStatus",
+        "type": "'online' | 'away' | 'busy'",
+        "default": "'online'",
+        "required": false,
+        "description": "The status chosen at first, when `status` is not set."
+      },
+      {
+        "name": "holdDuration",
+        "type": "number",
+        "default": "1200",
+        "required": false,
+        "description": "How long Sign out must be held before it fires, in ms."
+      },
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": "Extra classes merged onto the root element."
+      }
+    ],
+    "events": [
+      {
+        "name": "themeChange",
+        "payload": "theme: AccountTheme",
+        "description": "Called with the theme whenever one is picked."
+      },
+      {
+        "name": "accountChange",
+        "payload": "account: Account",
+        "description": "Called with the account that was picked in Switch account."
+      },
+      {
+        "name": "addAccount",
+        "description": "Called when Add account is chosen."
+      },
+      {
+        "name": "update:theme",
+        "payload": "theme: AccountTheme",
+        "description": "Same as `themeChange`, so `v-model:theme` works."
+      },
+      {
+        "name": "statusChange",
+        "payload": "status: AccountStatus",
+        "description": "Called with the status whenever one is picked."
+      },
+      {
+        "name": "update:status",
+        "payload": "status: AccountStatus",
+        "description": "Same as `statusChange`, so `v-model:status` works."
+      },
+      {
+        "name": "signOut",
+        "description": "Called once Sign out has been held for `holdDuration` ms."
+      }
+    ],
+    "slots": []
+  },
   "pull-cord": {
     "props": [
       {
@@ -2071,6 +2266,37 @@
       }
     ],
     "slots": []
+  },
+  "scroll-index": {
+    "props": [
+      {
+        "name": "selector",
+        "type": "string",
+        "default": "'h2, h3'",
+        "required": false,
+        "description": "Which headings get a tick."
+      },
+      {
+        "name": "scroller",
+        "type": "'self' | 'window'",
+        "default": "'self'",
+        "required": false,
+        "description": "`self`: the component scrolls its own box (default). `window`: the page scrolls and the rail sticks beside the content."
+      },
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": "Extra classes merged onto the root element."
+      }
+    ],
+    "events": [],
+    "slots": [
+      {
+        "name": "default",
+        "description": "The content to index. Defaults to a sample article."
+      }
+    ]
   },
   "seat-map": {
     "props": [
@@ -2452,6 +2678,69 @@
     ],
     "slots": []
   },
+  "smooth-tab": {
+    "props": [
+      {
+        "name": "items",
+        "type": "SwipeTabItem[]",
+        "default": "DEFAULT_TABS",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "defaultTabId",
+        "type": "string",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "required": false,
+        "description": "The selected tab id, for a controlled tab. Pair it with `change`, or use `v-model:value`."
+      },
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": "Extra classes merged onto the root element."
+      },
+      {
+        "name": "activeColor",
+        "type": "string",
+        "default": "'bg-zinc-900 dark:bg-zinc-100'",
+        "required": false,
+        "description": "Background classes for the indicator: the one accent."
+      },
+      {
+        "name": "activeTextColor",
+        "type": "string",
+        "default": "'text-white dark:text-zinc-900'",
+        "required": false,
+        "description": "Text color classes for the label sitting on the indicator."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "'Sections'",
+        "required": false,
+        "description": "Accessible name for the tab list."
+      }
+    ],
+    "events": [
+      {
+        "name": "change",
+        "payload": "tabId: string",
+        "description": "Called with the tab id whenever a different tab is picked."
+      },
+      {
+        "name": "update:value",
+        "payload": "tabId: string",
+        "description": "Same as `change`, so `v-model:value` works."
+      }
+    ],
+    "slots": []
+  },
   "spending-ring": {
     "props": [
       {
@@ -2536,6 +2825,64 @@
         "type": "HTMLAttributes['class']",
         "required": false,
         "description": "Classes for the root element."
+      }
+    ],
+    "events": [],
+    "slots": []
+  },
+  "stack-panel": {
+    "props": [
+      {
+        "name": "pages",
+        "type": "Record<string, StackPage>",
+        "default": "{}",
+        "required": false,
+        "description": "The pages by id. Required upstream; defaults to none here so the component renders with no props (SSR test)."
+      },
+      {
+        "name": "root",
+        "type": "string",
+        "default": "''",
+        "required": false,
+        "description": "The page the panel starts on. Required upstream; defaults to '' here for the same reason."
+      },
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": "Extra classes merged onto the root element."
+      }
+    ],
+    "events": [],
+    "slots": []
+  },
+  "status-island": {
+    "props": [
+      {
+        "name": "tasks",
+        "type": "IslandTask[]",
+        "default": "[]",
+        "required": false,
+        "description": "Oldest first; the newest task is the one the island shows."
+      },
+      {
+        "name": "onDismiss",
+        "type": "(id: string) => void",
+        "required": false,
+        "description": "Called when a finished task has been on screen for `dismissAfter`. Without it, finished tasks stay. `@dismiss` works too."
+      },
+      {
+        "name": "dismissAfter",
+        "type": "number",
+        "default": "4000",
+        "required": false,
+        "description": "Milliseconds a done task stays. Paused while the island is open."
+      },
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": "Extra classes merged onto the root element."
       }
     ],
     "events": [],
@@ -2953,6 +3300,85 @@
       }
     ],
     "slots": []
+  },
+  "toolbar": {
+    "props": [
+      {
+        "name": "tools",
+        "type": "DockTool[]",
+        "default": "DEFAULT_TOOLS",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "required": false,
+        "description": "The active tool id, for a controlled dock."
+      },
+      {
+        "name": "defaultValue",
+        "type": "string",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "defaultEdge",
+        "type": "'bottom' | 'top' | 'right' | 'left'",
+        "default": "'bottom'",
+        "required": false,
+        "description": "The edge of the canvas the dock starts on."
+      },
+      {
+        "name": "shortcuts",
+        "type": "'global' | 'scoped' | 'off'",
+        "default": "'scoped'",
+        "required": false,
+        "description": "When single-key shortcuts work. `scoped` (default) listens only while focus is inside the canvas, or the pointer is over it and nothing else has focus; `global` always listens. Never while typing."
+      },
+      {
+        "name": "ariaLabel",
+        "type": "string",
+        "default": "'Tools'",
+        "required": false,
+        "description": "Accessible name for the toolbar."
+      },
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": "Classes for the canvas, the box the dock lives in."
+      },
+      {
+        "name": "dockClassName",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": "Classes for the dock itself."
+      }
+    ],
+    "events": [
+      {
+        "name": "valueChange",
+        "payload": "toolId: string",
+        "description": "Called with the tool id whenever a different tool is picked."
+      },
+      {
+        "name": "update:value",
+        "payload": "toolId: string",
+        "description": "Same as `valueChange`, so `v-model:value` works."
+      },
+      {
+        "name": "edgeChange",
+        "payload": "edge: DockEdge",
+        "description": "Called with the edge whenever the dock moves to another edge."
+      }
+    ],
+    "slots": [
+      {
+        "name": "default",
+        "description": "Canvas content drawn behind the dock. Defaults to a dot grid."
+      }
+    ]
   },
   "type-writer": {
     "props": [

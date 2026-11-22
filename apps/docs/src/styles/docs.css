@@ -115,6 +115,15 @@
 :where(.stage, .spot-stage, body > :not(#app)) button { outline: none; cursor: pointer; }
 
 /*
+ * 上游的字体列表到 Geist 为止（computed 是 `Geist, "Geist Fallback"`），Geist 没有的符号（⌘ 等）由系统回退字体画（macOS 上是 Lucida Grande）。
+ * 我们 --kv-sans 后面接了中日韩字体，演示里这些符号会改用 Hiragino Sans（profile-dropdown 的 “⌘,” 因此偏粗）。
+ * 演示区和 Teleport 到 body 的浮层改用上游的列表；中日韩字体只留给文档站界面。放在 base 层，组件的 font-* 工具类照样覆盖。
+ */
+@layer base {
+  :where(.stage, .spot-stage, body > :not(#app)) { font-family: 'Geist Variable', 'Geist Fallback'; }
+}
+
+/*
  * 同样，上游 app/globals.css 有一条不分层的 `[role="dialog"] { margin-bottom: 20px; }`，
  * 上游演示里所有对话框都多出这段下边距（card-stack 的详情框因此在居中的遮罩里高 10px）。作用范围同上，
  * 另外包括直接传送到 body 下的对话框本身（lightbox-grid 的 fixed inset-0 查看器因此在上游矮 20px）。

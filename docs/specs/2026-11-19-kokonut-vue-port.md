@@ -225,10 +225,10 @@ project: kokonut-vue
 - [x] T9 试点 7 个组件（原 6 个加 morph-popover），校准移植规则和对比阈值，必要时回改 FR-2：hold-button（基础）、ai-prompt（shadcn 依赖和 hook）、morphic-navbar（next/link 和 layoutId）、halftone-background（canvas）、smooth-drawer（vaul-vue）、notification-stack（AnimatePresence 和 Reorder 类）（FR-2、FR-9）
   - [x] T9b 可复用的交互对照脚本：把试点里每个子代理都临时写过一遍的“两边执行同样操作、假时钟逐步截图对比”做成 `pnpm parity --steps <脚本>`，批量移植时直接用（FR-9）
 - [x] T9a 属性表：用 vue-component-meta 从试点组件提取属性、事件、插槽，接入组件页（FR-6）
-- [ ] T10 批量移植 buttons（16 个）
-- [ ] T11 批量移植 texts（10 个）
-- [ ] T12 批量移植 cards（17 个）
-- [ ] T13 批量移植 inputs（16 个）
+- [x] T10 批量移植 buttons（16 个）
+- [x] T11 批量移植 texts（10 个）
+- [x] T12 批量移植 cards（17 个）
+- [x] T13 批量移植 inputs（16 个）
 - [ ] T14 批量移植 navigation（10 个）、feedback（5 个）、media（5 个）
 - [ ] T15 批量移植 backgrounds（10 个）
 - [ ] T16 批量移植 ai（27 个）
@@ -299,3 +299,8 @@ project: kokonut-vue
   - a11y 调整记录支持 `largeText`：WCAG 的大字只要 3:1，按最小改动修（amount-pad 56px 的金额，暗色不再多改一档）。
 - 2026-11-21 又对齐一处文档站环境：全局的 `scrollbar-width: thin` 只作用于文档站界面，不再进演示区（上游没有这条，它让 location-picker 地图里的 SVG 变成可聚焦的滚动容器）。
 - 2026-11-21 已知的工具限制：motion-v 依赖的 motion-dom 14 在 `time.now()` 不变时跳过第二次渲染请求，假时钟下弹簧结束后 `jump()` 回原位的样式可能停在旧值（avatar-picker 拖到半途的转盘；真实时钟下正常）。步骤里把落在静止点上的操作做成 strict、留有残差的做成 info。
+- 2026-11-21 输入类提交（2d03766）。
+- 2026-11-22 导航类其余 8 个组件完成（toolbar、smooth-tab、profile-dropdown、action-search-bar、marking-menu、scroll-index、status-island、stack-panel；morphic-navbar 和 smooth-drawer 在试点里已完成）。
+- 2026-11-22 对齐文档站环境：演示区和 Teleport 到 body 的浮层改用上游的字体列表（Geist、Geist Fallback），中日韩字体只留给文档站界面。Geist 没有的符号（⌘ 等）上游由系统回退字体画（macOS 上是 Lucida Grande），我们之前落到 Hiragino Sans 上（profile-dropdown 的 “⌘,” 偏粗，差 0.04%）。
+- 2026-11-22 无障碍规则补充（用户确认）：文字之外的图形也按 WCAG 1.4.11 修到 3:1——认出一个控件或它的状态时它是唯一视觉线索的（只有图标的按钮和菜单项、刻度、拖动把手、子菜单角标、已有的聚焦环、开关的轨道），有文字标签的和纯装饰的不改；只靠底色表示键盘焦点、又不到 3:1 的加 `focus-visible` ring。a11y 调整记录新增 `nonText`（3:1，要写 reason）。之前几类（buttons、texts、cards、inputs）只查过文字，待补查。
+- 2026-11-22 对比工具修复：静止截图套上盒子后等一次 ResizeObserver 送达再快进（`resizeDelivered`）。toolbar 之前约每 8 次加载有 1 次截在旧容器尺寸的中心（偏 15–17px，暗色 0.70%），看起来像暗色差异，其实与配色无关。

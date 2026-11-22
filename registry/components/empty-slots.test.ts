@@ -6,7 +6,10 @@ import { renderToString } from '@vue/server-renderer'
 import { describe, expect, it } from 'vitest'
 import { createSSRApp, h } from 'vue'
 import { CommandButton } from './kokonut-vue/CommandButton'
+import { MarkingMenu } from './kokonut-vue/MarkingMenu'
+import { ScrollIndex } from './kokonut-vue/ScrollIndex'
 import { TearButton } from './kokonut-vue/TearButton'
+import { Toolbar } from './kokonut-vue/Toolbar'
 
 async function render(component: Component, slots: Record<string, () => unknown> = {}): Promise<string> {
   return renderToString(createSSRApp({ render: () => h(component, null, slots) }))
@@ -23,5 +26,20 @@ describe('空插槽表示不显示', () => {
     const empty = await render(TearButton, { icon: () => [] })
     const svgs = (html: string): number => html.split('<svg').length - 1
     expect(svgs(withDefault)).toBeGreaterThan(svgs(empty))
+  })
+
+  it('toolbar：没传默认插槽画点阵画布，传空插槽不画', async () => {
+    expect(await render(Toolbar)).toContain('<pattern')
+    expect(await render(Toolbar, { default: () => [] })).not.toContain('<pattern')
+  })
+
+  it('marking-menu：没传默认插槽显示演示页，传空插槽不显示', async () => {
+    expect(await render(MarkingMenu)).toContain('Press and hold anywhere')
+    expect(await render(MarkingMenu, { default: () => [] })).not.toContain('Press and hold anywhere')
+  })
+
+  it('scroll-index：没传默认插槽显示示例文章，传空插槽不显示', async () => {
+    expect(await render(ScrollIndex)).toContain('Building a component library')
+    expect(await render(ScrollIndex, { default: () => [] })).not.toContain('Building a component library')
   })
 })
