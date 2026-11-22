@@ -306,7 +306,7 @@ const stageLabel = computed(() => (busy.value ? `${props.confirmingLabel}…` : 
           'absolute flex touch-none items-center justify-center rounded-full outline-none',
           'bg-white text-zinc-900 shadow-[0_1px_2px_rgb(0_0_0/0.12),0_0_0_1px_rgb(0_0_0/0.06)]',
           'dark:bg-zinc-800 dark:text-zinc-100 dark:shadow-[0_1px_2px_rgb(0_0_0/0.5),0_0_0_1px_rgb(255_255_255/0.08)]',
-          'focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-100 dark:focus-visible:ring-offset-zinc-900',
+          'focus-visible:ring-2 focus-visible:ring-zinc-500 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-100 dark:focus-visible:ring-zinc-400 dark:focus-visible:ring-offset-zinc-900',
           phase === 'idle' && !disabled && 'cursor-grab',
           phase === 'dragging' && 'cursor-grabbing',
         )"

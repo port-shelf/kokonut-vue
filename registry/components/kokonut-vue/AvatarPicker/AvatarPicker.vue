@@ -268,7 +268,7 @@ function complete(): void {
               <span
                 v-if="i === selected"
                 aria-hidden="true"
-                class="absolute inset-0 m-auto size-1.5 rounded-full bg-zinc-400 dark:bg-zinc-500"
+                class="absolute inset-0 m-auto size-1.5 rounded-full bg-zinc-500"
               />
               <motion.span
                 v-else
@@ -309,7 +309,7 @@ function complete(): void {
         <input
           :id="`${uid}-display-name`"
           autocomplete="name"
-          class="h-10 w-full rounded-lg border border-zinc-200 bg-transparent px-3 text-sm outline-none transition-colors duration-150 ease-out placeholder:text-zinc-500 focus-visible:border-zinc-400 focus-visible:ring-2 focus-visible:ring-zinc-900/10 dark:border-zinc-800 dark:placeholder:text-zinc-400 dark:focus-visible:border-zinc-600 dark:focus-visible:ring-zinc-100/10"
+          class="h-10 w-full rounded-lg border border-zinc-200 bg-transparent px-3 text-sm outline-none transition-colors duration-150 ease-out placeholder:text-zinc-500 focus-visible:border-zinc-500 focus-visible:ring-2 focus-visible:ring-zinc-900/10 dark:border-zinc-800 dark:placeholder:text-zinc-400 dark:focus-visible:border-zinc-500 dark:focus-visible:ring-zinc-100/10"
           maxlength="32"
           placeholder="Your name"
           :spellcheck="false"

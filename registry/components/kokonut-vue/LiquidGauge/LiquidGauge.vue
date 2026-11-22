@@ -445,7 +445,7 @@ const initialUsed = computed(() => ((Math.round(initial) / 100) * props.total).t
     :aria-valuetext="`${Math.round(value)}%, ${used} of ${total} ${unit} used`"
     :class="cn(
       'relative h-[22.5rem] w-72 touch-none select-none overflow-hidden rounded-3xl border border-zinc-200 bg-white text-zinc-900 outline-none dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100',
-      'focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-zinc-950',
+      'focus-visible:ring-2 focus-visible:ring-zinc-500 dark:focus-visible:ring-zinc-400 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-zinc-950',
       !readOnly && (dragging ? 'cursor-grabbing' : 'cursor-ns-resize'),
       props.class,
     )"

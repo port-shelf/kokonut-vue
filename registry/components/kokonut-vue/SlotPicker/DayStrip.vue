@@ -25,7 +25,7 @@ const emit = defineEmits<{
       :key="d.date"
       :aria-pressed="i === active"
       :class="cn(
-        'relative flex flex-col items-center rounded-2xl py-2 outline-none transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-zinc-400 disabled:cursor-not-allowed',
+        'relative flex flex-col items-center rounded-2xl py-2 outline-none transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-zinc-500 dark:focus-visible:ring-zinc-400 disabled:cursor-not-allowed',
         i !== active && 'hover:bg-zinc-50 dark:hover:bg-zinc-900',
       )"
       :disabled="startsFor(d, minutes).length === 0"

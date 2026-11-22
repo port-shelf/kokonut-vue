@@ -53,7 +53,7 @@ const emit = defineEmits<{
     <span
       :class="cn(
         'relative flex size-11 flex-col items-center justify-center rounded-full leading-none transition-colors duration-150',
-        'group-focus-visible:ring-2 group-focus-visible:ring-zinc-400',
+        'group-focus-visible:ring-2 group-focus-visible:ring-zinc-500 dark:group-focus-visible:ring-zinc-400',
         edge && 'bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900',
         hoverEnd && 'ring-1 ring-zinc-900 ring-inset dark:ring-zinc-100',
         !(edge || inStay || night.blocked)

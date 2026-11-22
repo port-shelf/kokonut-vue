@@ -183,7 +183,7 @@ const lines = computed(() => [
     :aria-label="variant === 'icon' ? label : undefined"
     :aria-pressed="subscribed"
     :class="cn(
-      'inline-flex h-11 select-none items-center gap-2.5 rounded-full border font-medium text-sm outline-none transition-colors duration-200 ease-out focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-offset-2 dark:ring-offset-zinc-950',
+      'inline-flex h-11 select-none items-center gap-2.5 rounded-full border font-medium text-sm outline-none transition-colors duration-200 ease-out focus-visible:ring-2 focus-visible:ring-zinc-500 focus-visible:ring-offset-2 dark:ring-offset-zinc-950 dark:focus-visible:ring-zinc-400',
       variant === 'default' && 'pr-1.5 pl-4',
       variant === 'compact' && 'px-4',
       variant === 'icon' && 'w-11 justify-center',

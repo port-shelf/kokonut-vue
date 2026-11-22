@@ -413,7 +413,7 @@ function isInFlight(item: QueueItem): boolean {
       :aria-disabled="isFull || undefined"
       :class="cn(
         'group/zone flex w-full flex-col items-center gap-3 rounded-lg border border-dashed px-4 py-6 text-center outline-none transition-colors duration-150 ease-out',
-        'focus-visible:border-zinc-400 focus-visible:ring-2 focus-visible:ring-zinc-900/10 dark:focus-visible:border-zinc-500 dark:focus-visible:ring-white/15',
+        'focus-visible:border-zinc-400 focus-visible:ring-2 focus-visible:ring-zinc-500 dark:focus-visible:border-zinc-500 dark:focus-visible:ring-zinc-400',
         isFull
           ? 'cursor-not-allowed border-zinc-200 bg-zinc-50/50 dark:border-zinc-800 dark:bg-zinc-900/30'
           : 'cursor-pointer border-zinc-300 bg-zinc-50/60 hover:border-zinc-400 hover:bg-zinc-50 active:bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-900/40 dark:active:bg-zinc-900 dark:hover:border-zinc-600 dark:hover:bg-zinc-900/70',
@@ -601,7 +601,7 @@ function isInFlight(item: QueueItem): boolean {
             <span class="text-zinc-900 dark:text-zinc-100">{{ summary.done }}</span> of {{ items.length }} uploaded<span v-if="summary.failed > 0" class="text-red-600 dark:text-red-400">{{ ` · ${summary.failed} failed` }}</span>
           </output>
           <button
-            class="-mr-1 rounded-md px-1.5 py-1 text-xs text-zinc-500 outline-none transition-colors duration-150 hover:text-zinc-900 focus-visible:ring-2 focus-visible:ring-zinc-900/20 active:text-zinc-600 dark:text-zinc-400 dark:active:text-zinc-300 dark:focus-visible:ring-white/25 dark:hover:text-zinc-100"
+            class="-mr-1 rounded-md px-1.5 py-1 text-xs text-zinc-500 outline-none transition-colors duration-150 hover:text-zinc-900 focus-visible:ring-2 focus-visible:ring-zinc-500 active:text-zinc-600 dark:text-zinc-400 dark:active:text-zinc-300 dark:focus-visible:ring-zinc-400 dark:hover:text-zinc-100"
             type="button"
             @click="clearAll"
           >

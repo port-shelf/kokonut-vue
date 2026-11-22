@@ -1,9 +1,19 @@
 import type { Locator } from 'playwright'
 import type { StepContext } from '../step.ts'
 import { advanceClock, defineStepOptions, defineSteps, finishAnimations } from '../step.ts'
+import { LIGHT_FOCUS_RING_500 } from '../upstream-css.ts'
 
 // 演示（整张卡片）比默认的 720×400 容器高。
-export const options = defineStepOptions({ box: { height: 800 } })
+// upstreamCss 里的聚焦环、图形颜色：a11y-adjustments.json 里记录的非文字对比度调整套到上游上，比较只看有意改动以外的部分。
+export const options = defineStepOptions({
+  box: { height: 800 },
+  upstreamCss: `
+    ${LIGHT_FOCUS_RING_500}
+    .preview-surface .shadow-\\[inset_0_0_0_1px_rgb\\(0_0_0\\/0\\.06\\)\\] { --tw-shadow: inset 0 0 0 1px rgb(113 113 122) !important; }
+    html:not(.dark) .preview-surface .text-zinc-400.shadow-\\[inset_0_0_0_1px_rgb\\(0_0_0\\/0\\.06\\)\\] { color: oklch(55.2% 0.016 285.938) !important; }
+    html:not(.dark) .preview-surface .text-zinc-400.group-hover\\/chip\\:text-zinc-600 { color: oklch(55.2% 0.016 285.938) !important; }
+  `,
+})
 
 // 步骤在同一个页面上依次执行，选中的座位会累积。
 // 座位的颜色、数字是 CSS 过渡（真实时间），芯片和提示是 motion 的进出场动画（走 Web Animations），

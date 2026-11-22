@@ -318,7 +318,7 @@ const rows = computed(() => {
     :aria-valuetext="column.options[selectedIndex]?.label"
     :class="cn(
       'relative cursor-grab touch-none rounded-lg outline-none active:cursor-grabbing',
-      'focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-inset',
+      'focus-visible:ring-2 focus-visible:ring-zinc-500 focus-visible:ring-inset dark:focus-visible:ring-zinc-400',
       column.className ?? 'w-16',
     )"
     role="spinbutton"

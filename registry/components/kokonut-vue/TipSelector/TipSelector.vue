@@ -170,58 +170,60 @@ function pay(): void {
     </div>
 
     <!-- The tape. A range input underneath keeps it on the keyboard. -->
-    <!-- eslint-disable-next-line vue-a11y/no-static-element-interactions -- the range input inside is the keyboard and screen reader control; the tape only adds dragging -->
-    <div
-      :class="cn(
-        'relative mt-4 h-20 touch-none select-none overflow-hidden rounded-2xl text-zinc-300 outline-none has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-zinc-400 dark:text-zinc-700',
-        dragging ? 'cursor-grabbing' : 'cursor-grab',
-      )"
-      :style="{
-        maskImage: 'linear-gradient(to right, transparent, black 22%, black 78%, transparent)',
-      }"
-      @pointercancel="onUp"
-      @pointerdown="onDown"
-      @pointermove="onMove"
-      @pointerup="onUp"
-    >
-      <input
-        :aria-label="`Tip for ${recipient.name}, in percent`"
-        :aria-valuetext="`${percent}%, ${fmt(tip, currency)}`"
-        class="sr-only"
-        :max="max"
-        min="0"
-        step="1"
-        type="range"
-        :value="percent"
-        @input="glide(Number(($event.target as HTMLInputElement).value))"
+    <div class="mt-4 rounded-2xl has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-zinc-500 dark:has-[:focus-visible]:ring-zinc-400">
+      <!-- eslint-disable-next-line vue-a11y/no-static-element-interactions -- the range input inside is the keyboard and screen reader control; the tape only adds dragging -->
+      <div
+        :class="cn(
+          'relative h-20 touch-none select-none overflow-hidden rounded-2xl text-zinc-300 outline-none dark:text-zinc-700',
+          dragging ? 'cursor-grabbing' : 'cursor-grab',
+        )"
+        :style="{
+          maskImage: 'linear-gradient(to right, transparent, black 22%, black 78%, transparent)',
+        }"
+        @pointercancel="onUp"
+        @pointerdown="onDown"
+        @pointermove="onMove"
+        @pointerup="onUp"
       >
-      <motion.div
-        aria-hidden="true"
-        class="absolute inset-y-0 left-1/2"
-        :style="{ x, width: max * TICK }"
-      >
-        <Ticks :max="max" :percents="percents" />
+        <input
+          :aria-label="`Tip for ${recipient.name}, in percent`"
+          :aria-valuetext="`${percent}%, ${fmt(tip, currency)}`"
+          class="sr-only"
+          :max="max"
+          min="0"
+          step="1"
+          type="range"
+          :value="percent"
+          @input="glide(Number(($event.target as HTMLInputElement).value))"
+        >
         <motion.div
-          class="absolute inset-0 text-zinc-900 dark:text-zinc-100"
-          :style="{ clipPath: filled }"
+          aria-hidden="true"
+          class="absolute inset-y-0 left-1/2"
+          :style="{ x, width: max * TICK }"
         >
           <Ticks :max="max" :percents="percents" />
+          <motion.div
+            class="absolute inset-0 text-zinc-900 dark:text-zinc-100"
+            :style="{ clipPath: filled }"
+          >
+            <Ticks :max="max" :percents="percents" />
+          </motion.div>
+          <!-- Zinc-500 / dark zinc-400 (upstream: zinc-400 / dark zinc-500, under 4.5:1 at 10px). -->
+          <span
+            v-for="p in labels"
+            :key="p"
+            :class="cn(
+              'absolute bottom-2 -translate-x-1/2 text-[10px] tabular-nums',
+              p === percent
+                ? 'text-zinc-900 dark:text-zinc-100'
+                : 'text-zinc-500 dark:text-zinc-400',
+            )"
+            :style="{ left: `${p * TICK}px` }"
+          >{{ p }}%</span>
         </motion.div>
-        <!-- Zinc-500 / dark zinc-400 (upstream: zinc-400 / dark zinc-500, under 4.5:1 at 10px). -->
-        <span
-          v-for="p in labels"
-          :key="p"
-          :class="cn(
-            'absolute bottom-2 -translate-x-1/2 text-[10px] tabular-nums',
-            p === percent
-              ? 'text-zinc-900 dark:text-zinc-100'
-              : 'text-zinc-500 dark:text-zinc-400',
-          )"
-          :style="{ left: `${p * TICK}px` }"
-        >{{ p }}%</span>
-      </motion.div>
-      <!-- The needle. -->
-      <span class="pointer-events-none absolute top-3 bottom-7 left-1/2 w-0.5 -translate-x-1/2 rounded-full bg-orange-500" />
+        <!-- The needle. -->
+        <span class="pointer-events-none absolute top-3 bottom-7 left-1/2 w-0.5 -translate-x-1/2 rounded-full bg-orange-600 dark:bg-orange-500" />
+      </div>
     </div>
 
     <div class="mt-3 grid grid-cols-4 gap-1.5">
@@ -230,7 +232,7 @@ function pay(): void {
         :key="p"
         :aria-pressed="exactTip === null && percent === p"
         :class="cn(
-          'h-8 rounded-full font-medium text-xs tabular-nums outline-none transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-zinc-400',
+          'h-8 rounded-full font-medium text-xs tabular-nums outline-none transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-zinc-500 dark:focus-visible:ring-zinc-400',
           exactTip === null && percent === p
             ? 'bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900'
             : 'bg-zinc-100 text-zinc-700 hover:bg-zinc-200 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800',
@@ -243,7 +245,7 @@ function pay(): void {
       <button
         :aria-pressed="exactTip !== null"
         :class="cn(
-          'h-8 rounded-full font-medium text-xs outline-none transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-zinc-400',
+          'h-8 rounded-full font-medium text-xs outline-none transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-zinc-500 dark:focus-visible:ring-zinc-400',
           exactTip === null
             ? 'bg-zinc-100 text-zinc-700 hover:bg-zinc-200 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800'
             : 'bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900',
@@ -294,7 +296,7 @@ function pay(): void {
 
     <button
       :class="cn(
-        'mt-4 flex h-11 w-full items-center justify-center gap-2 rounded-xl font-medium text-sm outline-none transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-zinc-950',
+        'mt-4 flex h-11 w-full items-center justify-center gap-2 rounded-xl font-medium text-sm outline-none transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-zinc-500 dark:focus-visible:ring-zinc-400 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-zinc-950',
         paid
           ? 'bg-emerald-700 text-white dark:bg-emerald-500 dark:text-emerald-950'
           : 'bg-zinc-900 text-white hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-white',

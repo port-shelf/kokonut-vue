@@ -248,7 +248,7 @@ const periodIndex = computed(() => Math.max(0, props.periods.indexOf(period.valu
           :key="days"
           :aria-pressed="days === period"
           :class="cn(
-            'relative w-10 rounded-full py-1 font-medium tabular-nums outline-none transition-colors duration-200 ease-out focus-visible:ring-2 focus-visible:ring-zinc-400',
+            'relative w-10 rounded-full py-1 font-medium tabular-nums outline-none transition-colors duration-200 ease-out focus-visible:ring-2 focus-visible:ring-zinc-500 dark:focus-visible:ring-zinc-400',
             days === period
               ? 'text-zinc-900 dark:text-zinc-50'
               : 'text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100',
@@ -281,7 +281,7 @@ const periodIndex = computed(() => Math.max(0, props.periods.indexOf(period.valu
       </span>
       <button
         v-if="read.ranged"
-        class="ml-auto shrink-0 rounded-full px-2 py-0.5 text-xs text-zinc-500 outline-none transition-colors duration-150 ease-out hover:bg-zinc-100 hover:text-zinc-900 focus-visible:ring-2 focus-visible:ring-zinc-400 dark:text-zinc-400 dark:hover:bg-zinc-900 dark:hover:text-zinc-100"
+        class="ml-auto shrink-0 rounded-full px-2 py-0.5 text-xs text-zinc-500 outline-none transition-colors duration-150 ease-out hover:bg-zinc-100 hover:text-zinc-900 focus-visible:ring-2 focus-visible:ring-zinc-500 dark:focus-visible:ring-zinc-400 dark:text-zinc-400 dark:hover:bg-zinc-900 dark:hover:text-zinc-100"
         type="button"
         @click="clearRead"
       >
@@ -296,7 +296,7 @@ const periodIndex = computed(() => Math.max(0, props.periods.indexOf(period.valu
       :aria-valuemin="1"
       :aria-valuenow="read.span ? read.span.hi + 1 : info.current.length"
       :aria-valuetext="valueText"
-      class="relative mt-5 h-32 cursor-crosshair touch-pan-y rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-offset-4 dark:focus-visible:ring-offset-zinc-950"
+      class="relative mt-5 h-32 cursor-crosshair touch-pan-y rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-zinc-500 dark:focus-visible:ring-zinc-400 focus-visible:ring-offset-4 dark:focus-visible:ring-offset-zinc-950"
       role="slider"
       tabindex="0"
       @blur="cursor = null"

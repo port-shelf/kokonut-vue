@@ -107,7 +107,7 @@ watch(
     <svg
       :aria-label="progressLabel"
       :class="cn(
-        '-rotate-90 overflow-visible rounded-full outline-none transition-opacity duration-200 ease-out focus-visible:ring-2 focus-visible:ring-zinc-400',
+        '-rotate-90 overflow-visible rounded-full outline-none transition-opacity duration-200 ease-out focus-visible:ring-2 focus-visible:ring-zinc-500 dark:focus-visible:ring-zinc-400',
         // Neon hues wash out on white, so light mode caps their lightness
         // (hue and chroma kept) and the gradient deepens instead of fading.
         '[--ring-from:oklch(from_var(--ring)_min(l,0.8)_c_h)] [--ring-to:oklch(from_var(--ring)_min(l,0.7)_c_h)]',

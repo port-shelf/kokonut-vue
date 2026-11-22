@@ -1,11 +1,15 @@
 import type { Locator } from 'playwright'
 import type { StepContext } from '../step.ts'
 import { advanceClock, defineStepOptions, defineSteps, finishAnimations } from '../step.ts'
+import { LIGHT_FOCUS_RING_500 } from '../upstream-css.ts'
 
 // upstreamCss：把 a11y-adjustments.json 里记录的 3 处对比度调整套到上游上，比较只看这些有意改动以外的部分。
+// upstreamCss 里的聚焦环、图形颜色：a11y-adjustments.json 里记录的非文字对比度调整套到上游上，比较只看有意改动以外的部分。
 export const options = defineStepOptions({
   box: { height: 420 },
   upstreamCss: `
+    ${LIGHT_FOCUS_RING_500}
+    html:not(.dark) .preview-surface .fill-sky-500.stroke-white { fill: oklch(58.8% 0.158 241.966) !important; }
     html:not(.dark) .preview-surface text.fill-zinc-400 { fill: oklch(44.2% 0.017 285.786) !important; }
     html.dark .preview-surface text.dark\\:fill-zinc-500 { fill: oklch(70.5% 0.015 286.067) !important; }
     html:not(.dark) .preview-surface text.fill-sky-600 { fill: oklch(50% 0.134 242.749) !important; }

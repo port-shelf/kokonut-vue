@@ -1,6 +1,14 @@
 import type { Locator } from 'playwright'
 import type { StepContext } from '../step.ts'
-import { advanceClock, defineSteps } from '../step.ts'
+import { advanceClock, defineStepOptions, defineSteps } from '../step.ts'
+import { LIGHT_FOCUS_RING_500 } from '../upstream-css.ts'
+
+// upstreamCss 里的聚焦环、图形颜色：a11y-adjustments.json 里记录的非文字对比度调整套到上游上，比较只看有意改动以外的部分。
+export const options = defineStepOptions({
+  upstreamCss: `
+    ${LIGHT_FOCUS_RING_500}
+  `,
+})
 
 // 弹簧和气泡都在 rAF 里跑（受假时钟控制）。上升时的气泡位置按 Math.random 生成，所以动画中途只用 info，
 // 等气泡全部破掉、水面回到水平后再用 strict 比较。

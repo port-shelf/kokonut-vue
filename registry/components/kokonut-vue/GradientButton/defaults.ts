@@ -29,7 +29,7 @@ export interface VariantClasses {
  */
 export const variantClasses: Record<GradientButtonVariant, VariantClasses> = {
   emerald: {
-    ring: 'focus-visible:ring-emerald-500/60 dark:focus-visible:ring-[#87F6B7]/50',
+    ring: 'focus-visible:ring-emerald-600 dark:focus-visible:ring-[#87F6B7]/50',
     border:
       'from-emerald-400 via-emerald-300 to-emerald-200 dark:from-[#336C4F] dark:via-[#0C1F21] dark:to-[#0D6437]',
     surface: 'dark:bg-[#0C1F21]',
@@ -45,7 +45,7 @@ export const variantClasses: Record<GradientButtonVariant, VariantClasses> = {
       'from-emerald-300/30 via-emerald-200/20 to-emerald-300/30 dark:from-[#17362A]/20 dark:via-[#87F6B7]/10 dark:to-[#17362A]/20',
   },
   purple: {
-    ring: 'focus-visible:ring-purple-500/60 dark:focus-visible:ring-[#D6BCFA]/50',
+    ring: 'focus-visible:ring-purple-500/80 dark:focus-visible:ring-[#D6BCFA]/50',
     border:
       'from-purple-400 via-purple-300 to-purple-200 dark:from-[#6B46C1] dark:via-[#150D21] dark:to-[#553C9A]',
     surface: 'dark:bg-[#150D21]',
@@ -61,7 +61,7 @@ export const variantClasses: Record<GradientButtonVariant, VariantClasses> = {
       'from-purple-300/30 via-purple-200/20 to-purple-300/30 dark:from-[#44337A]/20 dark:via-[#B794F4]/10 dark:to-[#44337A]/20',
   },
   orange: {
-    ring: 'focus-visible:ring-orange-500/60 dark:focus-visible:ring-[#FBD38D]/50',
+    ring: 'focus-visible:ring-orange-600 dark:focus-visible:ring-[#FBD38D]/50',
     border:
       'from-orange-400 via-orange-300 to-orange-200 dark:from-[#C05621] dark:via-[#1F120A] dark:to-[#9C4221]',
     surface: 'dark:bg-[#1F120A]',

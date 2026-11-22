@@ -95,8 +95,8 @@ function handleContextMenu(e: MouseEvent): void {
           :aria-label="`Move ${item.title} (${SIZE_LABEL[size()]})`"
           :aria-pressed="lifted"
           :class="cn(
-            '-mr-2 ml-auto flex size-7 shrink-0 cursor-grab touch-none items-center justify-center rounded-md text-zinc-400 outline-none',
-            'transition-colors duration-150 hover:bg-zinc-100 hover:text-zinc-700 dark:text-zinc-500 dark:hover:bg-zinc-800 dark:hover:text-zinc-200',
+            '-mr-2 ml-auto flex size-7 shrink-0 cursor-grab touch-none items-center justify-center rounded-md text-zinc-500 outline-none',
+            'transition-colors duration-150 hover:bg-zinc-100 hover:text-zinc-700 dark:hover:bg-zinc-800 dark:hover:text-zinc-200',
             'focus-visible:ring-(--wg-accent) focus-visible:ring-2',
             lifted
               && 'cursor-grabbing bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-200',
@@ -130,7 +130,7 @@ function handleContextMenu(e: MouseEvent): void {
     <button
       :aria-label="`Resize ${item.title}, ${narrow ? narrowSpan(span) : span} of ${narrow ? NARROW_COLUMNS : COLUMNS} columns`"
       :class="cn(
-        'absolute right-0 bottom-0 flex size-7 cursor-ew-resize touch-none items-end justify-end rounded-br-2xl p-1.5 text-zinc-400 outline-none dark:text-zinc-500',
+        'absolute right-0 bottom-0 flex size-7 cursor-ew-resize touch-none items-end justify-end rounded-br-2xl p-1.5 text-zinc-600 outline-none dark:text-zinc-400',
         'opacity-0 transition-opacity duration-150 focus-visible:opacity-100 group-hover/cell:opacity-100 [@media(hover:none)]:opacity-70',
         'hover:text-zinc-700 focus-visible:text-(--wg-accent) dark:hover:text-zinc-200',
       )"

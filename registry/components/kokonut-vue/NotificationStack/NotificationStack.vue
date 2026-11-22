@@ -499,7 +499,7 @@ function handlePointerLeave(event: PointerEvent) {
       <button
         v-if="laidOut.length > 1"
         :aria-expanded="expanded"
-        class="rounded-md px-2 py-1 text-sm text-zinc-500 transition-colors duration-150 hover:bg-zinc-100 hover:text-zinc-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
+        class="rounded-md px-2 py-1 text-sm text-zinc-500 transition-colors duration-150 hover:bg-zinc-100 hover:text-zinc-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-500 dark:focus-visible:ring-zinc-400 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
         type="button"
         @click="pinned = !pinned"
       >
@@ -542,7 +542,7 @@ function handlePointerLeave(event: PointerEvent) {
             :aria-label="`${card.item.app}: ${card.item.title}. ${card.item.body}`"
             :class="cn(
               'group/card relative flex select-none gap-3 rounded-2xl border border-zinc-200 bg-white p-3.5 shadow-sm outline-none dark:border-zinc-800 dark:bg-zinc-900',
-              'focus-visible:ring-2 focus-visible:ring-zinc-400',
+              'focus-visible:ring-2 focus-visible:ring-zinc-500 dark:focus-visible:ring-zinc-400',
               !expanded && card.depth === 0 && laidOut.length > 1 && 'cursor-pointer',
             )"
             :tabindex="card.hiddenBehind ? -1 : 0"
@@ -579,7 +579,7 @@ function handlePointerLeave(event: PointerEvent) {
             <button
               :aria-label="`Dismiss ${card.item.title}`"
               :class="cn(
-                'absolute -top-2 -left-2 flex size-6 items-center justify-center rounded-full border border-zinc-200 bg-white text-zinc-500 opacity-0 transition-opacity duration-150 hover:text-zinc-900 focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 group-hover/card:opacity-100 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-400 dark:hover:text-zinc-100',
+                'absolute -top-2 -left-2 flex size-6 items-center justify-center rounded-full border border-zinc-200 bg-white text-zinc-500 opacity-0 transition-opacity duration-150 hover:text-zinc-900 focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-500 dark:focus-visible:ring-zinc-400 group-hover/card:opacity-100 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-400 dark:hover:text-zinc-100',
                 !expanded && card.depth > 0 && 'hidden',
               )"
               :tabindex="card.hiddenBehind ? -1 : 0"

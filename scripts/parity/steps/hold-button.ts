@@ -1,4 +1,12 @@
-import { defineSteps } from '../step.ts'
+import { defineStepOptions, defineSteps } from '../step.ts'
+
+// upstreamCss 里的聚焦环、图形颜色：a11y-adjustments.json 里记录的非文字对比度调整套到上游上，比较只看有意改动以外的部分。
+export const options = defineStepOptions({
+  upstreamCss: `
+    html:not(.dark) .preview-surface .focus-visible\\:ring-current\\/40:focus-visible { --tw-ring-color: color-mix(in oklab, currentcolor 70%, transparent) !important; }
+    html.dark .preview-surface .focus-visible\\:ring-current\\/40:focus-visible { --tw-ring-color: color-mix(in oklab, currentcolor 50%, transparent) !important; }
+  `,
+})
 
 // 三个按钮：红色（按住 1200ms）、绿色（1200ms）、灰色（2000ms）。
 export default defineSteps([

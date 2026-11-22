@@ -1,6 +1,13 @@
 import type { Locator } from 'playwright'
 import type { StepContext } from '../step.ts'
-import { advanceClock, defineSteps } from '../step.ts'
+import { advanceClock, defineStepOptions, defineSteps } from '../step.ts'
+
+// upstreamCss 里的聚焦环、图形颜色：a11y-adjustments.json 里记录的非文字对比度调整套到上游上，比较只看有意改动以外的部分。
+export const options = defineStepOptions({
+  upstreamCss: `
+    .preview-surface .focus-visible\\:outline-zinc-400:focus-visible { outline-color: oklch(55.2% 0.016 285.938) !important; }
+  `,
+})
 
 // 笔尖是弹簧，墨迹宽度跟速度走，全部在 rAF 里（受假时钟控制）。每次 pointermove 之间推进固定的 16ms，两边的
 // 弹簧、点间距、线宽都是同一份数字；抬笔后笔尖追上指针才收笔，所以抬笔之后要推进足够久再用 strict。

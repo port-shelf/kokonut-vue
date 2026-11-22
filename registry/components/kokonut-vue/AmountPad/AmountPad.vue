@@ -333,7 +333,7 @@ const initials = computed(() => props.recipient.name
         :class="cn(
           'flex h-14 items-center justify-center rounded-2xl font-medium text-2xl text-zinc-900 tabular-nums outline-none',
           'transition-colors duration-100 ease-out hover:bg-zinc-50 active:bg-zinc-100 active:duration-0',
-          'focus-visible:ring-2 focus-visible:ring-zinc-400 dark:text-zinc-100 dark:active:bg-zinc-800 dark:hover:bg-zinc-900',
+          'focus-visible:ring-2 focus-visible:ring-zinc-500 dark:focus-visible:ring-zinc-400 dark:text-zinc-100 dark:active:bg-zinc-800 dark:hover:bg-zinc-900',
         )"
         type="button"
         @click="press(key)"
@@ -354,7 +354,7 @@ const initials = computed(() => props.recipient.name
       :aria-disabled="empty"
       :class="cn(
         'relative mt-3 flex h-12 items-center justify-center gap-2 overflow-hidden rounded-2xl font-medium text-sm outline-none',
-        'transition-colors duration-200 ease-out focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-zinc-950',
+        'transition-colors duration-200 ease-out focus-visible:ring-2 focus-visible:ring-zinc-500 dark:focus-visible:ring-zinc-400 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-zinc-950',
         sendTone,
       )"
       type="button"

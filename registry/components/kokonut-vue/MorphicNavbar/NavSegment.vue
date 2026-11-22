@@ -29,7 +29,7 @@ const emit = defineEmits<{
 }>()
 
 const SURFACE = 'bg-zinc-900 dark:bg-zinc-100'
-const FOCUS_RING = 'outline-none focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-inset'
+const FOCUS_RING = 'outline-none focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-inset dark:focus-visible:ring-orange-600'
 
 const transform = useTransform(() => `translate3d(${props.x.get()}px,0,0)`)
 const opacity = useTransform(() => props.pinned ? 1 : round2(clamp(1 - props.fold.get() * 1.8, 0, 1)))

@@ -369,11 +369,11 @@ function onContinue(): void {
                   :class="cn(
                     'group/seat relative flex aspect-[1/0.92] items-center justify-center rounded-t-[7px] rounded-b-[4px] outline-none',
                     'transition-[background-color,box-shadow,color] duration-150 ease-out',
-                    'focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-offset-1 dark:focus-visible:ring-offset-zinc-950',
+                    'focus-visible:ring-2 focus-visible:ring-zinc-500 dark:focus-visible:ring-zinc-400 focus-visible:ring-offset-1 dark:focus-visible:ring-offset-zinc-950',
                     takenSet.has(`${row}${i}`)
                       && 'cursor-not-allowed bg-[repeating-linear-gradient(135deg,var(--tw-gradient-from)_0_2px,transparent_2px_4px)] from-zinc-200 dark:from-zinc-800',
                     !(takenSet.has(`${row}${i}`) || selectedSet.has(`${row}${i}`))
-                      && 'cursor-pointer bg-zinc-100 text-zinc-400 shadow-[inset_0_0_0_1px_rgb(0_0_0/0.06)] hover:bg-zinc-200 dark:bg-zinc-900 dark:text-zinc-500 dark:shadow-[inset_0_0_0_1px_rgb(255_255_255/0.06)] dark:hover:bg-zinc-800',
+                      && 'cursor-pointer bg-zinc-100 text-zinc-500 shadow-[inset_0_0_0_1px_rgb(113_113_122)] hover:bg-zinc-200 dark:bg-zinc-900 dark:hover:bg-zinc-800',
                     selectedSet.has(`${row}${i}`)
                       && 'cursor-pointer bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900',
                     strandedSet.has(`${row}${i}`)
@@ -445,7 +445,7 @@ function onContinue(): void {
             :key="seat.id"
             :animate="{ opacity: 1, y: 0, filter: 'blur(0px)' }"
             :aria-label="`Remove ${seat.id}`"
-            class="group/chip inline-flex h-7 items-center gap-1 rounded-full bg-zinc-100 pr-1.5 pl-2.5 font-medium text-xs text-zinc-900 tabular-nums outline-none transition-colors duration-150 hover:bg-zinc-200 focus-visible:ring-2 focus-visible:ring-zinc-400 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:bg-zinc-800"
+            class="group/chip inline-flex h-7 items-center gap-1 rounded-full bg-zinc-100 pr-1.5 pl-2.5 font-medium text-xs text-zinc-900 tabular-nums outline-none transition-colors duration-150 hover:bg-zinc-200 focus-visible:ring-2 focus-visible:ring-zinc-500 dark:focus-visible:ring-zinc-400 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:bg-zinc-800"
             :exit="{
               opacity: 0,
               y: 6,
@@ -461,7 +461,7 @@ function onContinue(): void {
             {{ seat.id }}
             <X
               aria-hidden="true"
-              class="size-3 text-zinc-400 group-hover/chip:text-zinc-600 dark:group-hover/chip:text-zinc-300"
+              class="size-3 text-zinc-500 dark:text-zinc-400 group-hover/chip:text-zinc-600 dark:group-hover/chip:text-zinc-300"
             />
           </motion.button>
         </AnimatePresence>
@@ -487,7 +487,7 @@ function onContinue(): void {
       <button
         :class="cn(
           'mt-3 flex h-11 w-full items-center justify-between rounded-2xl px-4 font-medium text-sm outline-none transition-colors duration-150',
-          'focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-zinc-950',
+          'focus-visible:ring-2 focus-visible:ring-zinc-500 dark:focus-visible:ring-zinc-400 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-zinc-950',
           picked.length > 0
             ? 'bg-zinc-900 text-white hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-white'
             : 'bg-zinc-100 text-zinc-400 dark:bg-zinc-900 dark:text-zinc-600',

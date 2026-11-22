@@ -339,7 +339,7 @@ const announcement = computed(() => {
       </label>
       <button
         v-if="testMode"
-        class="rounded text-xs text-zinc-500 underline decoration-zinc-300 underline-offset-2 outline-none transition-colors duration-150 hover:text-zinc-900 focus-visible:ring-2 focus-visible:ring-zinc-400 dark:text-zinc-400 dark:decoration-zinc-700 dark:hover:text-zinc-100"
+        class="rounded text-xs text-zinc-500 underline decoration-zinc-300 underline-offset-2 outline-none transition-colors duration-150 hover:text-zinc-900 focus-visible:ring-2 focus-visible:ring-zinc-500 dark:focus-visible:ring-zinc-400 dark:text-zinc-400 dark:decoration-zinc-700 dark:hover:text-zinc-100"
         type="button"
         @click="fillTestCard"
       >
@@ -421,7 +421,7 @@ const announcement = computed(() => {
         <button
           v-if="collapsed"
           :aria-label="`Edit card number ending ${number.slice(-4)}`"
-          class="absolute inset-0 cursor-text rounded-md outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-inset"
+          class="absolute inset-0 cursor-text rounded-md outline-none focus-visible:ring-2 focus-visible:ring-zinc-500 dark:focus-visible:ring-zinc-400 focus-visible:ring-inset"
           type="button"
           @click="editNumber"
         />
@@ -509,7 +509,7 @@ const announcement = computed(() => {
       :aria-disabled="!ready"
       :class="cn(
         'mt-4 flex h-11 w-full items-center justify-center gap-2 rounded-xl font-medium text-sm outline-none',
-        'transition-colors duration-200 ease-out focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-zinc-950',
+        'transition-colors duration-200 ease-out focus-visible:ring-2 focus-visible:ring-zinc-500 dark:focus-visible:ring-zinc-400 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-zinc-950',
         payTone,
       )"
       type="button"

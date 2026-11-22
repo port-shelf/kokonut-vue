@@ -50,7 +50,7 @@ function share(i: number): number {
           :aria-label="`${name} ${format(parts[i] ?? 0)} ${share(i).toFixed(0)}%. ${focus === i ? `Show all of ${label}` : `Show only ${name}`}`"
           :aria-pressed="focus === i"
           :class="cn(
-            'flex w-full items-center gap-2.5 rounded-lg px-2 py-1.5 text-left text-sm outline-none transition-[background-color,opacity] duration-150 ease-out hover:bg-zinc-50 focus-visible:ring-2 focus-visible:ring-zinc-400 dark:hover:bg-zinc-900',
+            'flex w-full items-center gap-2.5 rounded-lg px-2 py-1.5 text-left text-sm outline-none transition-[background-color,opacity] duration-150 ease-out hover:bg-zinc-50 focus-visible:ring-2 focus-visible:ring-zinc-500 dark:focus-visible:ring-zinc-400 dark:hover:bg-zinc-900',
             focus === i && 'bg-zinc-100 hover:bg-zinc-100 dark:bg-zinc-900',
             focus !== null && focus !== i && 'opacity-50',
           )"

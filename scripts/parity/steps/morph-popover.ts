@@ -1,4 +1,12 @@
-import { defineSteps } from '../step.ts'
+import { defineStepOptions, defineSteps } from '../step.ts'
+import { lightRing500 } from '../upstream-css.ts'
+
+// upstreamCss 里的聚焦环、图形颜色：a11y-adjustments.json 里记录的非文字对比度调整套到上游上，比较只看有意改动以外的部分。
+export const options = defineStepOptions({
+  upstreamCss: `
+    ${lightRing500('has-\\[\\:focus-visible\\]\\:ring-zinc-400')}
+  `,
+})
 
 // 弹簧收尾比 framer-motion 晚约 16–32ms，所以动画中途的帧只记录（info），停稳后的帧严格比。
 export default defineSteps([

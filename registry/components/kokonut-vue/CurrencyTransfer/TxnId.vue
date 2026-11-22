@@ -38,13 +38,13 @@ const icon = 'col-start-1 row-start-1 size-3 transition-[opacity,filter] duratio
 <template>
   <button
     :aria-label="copied ? 'Reference copied' : `Copy reference ${id}`"
-    class="-mx-1.5 -my-1 inline-flex items-center gap-1.5 rounded-md px-1.5 py-1 font-mono text-zinc-600 transition-colors duration-150 hover:bg-zinc-100 hover:text-zinc-900 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-zinc-400/50 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
+    class="-mx-1.5 -my-1 inline-flex items-center gap-1.5 rounded-md px-1.5 py-1 font-mono text-zinc-600 transition-colors duration-150 hover:bg-zinc-100 hover:text-zinc-900 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-zinc-500 dark:focus-visible:ring-zinc-400 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
     type="button"
     @click="copy"
   >
     {{ id }}
     <span aria-hidden="true" class="grid size-3 place-items-center">
-      <Copy :class="cn(icon, copied ? 'opacity-0 blur-[2px]' : 'opacity-60')" />
+      <Copy :class="cn(icon, copied ? 'opacity-0 blur-[2px]' : 'opacity-70')" />
       <Check
         :class="cn(
           icon,

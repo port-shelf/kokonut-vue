@@ -237,4 +237,4 @@ export function statusLine(item: QueueItem): string {
 
 // text-zinc-500 (upstream: text-zinc-400, dark:text-zinc-500) so the Retry label and the X icon reach 4.5:1.
 export const ICON_BUTTON
-  = 'flex size-7 shrink-0 items-center justify-center rounded-md text-zinc-500 outline-none transition-colors duration-150 hover:bg-zinc-100 hover:text-zinc-900 focus-visible:ring-2 focus-visible:ring-zinc-900/20 active:bg-zinc-200 dark:text-zinc-400 dark:active:bg-zinc-700 dark:focus-visible:ring-white/25 dark:hover:bg-zinc-800 dark:hover:text-zinc-100'
+  = 'flex size-7 shrink-0 items-center justify-center rounded-md text-zinc-500 outline-none transition-colors duration-150 hover:bg-zinc-100 hover:text-zinc-900 focus-visible:ring-2 focus-visible:ring-zinc-500 active:bg-zinc-200 dark:text-zinc-400 dark:active:bg-zinc-700 dark:focus-visible:ring-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-100'

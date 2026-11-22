@@ -1,9 +1,16 @@
 import type { Locator } from 'playwright'
 import type { StepContext } from '../step.ts'
 import { advanceClock, defineStepOptions, defineSteps } from '../step.ts'
+import { LIGHT_FOCUS_RING_500 } from '../upstream-css.ts'
 
 // 钉住带更新记录的事件日后，日志展开，卡片比默认的 400px 容器高。
-export const options = defineStepOptions({ box: { height: 620 } })
+// upstreamCss 里的聚焦环、图形颜色：a11y-adjustments.json 里记录的非文字对比度调整套到上游上，比较只看有意改动以外的部分。
+export const options = defineStepOptions({
+  box: { height: 620 },
+  upstreamCss: `
+    ${LIGHT_FOCUS_RING_500}
+  `,
+})
 
 // 条形宽度在 rAF 里缓动（假时钟），透明度和日志展开是 CSS 过渡（真实时间）。
 // 每一步先推进假时钟让缓动走完，再等真实时间让过渡播完，之后才是确定状态。

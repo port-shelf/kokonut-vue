@@ -8,7 +8,7 @@ export const holdButtonVariants = cva(
     'group/hold relative inline-flex h-10 min-w-44 touch-none select-none items-center justify-center overflow-hidden rounded-lg px-4 font-medium text-sm',
     'border [-webkit-touch-callout:none]',
     'transition-[background-color,border-color,color] duration-150 ease-out',
-    'focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-current/40 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-zinc-950',
+    'focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-current/70 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-current/50 dark:focus-visible:ring-offset-zinc-950',
     'disabled:pointer-events-none disabled:opacity-50',
   ],
   {

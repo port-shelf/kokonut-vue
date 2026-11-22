@@ -204,7 +204,7 @@ function handleKeyDown(event: KeyboardEvent) {
               : 'shadow-sm shadow-zinc-950/5',
             // The shell clips the button, so its focus ring is drawn here.
             phase === 'idle'
-              && 'has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-zinc-400 has-[:focus-visible]:ring-offset-2 dark:has-[:focus-visible]:ring-offset-zinc-950',
+              && 'has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-zinc-500 has-[:focus-visible]:ring-offset-2 dark:has-[:focus-visible]:ring-zinc-400 dark:has-[:focus-visible]:ring-offset-zinc-950',
           )"
           :initial="false"
           :transition="MORPH"

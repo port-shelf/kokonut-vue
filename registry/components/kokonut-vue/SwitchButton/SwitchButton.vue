@@ -122,7 +122,7 @@ function handleClick(e: MouseEvent): void {
       'hover:border-zinc-300 hover:bg-zinc-50 dark:hover:border-zinc-700 dark:hover:bg-zinc-800/70',
       'active:bg-zinc-100 dark:active:bg-zinc-800',
       'transition-[background-color,border-color] duration-150 ease-out',
-      'outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-zinc-500 dark:focus-visible:ring-offset-zinc-950',
+      'outline-none focus-visible:ring-2 focus-visible:ring-zinc-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-zinc-500 dark:focus-visible:ring-offset-zinc-950',
       'disabled:pointer-events-none disabled:opacity-50',
       sizing.button,
       !showLabel && cn(sizing.square, 'px-0'),

@@ -253,7 +253,7 @@ function handleFocus(event: FocusEvent): void {
         <circle fill="transparent" :r="20" />
         <rect
           v-if="focused"
-          class="fill-none stroke-zinc-400"
+          class="fill-none stroke-zinc-500"
           :height="30"
           :rx="9"
           :stroke-width="2"

@@ -1,6 +1,16 @@
 import type { Page } from 'playwright'
 import type { StepContext } from '../step.ts'
-import { advanceClock, defineSteps, finishAnimations } from '../step.ts'
+import { advanceClock, defineStepOptions, defineSteps, finishAnimations } from '../step.ts'
+import { LIGHT_FOCUS_RING_500 } from '../upstream-css.ts'
+
+// upstreamCss 里的聚焦环、图形颜色：a11y-adjustments.json 里记录的非文字对比度调整套到上游上，比较只看有意改动以外的部分。
+export const options = defineStepOptions({
+  upstreamCss: `
+    ${LIGHT_FOCUS_RING_500}
+    html:not(.dark) .preview-surface .focus-visible\\:bg-zinc-100:focus-visible { box-shadow: inset 0 0 0 2px oklch(55.2% 0.016 285.938) !important; }
+    html.dark .preview-surface .focus-visible\\:bg-zinc-100:focus-visible { box-shadow: inset 0 0 0 2px oklch(70.5% 0.015 286.067) !important; }
+  `,
+})
 
 // 条带 4 秒后自动收起（setTimeout，受假时钟控制）；悬停或焦点在面板里时不收。
 // motion 的 opacity、transform 走 Web Animations（真实时间，不受假时钟控制），所以进出场之后要

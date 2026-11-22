@@ -11,6 +11,7 @@
     "pnpm": ">=11.21.0"
   },
   "scripts": {
+    "contrast": "node scripts/a11y/contrast.ts",
     "dev": "pnpm --filter @kokonut-vue/docs dev",
     "build": "pnpm registry:build && pnpm --filter @kokonut-vue/docs build",
     "check": "pnpm registry:check && pnpm upstream:manifest --check && pnpm i18n:check --allow-missing-content && pnpm lint && pnpm typecheck && pnpm test && pnpm build",

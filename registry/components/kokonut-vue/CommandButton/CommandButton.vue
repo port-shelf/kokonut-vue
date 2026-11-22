@@ -145,7 +145,7 @@ const keyshortcuts = computed(() => [
       'transition-[background-color,border-color] duration-150 ease-out',
       'hover:border-zinc-300 hover:bg-zinc-50 dark:hover:border-white/15 dark:hover:bg-zinc-800/70',
       'active:bg-zinc-100 dark:active:bg-zinc-800',
-      'focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-zinc-400/50 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-zinc-950',
+      'focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-zinc-500 focus-visible:ring-offset-2 dark:focus-visible:ring-zinc-400 dark:focus-visible:ring-offset-zinc-950',
       'disabled:pointer-events-none disabled:opacity-50',
       props.class,
     )"

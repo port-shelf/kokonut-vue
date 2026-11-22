@@ -1,6 +1,14 @@
 import type { Locator } from 'playwright'
 import type { StepContext } from '../step.ts'
-import { advanceClock, defineSteps, finishAnimations } from '../step.ts'
+import { advanceClock, defineStepOptions, defineSteps, finishAnimations } from '../step.ts'
+import { LIGHT_FOCUS_RING_500 } from '../upstream-css.ts'
+
+// upstreamCss 里的聚焦环、图形颜色：a11y-adjustments.json 里记录的非文字对比度调整套到上游上，比较只看有意改动以外的部分。
+export const options = defineStepOptions({
+  upstreamCss: `
+    ${LIGHT_FOCUS_RING_500}
+  `,
+})
 
 // 弹簧、读数滚动都是 motion 的值（rAF，受假时钟控制）；滚动用 Web Animations，截图前 finishAnimations。
 // 松手速度用事件的 timeStamp（真实时间）：拖动结束前真实地停 150ms，两边都当作“放置”（速度 0），可以 strict；

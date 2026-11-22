@@ -18,6 +18,19 @@
         }
       },
       "checkedAt": "2026-11-19"
+    },
+    {
+      "where": "“Show all”按钮、通知卡片、右上角关闭按钮共 3 处聚焦环，页面白色底",
+      "file": "components/kokonut-vue/NotificationStack/NotificationStack.vue",
+      "upstream": "focus-visible:ring-zinc-400",
+      "ours": "focus-visible:ring-zinc-500 dark:focus-visible:ring-zinc-400",
+      "contrast": {
+        "light": { "background": "white", "before": 2.63, "after": 4.83 },
+        "dark": { "background": "zinc-950", "before": 7.56, "after": 7.56 }
+      },
+      "nonText": true,
+      "reason": "键盘聚焦环是这些控件唯一的聚焦指示（outline 已去掉）。亮色下上游 zinc-400 在 white 上只有 2.63:1，低于 3:1；改成 zinc-500 后 4.83:1（zinc-400 之后的第一级就是 zinc-500，已达标，停在这一级）。暗色 zinc-400 在 zinc-950 上 7.56:1 本来就够，沿用项目已有的写法 zinc-500 加 dark:zinc-400，暗色不变。卡片内（zinc-900）暗色为 6.74:1。",
+      "checkedAt": "2026-11-22"
     }
   ],
   "liquid-glass-card": [
@@ -39,6 +52,32 @@
         }
       },
       "checkedAt": "2026-11-20"
+    },
+    {
+      "where": "上一首/下一首图标按钮（ICON_BUTTON）和播放暂停按钮的聚焦环（含 ring-offset-white），白色卡片底",
+      "file": "components/kokonut-vue/LiquidGlassCard/NowPlaying.vue",
+      "upstream": "focus-visible:ring-zinc-400",
+      "ours": "focus-visible:ring-zinc-500 dark:focus-visible:ring-zinc-400",
+      "contrast": {
+        "light": { "background": "white", "before": 2.63, "after": 4.83 },
+        "dark": { "background": "zinc-900", "before": 6.74, "after": 6.74 }
+      },
+      "nonText": true,
+      "reason": "键盘聚焦环是这些控件唯一的聚焦指示（outline 已去掉）。亮色下上游 zinc-400 在 white 上只有 2.63:1，低于 3:1；改成 zinc-500 后 4.83:1（zinc-400 之后的第一级就是 zinc-500，已达标，停在这一级）。暗色 zinc-400 在 zinc-900 上 6.74:1 本来就够，沿用项目已有的写法 zinc-500 加 dark:zinc-400，暗色不变。",
+      "checkedAt": "2026-11-22"
+    },
+    {
+      "where": "进度条（slider）获得键盘聚焦时轨道外的聚焦环，白色卡片底",
+      "file": "components/kokonut-vue/LiquidGlassCard/NowPlaying.vue",
+      "upstream": "ring-zinc-400 ring-offset-2 ring-offset-white group-focus-visible/seek:ring-2",
+      "ours": "ring-zinc-500 ring-offset-2 ring-offset-white group-focus-visible/seek:ring-2 dark:ring-zinc-400",
+      "contrast": {
+        "light": { "background": "white", "before": 2.63, "after": 4.83 },
+        "dark": { "background": "zinc-900", "before": 6.74, "after": 6.74 }
+      },
+      "nonText": true,
+      "reason": "进度条聚焦环是 slider 唯一的聚焦指示。亮色 zinc-400 在白色上 2.63:1，改 zinc-500 后 4.83:1，停在第一级达标；暗色 zinc-400 在 zinc-900 上 6.74:1 已够，不变。",
+      "checkedAt": "2026-11-22"
     }
   ],
   "card-stack": [
@@ -51,6 +90,19 @@
       "rule": "label-content-name-mismatch",
       "reason": "卡片上可见的文字是标题、副标题和价格，而名称里没有价格，标题和副标题之间还多了逗号；而且 axe 读可见文字时把几个块级 span 的文字直接拼在一起（Low SunPrint 01…），和名称对不上（WCAG 2.5.3）。名称改成和屏幕上读出来的一致（标题 副标题 价格），再加 Open details；标题和副标题的文字后各补一个空格，让可见文字按词分开（不改变版式）。上游同一位置报同样的错误。",
       "checkedAt": "2026-11-20"
+    },
+    {
+      "where": "牌堆里的上一张/下一张图标按钮（NAV_BUTTON）、顶牌（带 ring-offset 白色）、详情框的操作按钮和关闭按钮共 4 处聚焦环，白色底",
+      "file": "components/kokonut-vue/CardStack/CardStack.vue",
+      "upstream": "focus-visible:ring-zinc-400",
+      "ours": "focus-visible:ring-zinc-500 dark:focus-visible:ring-zinc-400",
+      "contrast": {
+        "light": { "background": "white", "before": 2.63, "after": 4.83 },
+        "dark": { "background": "zinc-950", "before": 7.56, "after": 7.56 }
+      },
+      "nonText": true,
+      "reason": "键盘聚焦环是这些控件唯一的聚焦指示（outline 已去掉）。亮色下上游 zinc-400 在 white 上只有 2.63:1，低于 3:1；改成 zinc-500 后 4.83:1（zinc-400 之后的第一级就是 zinc-500，已达标，停在这一级）。暗色 zinc-400 在 zinc-950 上 7.56:1 本来就够，沿用项目已有的写法 zinc-500 加 dark:zinc-400，暗色不变。详情框里的按钮在 zinc-900 面板上暗色为 6.74:1。",
+      "checkedAt": "2026-11-22"
     }
   ],
   "switch-button": [
@@ -63,6 +115,19 @@
       "rule": "label-content-name-mismatch",
       "reason": "亮色下可见文字是 Light，而名称 Dark theme 不包含它（WCAG 2.5.3，语音控制说“点击 Light”会失败）。显示标签时名称跟着可见文字走（Light theme / Dark theme），不再用 aria-pressed（名称已经说明当前主题，点击就切换）；不显示标签时沿用上游的 Dark theme 加 aria-pressed。上游同一位置报同样的错误。",
       "checkedAt": "2026-11-20"
+    },
+    {
+      "where": "按钮的键盘聚焦环（亮色下白色页面底上的 ring-2）",
+      "file": "components/kokonut-vue/SwitchButton/SwitchButton.vue",
+      "upstream": "focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-zinc-500",
+      "ours": "focus-visible:ring-2 focus-visible:ring-zinc-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-zinc-500",
+      "contrast": {
+        "light": { "background": "white", "before": 2.63, "after": 4.83 },
+        "dark": { "background": "zinc-950", "before": 4.12, "after": 4.12 }
+      },
+      "nonText": true,
+      "reason": "这是键盘聚焦时唯一的指示（outline-none，边框和底色变化都很小）。亮色下 zinc-400 对白色是 2.63:1，换成 zinc-500（4.83:1）；暗色本来就是 zinc-500，对 zinc-950 是 4.12:1，不动。",
+      "checkedAt": "2026-11-22"
     }
   ],
   "tear-button": [
@@ -200,6 +265,19 @@
         }
       },
       "checkedAt": "2026-11-20"
+    },
+    {
+      "where": "滑块手柄的键盘聚焦环（画在轨道上，轨道亮色 zinc-100、暗色 zinc-900）",
+      "file": "components/kokonut-vue/SlideToConfirm/SlideToConfirm.vue",
+      "upstream": "focus-visible:ring-zinc-400 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-100 dark:focus-visible:ring-offset-zinc-900",
+      "ours": "focus-visible:ring-zinc-500 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-100 dark:focus-visible:ring-zinc-400 dark:focus-visible:ring-offset-zinc-900",
+      "contrast": {
+        "light": { "background": "zinc-100", "before": 2.39, "after": 4.39 },
+        "dark": { "background": "zinc-900", "before": 6.74, "after": 6.74 }
+      },
+      "nonText": true,
+      "reason": "这是键盘聚焦时唯一的指示（手柄 outline-none）。亮色下 zinc-400 对轨道底 zinc-100 是 2.39:1，换成 zinc-500（4.39:1）；暗色保持 zinc-400（对 zinc-900 是 6.74:1）。",
+      "checkedAt": "2026-11-22"
     }
   ],
   "spoiler-text": [
@@ -221,6 +299,19 @@
         }
       },
       "checkedAt": "2026-11-20"
+    },
+    {
+      "where": "隐藏状态剧透遮罩（role=button 的 span）的键盘聚焦环，位于白色页面与 6%/10% 灰色遮罩之间；已去掉 outline，聚焦环是唯一的键盘聚焦指示",
+      "file": "components/kokonut-vue/SpoilerText/Spoiler.vue",
+      "upstream": "focus-visible:ring-2 focus-visible:ring-zinc-400 dark:bg-white/[0.08]",
+      "ours": "focus-visible:ring-2 focus-visible:ring-zinc-500 dark:bg-white/[0.08] dark:hover:bg-white/12 dark:focus-visible:ring-zinc-400",
+      "contrast": {
+        "light": { "background": "white", "before": 2.63, "after": 4.83 },
+        "dark": { "background": "zinc-950", "before": 7.56, "after": 7.56 }
+      },
+      "nonText": true,
+      "reason": "聚焦环是隐藏剧透的唯一键盘聚焦指示（已设 outline-none）。亮色下 zinc-400 对白色 2.63、对 zinc-900/6 遮罩 2.33、对悬停 zinc-900/10 遮罩 2.14，均不足 3:1；改为 zinc-500 后分别为 4.83、4.28、3.94，zinc-500 是第一个达到 3:1 的色阶。暗色下 zinc-400 对 zinc-950 为 7.56、对 white/8 为 6.42、对 white/12 为 5.70，已满足，保持不变。",
+      "checkedAt": "2026-11-22"
     }
   ],
   "shadow-text": [
@@ -263,6 +354,32 @@
         }
       },
       "checkedAt": "2026-11-21"
+    },
+    {
+      "where": "卡片标题行右侧的拖动把手（GripVertical 图标按钮），白色卡片底",
+      "file": "components/kokonut-vue/BentoGrid/WidgetCell.vue",
+      "upstream": "rounded-md text-zinc-400 outline-none",
+      "ours": "rounded-md text-zinc-500 outline-none",
+      "contrast": {
+        "light": { "background": "white", "before": 2.63, "after": 4.83 },
+        "dark": { "background": "zinc-900", "before": 3.67, "after": 3.67 }
+      },
+      "nonText": true,
+      "reason": "把手是只有图标的按钮，图标是唯一的视觉线索。亮色 zinc-400 在白色上 2.63:1，改 zinc-500 后 4.83:1（悬停/拖起时的 zinc-100 底上文字是 zinc-700，不受影响；zinc-500 在 zinc-100 上也有 4.39:1）。暗色原来 dark:text-zinc-500 在 zinc-900 上 3.67:1 已达标，和新的基础类同色，所以去掉重复的 dark 类。",
+      "checkedAt": "2026-11-22"
+    },
+    {
+      "where": "卡片右下角的缩放把手（三点图标按钮，悬停或聚焦才显示，触屏上常显 opacity-70），白色卡片底",
+      "file": "components/kokonut-vue/BentoGrid/WidgetCell.vue",
+      "upstream": "p-1.5 text-zinc-400 outline-none dark:text-zinc-500",
+      "ours": "p-1.5 text-zinc-600 outline-none dark:text-zinc-400",
+      "contrast": {
+        "light": { "background": "white", "before": 2.74, "after": 3.62 },
+        "dark": { "background": "zinc-900", "before": 2.45, "after": 3.95 }
+      },
+      "nonText": true,
+      "reason": "缩放把手只有图标，图标是唯一的线索。触屏上有 [@media(hover:none)]:opacity-70，要按 70% 透明度合成来量：亮色 zinc-400 原本在白色上 2.63:1（70% 时更低），zinc-500 在 70% 时只有 2.74:1，仍不够，所以用 zinc-600，70% 时 3.62:1（满不透明 7.73:1）。暗色 zinc-500/70 在 zinc-900 上 2.45:1，改 zinc-400/70 后 3.95:1。before 列的是 70% 合成下的原始值。",
+      "checkedAt": "2026-11-22"
     }
   ],
   "currency-transfer": [
@@ -322,6 +439,45 @@
         }
       },
       "checkedAt": "2026-11-21"
+    },
+    {
+      "where": "复制流水号按钮的聚焦环，白色卡片底",
+      "file": "components/kokonut-vue/CurrencyTransfer/TxnId.vue",
+      "upstream": "focus-visible:ring-zinc-400/50",
+      "ours": "focus-visible:ring-zinc-500 dark:focus-visible:ring-zinc-400",
+      "contrast": {
+        "light": { "background": "white", "before": 1.55, "after": 4.83 },
+        "dark": { "background": "zinc-900", "before": 2.65, "after": 6.74 }
+      },
+      "nonText": true,
+      "reason": "聚焦环是这个按钮唯一的聚焦指示（outline-hidden）。上游 zinc-400/50 合成后亮色 1.55:1、暗色（zinc-900 卡片）2.65:1，都不到 3:1；改 zinc-500 加 dark:zinc-400，沿用项目已有的聚焦环写法，亮色 4.83:1、暗色 6.74:1。",
+      "checkedAt": "2026-11-22"
+    },
+    {
+      "where": "失败步骤里 Retry 按钮的聚焦环，白色卡片底",
+      "file": "components/kokonut-vue/CurrencyTransfer/CurrencyTransfer.vue",
+      "upstream": "focus-visible:ring-zinc-400/50",
+      "ours": "focus-visible:ring-zinc-500 dark:focus-visible:ring-zinc-400",
+      "contrast": {
+        "light": { "background": "white", "before": 1.55, "after": 4.83 },
+        "dark": { "background": "zinc-900", "before": 2.65, "after": 6.74 }
+      },
+      "nonText": true,
+      "reason": "聚焦环是 Retry 按钮唯一的聚焦指示（outline-hidden）。上游 zinc-400/50 合成后亮色 1.55:1、暗色 2.65:1；改 zinc-500 加 dark:zinc-400 后亮色 4.83:1、暗色 6.74:1（均对卡片底；按钮自身底色不计）。",
+      "checkedAt": "2026-11-22"
+    },
+    {
+      "where": "流水号旁的复制图标（Copy，opacity-60），白色卡片底",
+      "file": "components/kokonut-vue/CurrencyTransfer/TxnId.vue",
+      "upstream": "copied ? 'opacity-0 blur-[2px]' : 'opacity-60'",
+      "ours": "copied ? 'opacity-0 blur-[2px]' : 'opacity-70'",
+      "contrast": {
+        "light": { "background": "white", "before": 2.9, "after": 3.62 },
+        "dark": { "background": "zinc-900", "before": 5.07, "after": 6.44 }
+      },
+      "nonText": true,
+      "reason": "流水号文字本身不说“复制”，这个图标是唯一提示它是按钮的线索。亮色 zinc-600 在 60% 透明度下白色上 2.90:1，提到 70% 后 3.62:1（悬停时文字 zinc-900 在 zinc-100 上 6.26:1）。暗色 zinc-300/60 在 zinc-900 上 5.07:1 本来就够，同一个类没有分亮暗，70% 后 6.44:1，仍达标。",
+      "checkedAt": "2026-11-22"
     }
   ],
   "activity-terrain": [
@@ -343,6 +499,19 @@
         }
       },
       "checkedAt": "2026-11-21"
+    },
+    {
+      "where": "视图切换按钮（zinc-100 药丸里）和画布的聚焦环（inset），白色卡片底",
+      "file": "components/kokonut-vue/ActivityTerrain/ActivityTerrain.vue",
+      "upstream": "focus-visible:ring-zinc-400",
+      "ours": "focus-visible:ring-zinc-500 dark:focus-visible:ring-zinc-400",
+      "contrast": {
+        "light": { "background": "white", "before": 2.63, "after": 4.83 },
+        "dark": { "background": "zinc-950", "before": 7.56, "after": 7.56 }
+      },
+      "nonText": true,
+      "reason": "键盘聚焦环是这些控件唯一的聚焦指示（outline 已去掉）。亮色下上游 zinc-400 在 white 上只有 2.63:1，低于 3:1；改成 zinc-500 后 4.83:1（zinc-400 之后的第一级就是 zinc-500，已达标，停在这一级）。暗色 zinc-400 在 zinc-950 上 7.56:1 本来就够，沿用项目已有的写法 zinc-500 加 dark:zinc-400，暗色不变。切换按钮在 zinc-100 药丸上亮色前后为 2.39:1、4.39:1；暗色药丸 zinc-900 上 6.74:1。",
+      "checkedAt": "2026-11-22"
     }
   ],
   "page-flip": [
@@ -364,6 +533,19 @@
         }
       },
       "checkedAt": "2026-11-21"
+    },
+    {
+      "where": "上一页/下一页图标按钮的聚焦环，页面底色",
+      "file": "components/kokonut-vue/PageFlip/NavButton.vue",
+      "upstream": "focus-visible:ring-emerald-700/50",
+      "ours": "focus-visible:ring-emerald-700",
+      "contrast": {
+        "light": { "background": "white", "before": 2.16, "after": 5.37 },
+        "dark": { "background": "zinc-950", "before": 1.72, "after": 3.71 }
+      },
+      "nonText": true,
+      "reason": "聚焦环是图标按钮唯一的聚焦指示（outline-hidden）。上游 emerald-700/50 合成后在白色上 2.16:1、在 zinc-950 上 1.72:1，都不到 3:1；去掉 /50 之后亮色 5.37:1、暗色 3.71:1，两边同时达标，不需要再加 dark 类。",
+      "checkedAt": "2026-11-22"
     }
   ],
   "metric-card": [
@@ -433,6 +615,32 @@
       "rule": "label-content-name-mismatch",
       "reason": "按钮上可见的文字是名称、金额和百分比，名称里却只有 Show only X，可见文字不在名称里（WCAG 2.5.3）。名称改成和屏幕上读出来的一致（名称 金额 百分比），再接上原来的 Show only X / Show all of X；名称和金额的文字后各补一个空格，让可见文字按词分开（不改变版式）。上游同一位置报同样的错误。",
       "checkedAt": "2026-11-21"
+    },
+    {
+      "where": "周期切换按钮（zinc-100 药丸里）、Clear 按钮、图表 slider（ring-offset-4）三处聚焦环，白色卡片底",
+      "file": "components/kokonut-vue/MetricCard/MetricCard.vue",
+      "upstream": "focus-visible:ring-zinc-400",
+      "ours": "focus-visible:ring-zinc-500 dark:focus-visible:ring-zinc-400",
+      "contrast": {
+        "light": { "background": "white", "before": 2.63, "after": 4.83 },
+        "dark": { "background": "zinc-950", "before": 7.56, "after": 7.56 }
+      },
+      "nonText": true,
+      "reason": "键盘聚焦环是这些控件唯一的聚焦指示（outline 已去掉）。亮色下上游 zinc-400 在 white 上只有 2.63:1，低于 3:1；改成 zinc-500 后 4.83:1（zinc-400 之后的第一级就是 zinc-500，已达标，停在这一级）。暗色 zinc-400 在 zinc-950 上 7.56:1 本来就够，沿用项目已有的写法 zinc-500 加 dark:zinc-400，暗色不变。切换按钮在 zinc-100 药丸上亮色前后为 2.39:1、4.39:1。",
+      "checkedAt": "2026-11-22"
+    },
+    {
+      "where": "占比列表每一行按钮的聚焦环，白色卡片底（选中行是 zinc-100）",
+      "file": "components/kokonut-vue/MetricCard/Breakdown.vue",
+      "upstream": "focus-visible:ring-zinc-400",
+      "ours": "focus-visible:ring-zinc-500 dark:focus-visible:ring-zinc-400",
+      "contrast": {
+        "light": { "background": "white", "before": 2.63, "after": 4.83 },
+        "dark": { "background": "zinc-950", "before": 7.56, "after": 7.56 }
+      },
+      "nonText": true,
+      "reason": "键盘聚焦环是这些控件唯一的聚焦指示（outline 已去掉）。亮色下上游 zinc-400 在 white 上只有 2.63:1，低于 3:1；改成 zinc-500 后 4.83:1（zinc-400 之后的第一级就是 zinc-500，已达标，停在这一级）。暗色 zinc-400 在 zinc-950 上 7.56:1 本来就够，沿用项目已有的写法 zinc-500 加 dark:zinc-400，暗色不变。选中行 zinc-100 上亮色前后为 2.39:1、4.39:1。",
+      "checkedAt": "2026-11-22"
     }
   ],
   "uptime-card": [
@@ -511,6 +719,19 @@
         }
       },
       "checkedAt": "2026-11-21"
+    },
+    {
+      "where": "日状态条整体 slider（ring-offset-4）和日志面板里 Close day 按钮的聚焦环，白色底（面板是 zinc-50）",
+      "file": "components/kokonut-vue/UptimeCard/UptimeCard.vue",
+      "upstream": "focus-visible:ring-zinc-400",
+      "ours": "focus-visible:ring-zinc-500 dark:focus-visible:ring-zinc-400",
+      "contrast": {
+        "light": { "background": "white", "before": 2.63, "after": 4.83 },
+        "dark": { "background": "zinc-950", "before": 7.56, "after": 7.56 }
+      },
+      "nonText": true,
+      "reason": "键盘聚焦环是这些控件唯一的聚焦指示（outline 已去掉）。亮色下上游 zinc-400 在 white 上只有 2.63:1，低于 3:1；改成 zinc-500 后 4.83:1（zinc-400 之后的第一级就是 zinc-500，已达标，停在这一级）。暗色 zinc-400 在 zinc-950 上 7.56:1 本来就够，沿用项目已有的写法 zinc-500 加 dark:zinc-400，暗色不变。面板 #fafafa 上亮色前后为 2.52:1、4.63:1；暗色面板 zinc-900 上 6.74:1。",
+      "checkedAt": "2026-11-22"
     }
   ],
   "spending-ring": [
@@ -551,6 +772,19 @@
         }
       },
       "checkedAt": "2026-11-21"
+    },
+    {
+      "where": "圆环 slider（ring-offset-4）和分类图例按钮的聚焦环，白色卡片底（选中行 zinc-100）",
+      "file": "components/kokonut-vue/SpendingRing/SpendingRing.vue",
+      "upstream": "focus-visible:ring-zinc-400",
+      "ours": "focus-visible:ring-zinc-500 dark:focus-visible:ring-zinc-400",
+      "contrast": {
+        "light": { "background": "white", "before": 2.63, "after": 4.83 },
+        "dark": { "background": "zinc-950", "before": 7.56, "after": 7.56 }
+      },
+      "nonText": true,
+      "reason": "键盘聚焦环是这些控件唯一的聚焦指示（outline 已去掉）。亮色下上游 zinc-400 在 white 上只有 2.63:1，低于 3:1；改成 zinc-500 后 4.83:1（zinc-400 之后的第一级就是 zinc-500，已达标，停在这一级）。暗色 zinc-400 在 zinc-950 上 7.56:1 本来就够，沿用项目已有的写法 zinc-500 加 dark:zinc-400，暗色不变。选中行 zinc-100 上亮色前后为 2.39:1、4.39:1。",
+      "checkedAt": "2026-11-22"
     }
   ],
   "boarding-pass": [
@@ -692,6 +926,45 @@
       },
       "reason": "拖入文件（over）和按下（active）时拖放区底色是 zinc-100，zinc-500 在上面只有 4.40:1，只在这两个状态改成 zinc-600，静止状态不变。暗色 zinc-400 在 zinc-900 上已达标。",
       "checkedAt": "2026-11-21"
+    },
+    {
+      "where": "拖放区的键盘聚焦（边框加外环，卡片白底 / zinc-950 上）",
+      "file": "components/kokonut-vue/FileUpload/FileUpload.vue",
+      "upstream": "focus-visible:ring-zinc-900/10 dark:focus-visible:border-zinc-500 dark:focus-visible:ring-white/15",
+      "ours": "focus-visible:ring-zinc-500 dark:focus-visible:border-zinc-500 dark:focus-visible:ring-zinc-400",
+      "contrast": {
+        "light": { "background": "white", "before": 1.23, "after": 4.83 },
+        "dark": { "background": "zinc-950", "before": 1.47, "after": 7.56 }
+      },
+      "nonText": true,
+      "reason": "图形：拖放区按钮的聚焦环，按钮 outline-none，聚焦时边框和外环是唯一指示，WCAG 1.4.11 要 3:1。亮色上游 ring-zinc-900/10 在白底上只有 1.23，改 zinc-500（4.83）；暗色上游 ring-white/15 在 zinc-950 上 1.47，改 zinc-400（7.56）。边框类不动（聚焦边框 zinc-400 / dark zinc-500）。",
+      "checkedAt": "2026-11-22"
+    },
+    {
+      "where": "每行右侧 Retry / X 按钮（ICON_BUTTON）的键盘聚焦环，白底 / zinc-950 上",
+      "file": "components/kokonut-vue/FileUpload/upload.ts",
+      "upstream": "focus-visible:ring-2 focus-visible:ring-zinc-900/20 active:bg-zinc-200 dark:text-zinc-400 dark:active:bg-zinc-700 dark:focus-visible:ring-white/25",
+      "ours": "focus-visible:ring-2 focus-visible:ring-zinc-500 active:bg-zinc-200 dark:text-zinc-400 dark:active:bg-zinc-700 dark:focus-visible:ring-zinc-400",
+      "contrast": {
+        "light": { "background": "white", "before": 1.53, "after": 4.83 },
+        "dark": { "background": "zinc-950", "before": 2.13, "after": 7.56 }
+      },
+      "nonText": true,
+      "reason": "图形：聚焦环是 outline-none 的按钮聚焦时唯一的视觉指示（悬停底色不算键盘），WCAG 1.4.11 要 3:1。亮色 ring-zinc-900/20 在白底上 1.53，改 zinc-500（4.83，悬停底色 zinc-100 上 4.39）；暗色 ring-white/25 在 zinc-950 上 2.13，改 zinc-400（7.56，悬停 zinc-800 上 5.66）。",
+      "checkedAt": "2026-11-22"
+    },
+    {
+      "where": "底栏 Clear / Cancel all 按钮的键盘聚焦环，白底 / zinc-950 上",
+      "file": "components/kokonut-vue/FileUpload/FileUpload.vue",
+      "upstream": "focus-visible:ring-2 focus-visible:ring-zinc-900/20 active:text-zinc-600 dark:text-zinc-400 dark:active:text-zinc-300 dark:focus-visible:ring-white/25",
+      "ours": "focus-visible:ring-2 focus-visible:ring-zinc-500 active:text-zinc-600 dark:text-zinc-400 dark:active:text-zinc-300 dark:focus-visible:ring-zinc-400",
+      "contrast": {
+        "light": { "background": "white", "before": 1.53, "after": 4.83 },
+        "dark": { "background": "zinc-950", "before": 2.13, "after": 7.56 }
+      },
+      "nonText": true,
+      "reason": "图形：文字按钮 outline-none，键盘聚焦时只有这圈环，WCAG 1.4.11 要 3:1。亮色 zinc-900/20 在白底上 1.53，改 zinc-500（4.83）；暗色 white/25 在 zinc-950 上 2.13，改 zinc-400（7.56）。",
+      "checkedAt": "2026-11-22"
     }
   ],
   "avatar-picker": [
@@ -718,7 +991,7 @@
       "where": "名字输入框的占位文字（Your name，清空输入框时才出现，axe 静止扫描看不到）",
       "file": "components/kokonut-vue/AvatarPicker/AvatarPicker.vue",
       "upstream": "placeholder:text-zinc-400",
-      "ours": "placeholder:text-zinc-500 focus-visible:border-zinc-400 focus-visible:ring-2 focus-visible:ring-zinc-900/10 dark:border-zinc-800 dark:placeholder:text-zinc-400",
+      "ours": "placeholder:text-zinc-500 focus-visible:border-zinc-500 focus-visible:ring-2 focus-visible:ring-zinc-900/10 dark:border-zinc-800 dark:placeholder:text-zinc-400",
       "contrast": {
         "light": {
           "background": "white",
@@ -732,6 +1005,32 @@
         }
       },
       "checkedAt": "2026-11-21"
+    },
+    {
+      "where": "名字输入框获得键盘聚焦时的边框（白底 / zinc-950；静止边框 zinc-200 / zinc-800 不改）",
+      "file": "components/kokonut-vue/AvatarPicker/AvatarPicker.vue",
+      "upstream": "focus-visible:border-zinc-400 focus-visible:ring-2 focus-visible:ring-zinc-900/10 dark:border-zinc-800 dark:placeholder:text-zinc-400 dark:focus-visible:border-zinc-600",
+      "ours": "focus-visible:border-zinc-500 focus-visible:ring-2 focus-visible:ring-zinc-900/10 dark:border-zinc-800 dark:placeholder:text-zinc-400 dark:focus-visible:border-zinc-500",
+      "contrast": {
+        "light": { "background": "white", "before": 2.63, "after": 4.83 },
+        "dark": { "background": "zinc-950", "before": 2.57, "after": 4.12 }
+      },
+      "nonText": true,
+      "reason": "图形：输入框 outline-none，聚焦时变色的边框是唯一的聚焦指示（外环 ring-zinc-900/10 只有 1.23，不起作用），WCAG 1.4.11 要 3:1。亮色 focus 边框 zinc-400 在白底上 2.63，改 zinc-500（4.83，对静止边框 zinc-200 为 3.81）；暗色 zinc-600 在 zinc-950 上 2.57，改 zinc-500（4.12，对静止边框 zinc-800 为 3.08）。静止边框按用户决定不动，所以聚焦边框也只需和它拉开 3:1；边框已达标，外环保持不变。",
+      "checkedAt": "2026-11-22"
+    },
+    {
+      "where": "当前选中的头像槽（脸已飞到大硬币上，只剩空槽）里的小圆点，在 zinc-50 / zinc-900 的槽底上",
+      "file": "components/kokonut-vue/AvatarPicker/AvatarPicker.vue",
+      "upstream": "absolute inset-0 m-auto size-1.5 rounded-full bg-zinc-400 dark:bg-zinc-500",
+      "ours": "absolute inset-0 m-auto size-1.5 rounded-full bg-zinc-500",
+      "contrast": {
+        "light": { "background": "zinc-50", "before": 2.52, "after": 4.63 },
+        "dark": { "background": "zinc-900", "before": 3.67, "after": 3.67 }
+      },
+      "nonText": true,
+      "reason": "图形：选中的槽没有脸，这个小圆点是标出“是哪一格被选中”的唯一填充标记（其余槽都是脸，读屏靠 aria-pressed），WCAG 1.4.11 要 3:1。亮色 zinc-400 在 zinc-50 槽底上 2.52，改 zinc-500（4.63）；暗色 zinc-500 在 zinc-900 上 3.67 已达标，不改（类里去掉重复的 dark: 写法，暗色颜色不变）。虚线槽边框不改，圆点已足够识别。",
+      "checkedAt": "2026-11-22"
     }
   ],
   "team-selector": [
@@ -772,6 +1071,32 @@
         }
       },
       "checkedAt": "2026-11-21"
+    },
+    {
+      "where": "人数加减按钮（STEPPER_BUTTON_CLASS，卡片白底 / zinc-900）的键盘聚焦环",
+      "file": "components/kokonut-vue/TeamSelector/team.ts",
+      "upstream": "focus-visible:ring-zinc-400/40 focus-visible:ring-offset-2",
+      "ours": "focus-visible:ring-zinc-500 focus-visible:ring-offset-2",
+      "contrast": {
+        "light": { "background": "white", "before": 1.41, "after": 4.83 },
+        "dark": { "background": "zinc-900", "before": 1.61, "after": 3.67 }
+      },
+      "nonText": true,
+      "reason": "图形：聚焦环。按钮 / 数字控件 outline 已去掉（outline-hidden），聚焦时只有这圈环，WCAG 1.4.11 要 3:1。亮色上游 zinc-400/40 在白底上 1.41；暗色 zinc-500/40 在 zinc-900 上 1.61。两边都改成不带透明度的 zinc-500（亮 4.83，暗 3.67，已达标，不再往浅走，类里去掉暗色单独写法）。",
+      "checkedAt": "2026-11-22"
+    },
+    {
+      "where": "中间人数 spinbutton（悬停底 zinc-50 / 按住拖动 zinc-100，暗色 zinc-800）的键盘聚焦环",
+      "file": "components/kokonut-vue/TeamSelector/TeamSelector.vue",
+      "upstream": "focus-visible:ring-2 focus-visible:ring-zinc-400/40 dark:focus-visible:ring-zinc-500/40",
+      "ours": "focus-visible:ring-2 focus-visible:ring-zinc-500",
+      "contrast": {
+        "light": { "background": "white", "before": 1.41, "after": 4.83 },
+        "dark": { "background": "zinc-900", "before": 1.61, "after": 3.67 }
+      },
+      "nonText": true,
+      "reason": "图形：聚焦环。按钮 / 数字控件 outline 已去掉（outline-hidden），聚焦时只有这圈环，WCAG 1.4.11 要 3:1。亮色 zinc-400/40 在白底 1.41、zinc-100 底 1.37，改 zinc-500（白 4.83，zinc-100 上 4.39）；暗色 zinc-500/40 在 zinc-900 上 1.61，改不带透明度的 zinc-500（3.67，zinc-800 底上 3.08）。",
+      "checkedAt": "2026-11-22"
     }
   ],
   "detent-dial": [
@@ -793,6 +1118,19 @@
         }
       },
       "checkedAt": "2026-11-21"
+    },
+    {
+      "where": "转盘旋钮的键盘聚焦环（外移 4px，白底 / zinc-950）",
+      "file": "components/kokonut-vue/DetentDial/DetentDial.vue",
+      "upstream": "focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-offset-4 focus-visible:ring-offset-white dark:focus-visible:ring-offset-zinc-950",
+      "ours": "focus-visible:ring-2 focus-visible:ring-zinc-500 focus-visible:ring-offset-4 focus-visible:ring-offset-white dark:focus-visible:ring-zinc-400 dark:focus-visible:ring-offset-zinc-950",
+      "contrast": {
+        "light": { "background": "white", "before": 2.63, "after": 4.83 },
+        "dark": { "background": "zinc-950", "before": 7.56, "after": 7.56 }
+      },
+      "nonText": true,
+      "reason": "图形：旋钮 outline-none，聚焦时唯一的视觉指示就是这圈环，WCAG 1.4.11 要 3:1。亮色 zinc-400 在白底上 2.63，zinc-500 是第一个达标的档（4.83）；暗色 zinc-400 在 zinc-950 上 7.56 已达标，不改（类里加 dark:focus-visible:ring-zinc-400 保持原值）。",
+      "checkedAt": "2026-11-22"
     }
   ],
   "wheel-picker": [
@@ -814,6 +1152,19 @@
         }
       },
       "checkedAt": "2026-11-21"
+    },
+    {
+      "where": "滚轮列的键盘聚焦环（内嵌；亮色白底，中间选中带 zinc-100）",
+      "file": "components/kokonut-vue/WheelPicker/WheelColumn.vue",
+      "upstream": "focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-inset",
+      "ours": "focus-visible:ring-2 focus-visible:ring-zinc-500 focus-visible:ring-inset dark:focus-visible:ring-zinc-400",
+      "contrast": {
+        "light": { "background": "white", "before": 2.63, "after": 4.83 },
+        "dark": { "background": "zinc-950", "before": 7.56, "after": 7.56 }
+      },
+      "nonText": true,
+      "reason": "图形：滚轮列 outline-none，聚焦时只有这圈环，WCAG 1.4.11 要 3:1。zinc-400 在白底 2.63、选中带 zinc-100 上 2.39，zinc-500 分别 4.83 / 4.39。暗色 zinc-400 在 zinc-950 上 7.56（选中带 zinc-800/70 上更高）已达标，不改（类里加 dark: 保持原值）。",
+      "checkedAt": "2026-11-22"
     }
   ],
   "liquid-slider": [
@@ -873,6 +1224,19 @@
         }
       },
       "checkedAt": "2026-11-21"
+    },
+    {
+      "where": "水杯滑块的键盘聚焦轮廓（outline-2，外移 2px，白底 / zinc-950）",
+      "file": "components/kokonut-vue/LiquidSlider/LiquidSlider.vue",
+      "upstream": "focus-visible:outline-2 focus-visible:outline-zinc-400 focus-visible:outline-offset-2",
+      "ours": "focus-visible:outline-2 focus-visible:outline-zinc-500 focus-visible:outline-offset-2 dark:focus-visible:outline-zinc-400",
+      "contrast": {
+        "light": { "background": "white", "before": 2.63, "after": 4.83 },
+        "dark": { "background": "zinc-950", "before": 7.56, "after": 7.56 }
+      },
+      "nonText": true,
+      "reason": "图形：滑块用这条轮廓代替默认 outline，聚焦时它是唯一的视觉指示，WCAG 1.4.11 要 3:1。亮色 zinc-400 在白底上 2.63，zinc-500 是第一个达标的档（4.83）；暗色 zinc-400 在 zinc-950 上 7.56 已达标，不改（类里加 dark:focus-visible:outline-zinc-400 保持原值）。",
+      "checkedAt": "2026-11-22"
     }
   ],
   "signature-pad": [
@@ -932,6 +1296,19 @@
         }
       },
       "checkedAt": "2026-11-21"
+    },
+    {
+      "where": "签名画布和底栏 Undo / Clear 按钮的键盘聚焦轮廓（三处同一个写法；画布在暗色下有 invert 滤镜）",
+      "file": "components/kokonut-vue/SignaturePad/SignaturePad.vue",
+      "upstream": "focus-visible:outline-zinc-400",
+      "ours": "focus-visible:outline-zinc-500",
+      "contrast": {
+        "light": { "background": "white", "before": 2.63, "after": 4.83 },
+        "dark": { "background": "zinc-950", "before": 3.04, "after": 6.02 }
+      },
+      "nonText": true,
+      "reason": "图形：这条聚焦轮廓是画布和两个按钮聚焦时唯一的视觉指示，WCAG 1.4.11 要 3:1。亮色 zinc-400 在白底上 2.63，改 zinc-500（4.83；按钮悬停底 zinc-100 上 4.39）。暗色按钮 zinc-400 在 zinc-950 上 7.56 本来就够；画布带 dark:invert，轮廓被反色，zinc-400 变成约 #5e5e55，在 zinc-950 上只有 3.04（贴着线），改 zinc-500 后反色约 #8e8e85，为 6.02，所以暗色一并受益。对比度中暗色数字取画布的反色估算值。",
+      "checkedAt": "2026-11-22"
     }
   ],
   "timezone-planner": [
@@ -1029,6 +1406,32 @@
         }
       },
       "checkedAt": "2026-11-21"
+    },
+    {
+      "where": "“−”“+” 时长按钮的键盘聚焦环（卡片白底 / zinc-900）",
+      "file": "components/kokonut-vue/TimezonePlanner/StepButton.vue",
+      "upstream": "focus-visible:ring-2 focus-visible:ring-emerald-500/60 disabled",
+      "ours": "focus-visible:ring-2 focus-visible:ring-emerald-600 dark:focus-visible:ring-emerald-500/60 disabled",
+      "contrast": {
+        "light": { "background": "white", "before": 1.76, "after": 3.67 },
+        "dark": { "background": "zinc-900", "before": 3.34, "after": 3.34 }
+      },
+      "nonText": true,
+      "reason": "图形：聚焦环，按钮 outline-hidden，聚焦时它是唯一的视觉指示，WCAG 1.4.11 要 3:1。亮色 emerald-500/60 在白底上 1.76，不带透明度的 emerald-500 也只有 2.46，所以到 emerald-600（3.67）才达标；暗色 emerald-500/60 在 zinc-900 上 3.34 已达标，不改（类里加 dark: 保持原值）。",
+      "checkedAt": "2026-11-22"
+    },
+    {
+      "where": "“Find best time” 按钮的键盘聚焦环（卡片白底 / zinc-900）",
+      "file": "components/kokonut-vue/TimezonePlanner/TimezonePlanner.vue",
+      "upstream": "focus-visible:ring-2 focus-visible:ring-emerald-500/60 disabled",
+      "ours": "focus-visible:ring-2 focus-visible:ring-emerald-600 dark:focus-visible:ring-emerald-500/60 disabled",
+      "contrast": {
+        "light": { "background": "white", "before": 1.76, "after": 3.67 },
+        "dark": { "background": "zinc-900", "before": 3.34, "after": 3.34 }
+      },
+      "nonText": true,
+      "reason": "图形：聚焦环，按钮 outline-hidden，聚焦时它是唯一的视觉指示，WCAG 1.4.11 要 3:1。亮色 emerald-500/60 在白底上 1.76，不带透明度的 emerald-500 也只有 2.46，所以到 emerald-600（3.67）才达标；暗色 emerald-500/60 在 zinc-900 上 3.34 已达标，不改（类里加 dark: 保持原值）。",
+      "checkedAt": "2026-11-22"
     }
   ],
   "amount-pad": [
@@ -1153,6 +1556,19 @@
         }
       },
       "checkedAt": "2026-11-21"
+    },
+    {
+      "where": "数字键和 Send 按钮的键盘聚焦环（两处同一个写法，白底 / zinc-950）",
+      "file": "components/kokonut-vue/AmountPad/AmountPad.vue",
+      "upstream": "focus-visible:ring-2 focus-visible:ring-zinc-400",
+      "ours": "focus-visible:ring-2 focus-visible:ring-zinc-500 dark:focus-visible:ring-zinc-400",
+      "contrast": {
+        "light": { "background": "white", "before": 2.63, "after": 4.83 },
+        "dark": { "background": "zinc-950", "before": 7.56, "after": 7.56 }
+      },
+      "nonText": true,
+      "reason": "图形：键盘聚焦环。这个控件把 outline 去掉了，聚焦时它是唯一的视觉指示（没有底色变化），WCAG 1.4.11 要 3:1。亮色 zinc-400 在白底上 2.63，zinc-500 是第一个达标的档（4.83）；暗色 zinc-400 在 zinc-950 上 7.56 已达标，不改（类里加 dark:focus-visible:ring-zinc-400 保持原值）。",
+      "checkedAt": "2026-11-22"
     }
   ],
   "seat-map": [
@@ -1251,6 +1667,58 @@
       },
       "reason": "12px 小字要 4.5:1：orange-600 在白底上 3.56，改 orange-700（5.18）。暗色 orange-400 在 zinc-950 上已达标，不变。",
       "checkedAt": "2026-11-21"
+    },
+    {
+      "where": "空闲座位的外形（白底 / zinc-950 上的 zinc-100 / zinc-900 座位，只有 6% 透明度的发丝线）",
+      "file": "components/kokonut-vue/SeatMap/SeatMap.vue",
+      "upstream": "bg-zinc-100 text-zinc-400 shadow-[inset_0_0_0_1px_rgb(0_0_0/0.06)] hover:bg-zinc-200 dark:bg-zinc-900 dark:text-zinc-500 dark:shadow-[inset_0_0_0_1px_rgb(255_255_255/0.06)] dark:hover:bg-zinc-800",
+      "ours": "shadow-[inset_0_0_0_1px_rgb(113_113_122)] hover:bg-zinc-200 dark:bg-zinc-900 dark:hover:bg-zinc-800",
+      "contrast": {
+        "light": { "background": "white", "before": 1.1, "after": 4.83 },
+        "dark": { "background": "zinc-950", "before": 1.12, "after": 4.12 }
+      },
+      "nonText": true,
+      "reason": "图形：座位按钮的轮廓。空闲座位上没有文字（号码选中后才出现），它的形状是认出“这是一个可点的座位”的唯一视觉线索，WCAG 1.4.11 要 3:1。座位填充 zinc-100 在白底上 1.10，暗色 zinc-900 在 zinc-950 上 1.12，原来的内嵌发丝线只有 6% 透明度，等于没有。按最小改动只加强内嵌线、不改填充：用 zinc-500 的内嵌 1px 线（rgb(113 113 122)），亮暗共用：白底上 4.83（对座位填充 zinc-100 4.39），暗色 zinc-950 上 4.12（对座位填充 zinc-900 3.67）；悬停 zinc-200 上 3.81、zinc-800 上 3.08。zinc-400 在白底上只有 2.63、暗色 zinc-600 只有 2.57，所以停在 zinc-500。用户已确认这一处。",
+      "checkedAt": "2026-11-22"
+    },
+    {
+      "where": "无障碍座位上的轮椅图标（空闲座位 zinc-100 / zinc-900 底）",
+      "file": "components/kokonut-vue/SeatMap/SeatMap.vue",
+      "upstream": "cursor-pointer bg-zinc-100 text-zinc-400 shadow-",
+      "ours": "cursor-pointer bg-zinc-100 text-zinc-500 shadow-",
+      "contrast": {
+        "light": { "background": "zinc-100", "before": 2.39, "after": 4.39 },
+        "dark": { "background": "zinc-900", "before": 3.67, "after": 3.67 }
+      },
+      "nonText": true,
+      "reason": "图形：轮椅图标是认出无障碍座位的唯一视觉线索（屏幕上没有文字或图例说明），WCAG 1.4.11 要 3:1。亮色 zinc-400 在座位 zinc-100 上 2.39、悬停 zinc-200 上 2.07，改 zinc-500（4.39 / 3.81）；暗色上游 zinc-500 在 zinc-900 上 3.67、悬停 zinc-800 上 3.08 已达标，不改（类里去掉重复的 dark:text-zinc-500，暗色颜色不变）。",
+      "checkedAt": "2026-11-22"
+    },
+    {
+      "where": "已选座位小标签里的 × 图标（zinc-100 / zinc-900 底）",
+      "file": "components/kokonut-vue/SeatMap/SeatMap.vue",
+      "upstream": "size-3 text-zinc-400 group-hover/chip:text-zinc-600",
+      "ours": "size-3 text-zinc-500 dark:text-zinc-400 group-hover/chip:text-zinc-600",
+      "contrast": {
+        "light": { "background": "zinc-100", "before": 2.39, "after": 4.39 },
+        "dark": { "background": "zinc-900", "before": 6.74, "after": 6.74 }
+      },
+      "nonText": true,
+      "reason": "图形：× 是这个标签可以点来移除的唯一视觉线索（标签文字只是座位号，没有说“移除”），WCAG 1.4.11 要 3:1。亮色 zinc-400 在 zinc-100 上 2.39，改 zinc-500（4.39）；悬停时变 zinc-600，底色 zinc-200 上也够。暗色 zinc-400 在 zinc-900 上 6.74 已达标，不改（类里加 dark: 保持原值）。",
+      "checkedAt": "2026-11-22"
+    },
+    {
+      "where": "座位、已选标签和 Continue 按钮的键盘聚焦环（三处同一个写法，白底 / zinc-950）",
+      "file": "components/kokonut-vue/SeatMap/SeatMap.vue",
+      "upstream": "focus-visible:ring-zinc-400",
+      "ours": "focus-visible:ring-zinc-500 dark:focus-visible:ring-zinc-400",
+      "contrast": {
+        "light": { "background": "white", "before": 2.63, "after": 4.83 },
+        "dark": { "background": "zinc-950", "before": 7.56, "after": 7.56 }
+      },
+      "nonText": true,
+      "reason": "图形：键盘聚焦环。这个控件把 outline 去掉了，聚焦时它是唯一的视觉指示（没有底色变化），WCAG 1.4.11 要 3:1。亮色 zinc-400 在白底上 2.63，zinc-500 是第一个达标的档（4.83）；暗色 zinc-400 在 zinc-950 上 7.56 已达标，不改（类里加 dark:focus-visible:ring-zinc-400 保持原值）。",
+      "checkedAt": "2026-11-22"
     }
   ],
   "card-field": [
@@ -1331,6 +1799,32 @@
       },
       "reason": "14px 中等粗细小字要 4.5:1：白字在 emerald-600 上 3.77，改 emerald-700（5.48）。暗色已达标，不变。",
       "checkedAt": "2026-11-21"
+    },
+    {
+      "where": "卡号 / 有效期 / 安全码这一行获得键盘聚焦时的边框（白底 / zinc-950；静止边框 zinc-200 / zinc-800 不改）",
+      "file": "components/kokonut-vue/CardField/card.ts",
+      "upstream": "'border-zinc-400 ring-4 ring-zinc-900/5 dark:border-zinc-600 dark:ring-white/5'",
+      "ours": "'border-zinc-500 ring-4 ring-zinc-900/5 dark:border-zinc-500 dark:ring-white/5'",
+      "contrast": {
+        "light": { "background": "white", "before": 2.63, "after": 4.83 },
+        "dark": { "background": "zinc-950", "before": 2.57, "after": 4.12 }
+      },
+      "nonText": true,
+      "reason": "图形：行里的三个输入框都是 outline-none，聚焦时整行的边框变色是唯一的聚焦指示（ring-4 只有 5% 透明度，1.11），WCAG 1.4.11 要 3:1。亮色 zinc-400 在白底上 2.63，改 zinc-500（4.83，对静止边框 zinc-200 为 3.81）；暗色 zinc-600 在 zinc-950 上 2.57，改 zinc-500（4.12，对静止边框 zinc-800 为 3.08）。静止边框按用户决定不动；出错边框不改：出错时下方有红色文字写出同一个错误。",
+      "checkedAt": "2026-11-22"
+    },
+    {
+      "where": "Use test card、号码收起后的编辑覆盖按钮（内嵌）、Pay 按钮的键盘聚焦环（三处同一个写法）",
+      "file": "components/kokonut-vue/CardField/CardField.vue",
+      "upstream": "focus-visible:ring-2 focus-visible:ring-zinc-400",
+      "ours": "focus-visible:ring-2 focus-visible:ring-zinc-500 dark:focus-visible:ring-zinc-400",
+      "contrast": {
+        "light": { "background": "white", "before": 2.63, "after": 4.83 },
+        "dark": { "background": "zinc-950", "before": 7.56, "after": 7.56 }
+      },
+      "nonText": true,
+      "reason": "图形：键盘聚焦环。这个控件把 outline 去掉了，聚焦时它是唯一的视觉指示（没有底色变化），WCAG 1.4.11 要 3:1。亮色 zinc-400 在白底上 2.63，zinc-500 是第一个达标的档（4.83）；暗色 zinc-400 在 zinc-950 上 7.56 已达标，不改（类里加 dark:focus-visible:ring-zinc-400 保持原值）。",
+      "checkedAt": "2026-11-22"
     }
   ],
   "stay-picker": [
@@ -1414,6 +1908,32 @@
       "rule": "label-content-name-mismatch",
       "reason": "屏幕上可见的是日期数字和价格（如 “1 166”），名称 “Nov 1, $166 a night” 里没有（WCAG 2.5.3）。有价格的日子名称先写可见的 “日期 价格”，再接上游的名称；售罄的日子只显示日期数字，名称原有的 “Nov 11” 已包含它，不变。axe 读可见文字时把日期数字和价格两个块级 span 直接拼成 “1166”，所以日期数字的文字后补一个空格（DayCell.vue，不改变版式）。",
       "checkedAt": "2026-11-21"
+    },
+    {
+      "where": "日期圆格的键盘聚焦环（白底，范围内是 zinc-100 药丸）",
+      "file": "components/kokonut-vue/StayPicker/DayCell.vue",
+      "upstream": "group-focus-visible:ring-2 group-focus-visible:ring-zinc-400",
+      "ours": "group-focus-visible:ring-2 group-focus-visible:ring-zinc-500 dark:group-focus-visible:ring-zinc-400",
+      "contrast": {
+        "light": { "background": "white", "before": 2.63, "after": 4.83 },
+        "dark": { "background": "zinc-950", "before": 7.56, "after": 7.56 }
+      },
+      "nonText": true,
+      "reason": "图形：日期按钮 outline-none，聚焦时只有圆格上的这圈环，WCAG 1.4.11 要 3:1。亮色 zinc-400 在白底上 2.63，zinc-500 是第一个达标的档（4.83）；暗色 zinc-400 在 zinc-950 上 7.56 已达标，不改（类里加 dark:focus-visible:ring-zinc-400 保持原值）。日期范围药丸（zinc-100）上 zinc-500 为 4.39。",
+      "checkedAt": "2026-11-22"
+    },
+    {
+      "where": "上 / 下月箭头按钮和 Reserve 按钮的键盘聚焦环（两处同一个写法）",
+      "file": "components/kokonut-vue/StayPicker/StayPicker.vue",
+      "upstream": "focus-visible:ring-2 focus-visible:ring-zinc-400",
+      "ours": "focus-visible:ring-2 focus-visible:ring-zinc-500 dark:focus-visible:ring-zinc-400",
+      "contrast": {
+        "light": { "background": "white", "before": 2.63, "after": 4.83 },
+        "dark": { "background": "zinc-950", "before": 7.56, "after": 7.56 }
+      },
+      "nonText": true,
+      "reason": "图形：两种按钮都 outline-none，聚焦环是唯一的聚焦指示，WCAG 1.4.11 要 3:1。亮色 zinc-400 在白底上 2.63，zinc-500 是第一个达标的档（4.83）；暗色 zinc-400 在 zinc-950 上 7.56 已达标，不改（类里加 dark:focus-visible:ring-zinc-400 保持原值）。",
+      "checkedAt": "2026-11-22"
     }
   ],
   "slot-picker": [
@@ -1488,6 +2008,58 @@
       },
       "reason": "12px 中等粗细小字要 4.5:1：白字在 emerald-600 上 3.77，改 emerald-700（5.48）。暗色已达标，不变。",
       "checkedAt": "2026-11-21"
+    },
+    {
+      "where": "时长切换条按钮的键盘聚焦环（白底）",
+      "file": "components/kokonut-vue/SlotPicker/SlotPicker.vue",
+      "upstream": "focus-visible:ring-2 focus-visible:ring-zinc-400",
+      "ours": "focus-visible:ring-2 focus-visible:ring-zinc-500 dark:focus-visible:ring-zinc-400",
+      "contrast": {
+        "light": { "background": "white", "before": 2.63, "after": 4.83 },
+        "dark": { "background": "zinc-950", "before": 7.56, "after": 7.56 }
+      },
+      "nonText": true,
+      "reason": "图形：按钮 outline-none，聚焦时只有这圈环，WCAG 1.4.11 要 3:1。亮色 zinc-400 在白底上 2.63，zinc-500 是第一个达标的档（4.83）；暗色 zinc-400 在 zinc-950 上 7.56 已达标，不改（类里加 dark:focus-visible:ring-zinc-400 保持原值）。",
+      "checkedAt": "2026-11-22"
+    },
+    {
+      "where": "日期条按钮的键盘聚焦环（白底，悬停 zinc-50）",
+      "file": "components/kokonut-vue/SlotPicker/DayStrip.vue",
+      "upstream": "focus-visible:ring-2 focus-visible:ring-zinc-400",
+      "ours": "focus-visible:ring-2 focus-visible:ring-zinc-500 dark:focus-visible:ring-zinc-400",
+      "contrast": {
+        "light": { "background": "white", "before": 2.63, "after": 4.83 },
+        "dark": { "background": "zinc-950", "before": 7.56, "after": 7.56 }
+      },
+      "nonText": true,
+      "reason": "图形：按钮 outline-none，聚焦时只有这圈环，WCAG 1.4.11 要 3:1。亮色 zinc-400 在白底上 2.63，zinc-500 是第一个达标的档（4.83）；暗色 zinc-400 在 zinc-950 上 7.56 已达标，不改（类里加 dark:focus-visible:ring-zinc-400 保持原值）。",
+      "checkedAt": "2026-11-22"
+    },
+    {
+      "where": "Confirm 按钮的键盘聚焦环（外移 2px，白底）",
+      "file": "components/kokonut-vue/SlotPicker/ConfirmBar.vue",
+      "upstream": "focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-offset-2",
+      "ours": "focus-visible:ring-2 focus-visible:ring-zinc-500 dark:focus-visible:ring-zinc-400 focus-visible:ring-offset-2",
+      "contrast": {
+        "light": { "background": "white", "before": 2.63, "after": 4.83 },
+        "dark": { "background": "zinc-950", "before": 7.56, "after": 7.56 }
+      },
+      "nonText": true,
+      "reason": "图形：按钮 outline-none，聚焦时只有这圈环，WCAG 1.4.11 要 3:1。亮色 zinc-400 在白底上 2.63，zinc-500 是第一个达标的档（4.83）；暗色 zinc-400 在 zinc-950 上 7.56 已达标，不改（类里加 dark:focus-visible:ring-zinc-400 保持原值）。",
+      "checkedAt": "2026-11-22"
+    },
+    {
+      "where": "轨道上的空白位置按钮和已放好的会议块的键盘聚焦环（天蓝色，两处同一个写法，白底）",
+      "file": "components/kokonut-vue/SlotPicker/SlotPicker.vue",
+      "upstream": "focus-visible:ring-2 focus-visible:ring-sky-400",
+      "ours": "focus-visible:ring-2 focus-visible:ring-sky-600 dark:focus-visible:ring-sky-400",
+      "contrast": {
+        "light": { "background": "white", "before": 2.18, "after": 4.02 },
+        "dark": { "background": "zinc-950", "before": 9.11, "after": 9.11 }
+      },
+      "nonText": true,
+      "reason": "图形：这两个按钮 outline-none，聚焦时只有这圈环，WCAG 1.4.11 要 3:1。亮色 sky-400 在白底上 2.18，sky-500 也只有 2.71，到 sky-600（4.02）才达标；暗色 sky-400 在 zinc-950 上 9.11 已达标，不改（类里加 dark: 保持原值）。",
+      "checkedAt": "2026-11-22"
     }
   ],
   "tip-selector": [
@@ -1514,6 +2086,45 @@
       },
       "reason": "14px 中等粗细小字要 4.5:1：白字在 emerald-600 上 3.77，改 emerald-700（5.48）。暗色已达标，不变。",
       "checkedAt": "2026-11-21"
+    },
+    {
+      "where": "刻度尺（range 输入框所在的容器）获得键盘聚焦时的外环",
+      "file": "components/kokonut-vue/TipSelector/TipSelector.vue",
+      "upstream": "relative mt-4 h-20 touch-none select-none overflow-hidden rounded-2xl text-zinc-300 outline-none has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-zinc-400 dark:text-zinc-700",
+      "ours": "mt-4 rounded-2xl has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-zinc-500 dark:has-[:focus-visible]:ring-zinc-400",
+      "contrast": {
+        "light": { "background": "white", "before": 1.0, "after": 4.83 },
+        "dark": { "background": "zinc-950", "before": 1.0, "after": 7.56 }
+      },
+      "nonText": true,
+      "reason": "图形：刻度尺里 sr-only 的 range 输入框是键盘入口，聚焦时唯一的指示是容器上的外环。但这个容器带了 mask-image（两端渐隐），mask 会把边框盒之外的东西全部裁掉，外环根本画不出来（用静态页验证过：同样的 2px 环在带 mask 的元素上完全不可见），所以对比度按 1.0 记。改法：给 mask 的元素外面套一层不带 mask 的 div（mt-4 和圆角挪到这层，尺寸和布局不变，未聚焦时和上游画面一致），环放在这层上，并把颜色改为亮色 zinc-500（白底 4.83；zinc-400 只有 2.63），暗色 zinc-400（zinc-950 上 7.56）。",
+      "checkedAt": "2026-11-22"
+    },
+    {
+      "where": "预设百分比按钮、Round up 和 Place order 按钮的键盘聚焦环（三处同一个写法）",
+      "file": "components/kokonut-vue/TipSelector/TipSelector.vue",
+      "upstream": "focus-visible:ring-2 focus-visible:ring-zinc-400",
+      "ours": "focus-visible:ring-2 focus-visible:ring-zinc-500 dark:focus-visible:ring-zinc-400",
+      "contrast": {
+        "light": { "background": "white", "before": 2.63, "after": 4.83 },
+        "dark": { "background": "zinc-950", "before": 7.56, "after": 7.56 }
+      },
+      "nonText": true,
+      "reason": "图形：键盘聚焦环。这个控件把 outline 去掉了，聚焦时它是唯一的视觉指示（没有底色变化），WCAG 1.4.11 要 3:1。亮色 zinc-400 在白底上 2.63，zinc-500 是第一个达标的档（4.83）；暗色 zinc-400 在 zinc-950 上 7.56 已达标，不改（类里加 dark:focus-visible:ring-zinc-400 保持原值）。",
+      "checkedAt": "2026-11-22"
+    },
+    {
+      "where": "刻度尺中间固定的橙色指针（读数线，白底；暗色 zinc-950）",
+      "file": "components/kokonut-vue/TipSelector/TipSelector.vue",
+      "upstream": "w-0.5 -translate-x-1/2 rounded-full bg-orange-500",
+      "ours": "w-0.5 -translate-x-1/2 rounded-full bg-orange-600 dark:bg-orange-500",
+      "contrast": {
+        "light": { "background": "white", "before": 2.89, "after": 3.59 },
+        "dark": { "background": "zinc-950", "before": 6.88, "after": 6.88 }
+      },
+      "nonText": true,
+      "reason": "图形：指针是刻度尺上固定的读数标记，标出读到哪一格，WCAG 1.4.11 要 3:1。亮色 orange-500 在白底上 2.89，orange-600 是第一个达标的档（3.59，压在 zinc-900 刻度上 4.94）；暗色 orange-500 在 zinc-950 上 6.88 已达标，不改（类里加 dark: 保持原值）。",
+      "checkedAt": "2026-11-22"
     }
   ],
   "location-picker": [
@@ -1552,6 +2163,32 @@
       },
       "reason": "14px 中等粗细小字要 4.5:1：白字在 emerald-600 上 3.77，改 emerald-700（5.48）。暗色已达标，不变。",
       "checkedAt": "2026-11-21"
+    },
+    {
+      "where": "地图上“你在这里”的蓝点（地图底色 zinc-100，建筑块 zinc-200；暗色 zinc-900 / zinc-700）",
+      "file": "components/kokonut-vue/LocationPicker/LocationPicker.vue",
+      "upstream": "fill-sky-500 stroke-white dark:stroke-zinc-900",
+      "ours": "fill-sky-600 stroke-white dark:fill-sky-500 dark:stroke-zinc-900",
+      "contrast": {
+        "light": { "background": "zinc-200", "before": 2.14, "after": 3.17 },
+        "dark": { "background": "zinc-700", "before": 3.85, "after": 3.85 }
+      },
+      "nonText": true,
+      "reason": "图形：这个蓝点是当前位置的唯一标记，旁边没有文字说“你在这里”，WCAG 1.4.11 要 3:1。按最差的相邻底色算：亮色 sky-500 在建筑块 zinc-200 上 2.14、在地图 zinc-100 上 2.47，改 sky-600（zinc-200 上 3.17，zinc-100 上 3.65，白街道 4.02）；暗色 sky-500 在 zinc-700 街道上 3.85、zinc-900 上 6.53 已达标，不改（类里加 dark: 保持原值）。",
+      "checkedAt": "2026-11-22"
+    },
+    {
+      "where": "地图按钮、回到我的位置按钮和 Confirm pickup 按钮的键盘聚焦环（三处同一个写法）",
+      "file": "components/kokonut-vue/LocationPicker/LocationPicker.vue",
+      "upstream": "focus-visible:ring-2 focus-visible:ring-zinc-400",
+      "ours": "focus-visible:ring-2 focus-visible:ring-zinc-500 dark:focus-visible:ring-zinc-400",
+      "contrast": {
+        "light": { "background": "white", "before": 2.63, "after": 4.83 },
+        "dark": { "background": "zinc-950", "before": 7.56, "after": 7.56 }
+      },
+      "nonText": true,
+      "reason": "图形：键盘聚焦环。这个控件把 outline 去掉了，聚焦时它是唯一的视觉指示（没有底色变化），WCAG 1.4.11 要 3:1。地图上的底色是 zinc-100 / zinc-200，zinc-500 在上面分别 4.39 / 3.81。亮色 zinc-400 在白底上 2.63，zinc-500 是第一个达标的档（4.83）；暗色 zinc-400 在 zinc-950 上 7.56 已达标，不改（类里加 dark:focus-visible:ring-zinc-400 保持原值）。",
+      "checkedAt": "2026-11-22"
     }
   ],
   "toolbar": [
@@ -1937,6 +2574,322 @@
       },
       "nonText": true,
       "reason": "聚焦时只靠底色变化指示焦点，是唯一的视觉线索，WCAG 1.4.11 要 3:1。保留原来的底色，只在 focus-visible（键盘）时加一圈 2px 的内嵌环（ring-inset，不会被面板和列表的 overflow-hidden 裁掉），颜色和 Back 按钮的环一致：亮色 zinc-500 在聚焦底色 zinc-100 上 4.39、在白底（行外的页面）上 4.83；暗色 zinc-400 在聚焦底色 zinc-800 上 5.66、在 zinc-950 上 7.56。鼠标点击不会出现（focus-visible）。",
+      "checkedAt": "2026-11-22"
+    }
+  ],
+  "command-button": [
+    {
+      "where": "按钮的键盘聚焦环（白色/zinc-950 页面底上的 ring-2）",
+      "file": "components/kokonut-vue/CommandButton/CommandButton.vue",
+      "upstream": "focus-visible:ring-zinc-400/50 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-zinc-950",
+      "ours": "focus-visible:ring-zinc-500 focus-visible:ring-offset-2 dark:focus-visible:ring-zinc-400 dark:focus-visible:ring-offset-zinc-950",
+      "contrast": {
+        "light": { "background": "white", "before": 1.55, "after": 4.83 },
+        "dark": { "background": "zinc-950", "before": 2.64, "after": 7.56 }
+      },
+      "nonText": true,
+      "reason": "这是键盘聚焦时唯一的指示（outline 被隐藏，边框和底色变化都很小）。亮色下 zinc-400/50 对白色只有 1.55:1，光调透明度到 100% 也只有 2.63:1，所以换成 zinc-500（4.83:1）；暗色下 zinc-400/50 对 zinc-950 是 2.64:1，改成不透明 zinc-400（7.56:1）。",
+      "checkedAt": "2026-11-22"
+    }
+  ],
+  "bell-button": [
+    {
+      "where": "按钮的键盘聚焦环（含只有图标的 icon 变体；亮色白色页面底上）",
+      "file": "components/kokonut-vue/BellButton/BellButton.vue",
+      "upstream": "focus-visible:ring-zinc-400 focus-visible:ring-offset-2 dark:ring-offset-zinc-950",
+      "ours": "focus-visible:ring-zinc-500 focus-visible:ring-offset-2 dark:ring-offset-zinc-950 dark:focus-visible:ring-zinc-400",
+      "contrast": {
+        "light": { "background": "white", "before": 2.63, "after": 4.83 },
+        "dark": { "background": "zinc-950", "before": 7.56, "after": 7.56 }
+      },
+      "nonText": true,
+      "reason": "这是键盘聚焦时唯一的指示（outline-none，icon 变体只有一个铃铛）。亮色下 zinc-400 对白色是 2.63:1，换成 zinc-500（4.83:1）；暗色保持 zinc-400（对 zinc-950 是 7.56:1，所以补一个 dark: 类让暗色不变）。",
+      "checkedAt": "2026-11-22"
+    }
+  ],
+  "undo-button": [
+    {
+      "where": "按钮的键盘聚焦环（白色/zinc-950 页面底上的 ring-2）",
+      "file": "components/kokonut-vue/UndoButton/UndoButton.vue",
+      "upstream": "focus-visible:ring-zinc-400 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-zinc-950",
+      "ours": "focus-visible:ring-zinc-500 focus-visible:ring-offset-2 dark:focus-visible:ring-zinc-400 dark:focus-visible:ring-offset-zinc-950",
+      "contrast": {
+        "light": { "background": "white", "before": 2.63, "after": 4.83 },
+        "dark": { "background": "zinc-950", "before": 7.56, "after": 7.56 }
+      },
+      "nonText": true,
+      "reason": "这是键盘聚焦时唯一的指示（outline-none）。亮色下 zinc-400 对白色是 2.63:1，换成 zinc-500（4.83:1）；暗色保持 zinc-400（7.56:1）。",
+      "checkedAt": "2026-11-22"
+    }
+  ],
+  "save-button": [
+    {
+      "where": "保存按钮的键盘聚焦环（白色/zinc-950 页面底上的 ring-2）",
+      "file": "components/kokonut-vue/SaveButton/SaveButton.vue",
+      "upstream": "focus-visible:ring-zinc-400 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-zinc-950",
+      "ours": "focus-visible:ring-zinc-500 focus-visible:ring-offset-2 dark:focus-visible:ring-zinc-400 dark:focus-visible:ring-offset-zinc-950",
+      "contrast": {
+        "light": { "background": "white", "before": 2.63, "after": 4.83 },
+        "dark": { "background": "zinc-950", "before": 7.56, "after": 7.56 }
+      },
+      "nonText": true,
+      "reason": "这是键盘聚焦时唯一的指示（outline-none）。亮色下 zinc-400 对白色是 2.63:1，换成 zinc-500（4.83:1）；暗色保持 zinc-400（7.56:1）。",
+      "checkedAt": "2026-11-22"
+    },
+    {
+      "where": "集合选择面板里每一行的键盘聚焦指示（白色/zinc-950 面板底上）",
+      "file": "components/kokonut-vue/SaveButton/SavePicker.vue",
+      "upstream": "hover:bg-zinc-100 focus-visible:bg-zinc-100 dark:focus-visible:bg-zinc-900 dark:hover:bg-zinc-900",
+      "ours": "focus-visible:ring-2 focus-visible:ring-zinc-500 focus-visible:ring-inset dark:focus-visible:bg-zinc-900 dark:focus-visible:ring-zinc-400",
+      "contrast": {
+        "light": { "background": "white", "before": 1.1, "after": 4.83 },
+        "dark": { "background": "zinc-950", "before": 1.12, "after": 7.56 }
+      },
+      "nonText": true,
+      "reason": "行去掉了 outline，键盘聚焦只靠底色变成 zinc-100 / zinc-900，对面板底只有 1.10:1 / 1.12:1，加一圈内缩的 ring-2 作为聚焦指示：亮色 zinc-500（对白色 4.83:1，对聚焦底色 zinc-100 是 4.39:1），暗色 zinc-400（对 zinc-950 是 7.56:1，对聚焦底色 zinc-900 是 6.74:1）。",
+      "checkedAt": "2026-11-22"
+    }
+  ],
+  "morph-popover": [
+    {
+      "where": "收起状态触发按钮外壳上的键盘聚焦环（按钮自己被外壳裁剪，聚焦环画在外壳上；白色/zinc-950 页面底上）",
+      "file": "components/kokonut-vue/MorphPopover/MorphPopover.vue",
+      "upstream": "has-[:focus-visible]:ring-zinc-400 has-[:focus-visible]:ring-offset-2 dark:has-[:focus-visible]:ring-offset-zinc-950",
+      "ours": "has-[:focus-visible]:ring-zinc-500 has-[:focus-visible]:ring-offset-2 dark:has-[:focus-visible]:ring-zinc-400 dark:has-[:focus-visible]:ring-offset-zinc-950",
+      "contrast": {
+        "light": { "background": "white", "before": 2.63, "after": 4.83 },
+        "dark": { "background": "zinc-950", "before": 7.56, "after": 7.56 }
+      },
+      "nonText": true,
+      "reason": "这是键盘聚焦时唯一的指示（触发按钮 focus-visible:outline-none）。亮色下 zinc-400 对白色是 2.63:1，换成 zinc-500（4.83:1）；暗色保持 zinc-400（7.56:1）。",
+      "checkedAt": "2026-11-22"
+    }
+  ],
+  "pull-cord": [
+    {
+      "where": "拉绳珠子的键盘聚焦框（真正的 button 是 sr-only，这个框是唯一的聚焦指示；画在会随开关变色的卡片上：开是白、关是 zinc-950）",
+      "file": "components/kokonut-vue/PullCord/PullCord.vue",
+      "upstream": "class=\"fill-none stroke-zinc-400\"",
+      "ours": "class=\"fill-none stroke-zinc-500\"",
+      "contrast": {
+        "light": { "background": "white", "before": 2.63, "after": 4.83 },
+        "dark": { "background": "zinc-950", "before": 7.56, "after": 4.12 }
+      },
+      "nonText": true,
+      "reason": "聚焦框是键盘聚焦时唯一的指示。卡片开着（白底）时 zinc-400 只有 2.63:1，换成 zinc-500（4.83:1）；卡片关着（zinc-950 底）时 zinc-500 是 4.12:1，仍然高于 3:1，所以一个类同时适用两种状态（这里的“亮/暗”指卡片的开/关，不是页面主题）。",
+      "checkedAt": "2026-11-22"
+    }
+  ],
+  "gradient-button": [
+    {
+      "where": "emerald变体的键盘聚焦环（亮色白色页面底上；手柄 ghost 按钮去掉了轮廓，这是唯一的聚焦指示）",
+      "file": "components/kokonut-vue/GradientButton/defaults.ts",
+      "upstream": "focus-visible:ring-emerald-500/60",
+      "ours": "focus-visible:ring-emerald-600",
+      "contrast": {
+        "light": { "background": "white", "before": 1.76, "after": 3.67 },
+        "dark": { "background": "zinc-950", "before": 4.27, "after": 4.27 }
+      },
+      "nonText": true,
+      "reason": "按钮表面由渐变层绘制，聚焦环是键盘聚焦时唯一的指示。亮色下 emerald-500/60 对白色只有 1.76:1，光调透明度到 100% 也只有 2.46:1，所以换成 emerald-600（3.67:1）；暗色的环（4.27:1 对 zinc-950）已经够，不改。",
+      "checkedAt": "2026-11-22"
+    },
+    {
+      "where": "purple变体的键盘聚焦环（亮色白色页面底上；手柄 ghost 按钮去掉了轮廓，这是唯一的聚焦指示）",
+      "file": "components/kokonut-vue/GradientButton/defaults.ts",
+      "upstream": "focus-visible:ring-purple-500/60",
+      "ours": "focus-visible:ring-purple-500/80",
+      "contrast": {
+        "light": { "background": "white", "before": 2.32, "after": 3.12 },
+        "dark": { "background": "zinc-950", "before": 3.58, "after": 3.58 }
+      },
+      "nonText": true,
+      "reason": "按钮表面由渐变层绘制，聚焦环是键盘聚焦时唯一的指示。亮色下 purple-500/60 对白色只有 2.32:1，只要把透明度从 60% 提到 80% 就到 3.12:1，不用换色；暗色的环（3.58:1 对 zinc-950）已经够，不改。",
+      "checkedAt": "2026-11-22"
+    },
+    {
+      "where": "orange变体的键盘聚焦环（亮色白色页面底上；手柄 ghost 按钮去掉了轮廓，这是唯一的聚焦指示）",
+      "file": "components/kokonut-vue/GradientButton/defaults.ts",
+      "upstream": "focus-visible:ring-orange-500/60",
+      "ours": "focus-visible:ring-orange-600",
+      "contrast": {
+        "light": { "background": "white", "before": 1.94, "after": 3.59 },
+        "dark": { "background": "zinc-950", "before": 4.06, "after": 4.06 }
+      },
+      "nonText": true,
+      "reason": "按钮表面由渐变层绘制，聚焦环是键盘聚焦时唯一的指示。亮色下 orange-500/60 对白色只有 1.94:1，光调透明度到 100% 也只有 2.89:1，所以换成 orange-600（3.59:1）；暗色的环（4.06:1 对 zinc-950）已经够，不改。",
+      "checkedAt": "2026-11-22"
+    }
+  ],
+  "cart-button": [
+    {
+      "where": "收起状态的 Add 按钮（带 + 号）的键盘聚焦环，内缩（亮色在白色按钮上，暗色在 zinc-900 上）",
+      "file": "components/kokonut-vue/CartButton/AddToCartButton.vue",
+      "upstream": "focus-visible:ring-zinc-900/20 focus-visible:ring-inset dark:focus-visible:ring-white/25",
+      "ours": "focus-visible:ring-zinc-900/50 focus-visible:ring-inset dark:focus-visible:ring-white/40",
+      "contrast": {
+        "light": { "background": "white", "before": 1.53, "after": 3.38 },
+        "dark": { "background": "zinc-900", "before": 2.26, "after": 3.82 }
+      },
+      "nonText": true,
+      "reason": "这是键盘聚焦时唯一的指示（outline-none）。亮色 zinc-900/20 对白色 1.53:1，提到 /50 为 3.38:1（/45 只有 2.92:1，所以停在 /50；悬停底色 #fafafa 上 3.35:1）；暗色 white/25 对 zinc-900 是 2.26:1，提到 /40 为 3.82:1（悬停底色上 3.72:1）。",
+      "checkedAt": "2026-11-22"
+    },
+    {
+      "where": "展开状态下 − 和 + 步进按钮（只有图标）的暗色键盘聚焦环，内缩，画在 zinc-100 的药丸上（同一个字符串在文件里出现两次，一条覆盖）",
+      "file": "components/kokonut-vue/CartButton/AddToCartButton.vue",
+      "upstream": "dark:focus-visible:ring-black/30",
+      "ours": "dark:focus-visible:ring-black/50",
+      "contrast": {
+        "light": { "background": "zinc-900", "before": 5.24, "after": 5.24 },
+        "dark": { "background": "zinc-100", "before": 2.09, "after": 3.9 }
+      },
+      "nonText": true,
+      "reason": "这是键盘聚焦时唯一的指示（outline-none）。亮色的 white/50 对 zinc-900 药丸是 5.24:1，不动；暗色 black/30 对 zinc-100 只有 2.09:1，提到 /50 为 3.90:1（悬停 black/5 上 3.81:1）。",
+      "checkedAt": "2026-11-22"
+    }
+  ],
+  "hold-button": [
+    {
+      "where": "长按按钮的键盘聚焦环，颜色取自各变体的文字色（亮色白底、暗色 zinc-950 底上；红、绿、蓝、橙、灰五个变体，取最差的）",
+      "file": "components/kokonut-vue/HoldButton/index.ts",
+      "upstream": "focus-visible:ring-current/40 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-zinc-950",
+      "ours": "focus-visible:ring-current/70 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-current/50 dark:focus-visible:ring-offset-zinc-950",
+      "contrast": {
+        "light": { "background": "white", "before": 1.83, "after": 3.08 },
+        "dark": { "background": "zinc-950", "before": 2.47, "after": 3.25 }
+      },
+      "nonText": true,
+      "reason": "这是键盘聚焦时唯一的指示（outline-hidden）。数字取最差的变体：亮色是 emerald-700，/40 时 1.83:1，提到 /70 为 3.08:1（其余变体 3.25 到 4.36）；暗色是 red-300，/40 时 2.47:1，提到 /50 为 3.25:1（其余 3.40 到 3.94）。",
+      "checkedAt": "2026-11-22"
+    }
+  ],
+  "apple-activity-card": [
+    {
+      "where": "可聚焦的活动环 SVG 的聚焦环（无 offset），白色底",
+      "file": "components/kokonut-vue/AppleActivityCard/ActivityRing.vue",
+      "upstream": "focus-visible:ring-zinc-400",
+      "ours": "focus-visible:ring-zinc-500 dark:focus-visible:ring-zinc-400",
+      "contrast": {
+        "light": { "background": "white", "before": 2.63, "after": 4.83 },
+        "dark": { "background": "zinc-950", "before": 7.56, "after": 7.56 }
+      },
+      "nonText": true,
+      "reason": "键盘聚焦环是这些控件唯一的聚焦指示（outline 已去掉）。亮色下上游 zinc-400 在 white 上只有 2.63:1，低于 3:1；改成 zinc-500 后 4.83:1（zinc-400 之后的第一级就是 zinc-500，已达标，停在这一级）。暗色 zinc-400 在 zinc-950 上 7.56:1 本来就够，沿用项目已有的写法 zinc-500 加 dark:zinc-400，暗色不变。",
+      "checkedAt": "2026-11-22"
+    }
+  ],
+  "liquid-gauge": [
+    {
+      "where": "容量计 slider 的聚焦环（带 ring-offset-2），白色底",
+      "file": "components/kokonut-vue/LiquidGauge/LiquidGauge.vue",
+      "upstream": "focus-visible:ring-zinc-400",
+      "ours": "focus-visible:ring-zinc-500 dark:focus-visible:ring-zinc-400",
+      "contrast": {
+        "light": { "background": "white", "before": 2.63, "after": 4.83 },
+        "dark": { "background": "zinc-950", "before": 7.56, "after": 7.56 }
+      },
+      "nonText": true,
+      "reason": "键盘聚焦环是这些控件唯一的聚焦指示（outline 已去掉）。亮色下上游 zinc-400 在 white 上只有 2.63:1，低于 3:1；改成 zinc-500 后 4.83:1（zinc-400 之后的第一级就是 zinc-500，已达标，停在这一级）。暗色 zinc-400 在 zinc-950 上 7.56:1 本来就够，沿用项目已有的写法 zinc-500 加 dark:zinc-400，暗色不变。",
+      "checkedAt": "2026-11-22"
+    }
+  ],
+  "receipt-printer": [
+    {
+      "where": "“Print receipt”按钮的聚焦环（ring-offset-2），卡片底亮色 zinc-50 约 #fafafa",
+      "file": "components/kokonut-vue/ReceiptPrinter/ReceiptPrinter.vue",
+      "upstream": "focus-visible:ring-zinc-400",
+      "ours": "focus-visible:ring-zinc-500 dark:focus-visible:ring-zinc-400",
+      "contrast": {
+        "light": { "background": "white", "before": 2.63, "after": 4.83 },
+        "dark": { "background": "zinc-950", "before": 7.56, "after": 7.56 }
+      },
+      "nonText": true,
+      "reason": "键盘聚焦环是这些控件唯一的聚焦指示（outline 已去掉）。亮色下上游 zinc-400 在 white 上只有 2.63:1，低于 3:1；改成 zinc-500 后 4.83:1（zinc-400 之后的第一级就是 zinc-500，已达标，停在这一级）。暗色 zinc-400 在 zinc-950 上 7.56:1 本来就够，沿用项目已有的写法 zinc-500 加 dark:zinc-400，暗色不变。卡片底 #fafafa 上亮色前后为 2.52:1、4.63:1。",
+      "checkedAt": "2026-11-22"
+    }
+  ],
+  "card-flip": [
+    {
+      "where": "翻转卡片根元素的聚焦环（ring-offset-4 白色），白色底",
+      "file": "components/kokonut-vue/CardFlip/CardFlip.vue",
+      "upstream": "focus-visible:ring-2 focus-visible:ring-orange-500",
+      "ours": "focus-visible:ring-2 focus-visible:ring-orange-600",
+      "contrast": {
+        "light": { "background": "white", "before": 2.89, "after": 3.59 },
+        "dark": { "background": "zinc-950", "before": 6.88, "after": 5.54 }
+      },
+      "nonText": true,
+      "reason": "卡片的聚焦环是它唯一的聚焦指示（outline-hidden）。亮色 orange-500 在白色上 2.89:1，改 orange-600 后 3.59:1，停在第一级达标。暗色 orange-500 本来 6.88:1，没有给暗色单独的类，所以随之变成 orange-600 的 5.54:1，仍然达标。",
+      "checkedAt": "2026-11-22"
+    }
+  ],
+  "morphic-navbar": [
+    {
+      "where": "导航条链接和展开箭头的键盘聚焦环（FOCUS_RING 常量，亮色深底 zinc-900 / 暗色浅底 zinc-100）",
+      "file": "components/kokonut-vue/MorphicNavbar/MorphicNavbar.vue",
+      "upstream": "focus-visible:ring-orange-500 focus-visible:ring-inset'",
+      "ours": "focus-visible:ring-orange-500 focus-visible:ring-inset dark:focus-visible:ring-orange-600'",
+      "contrast": {
+        "light": { "background": "zinc-900", "before": 6.13, "after": 6.13 },
+        "dark": { "background": "zinc-100", "before": 2.63, "after": 3.26 }
+      },
+      "nonText": true,
+      "reason": "图形：链接和展开箭头 outline-none，聚焦时只有这圈内嵌环，WCAG 1.4.11 要 3:1。导航条底色亮色 zinc-900、暗色 zinc-100。亮色 orange-500 在 zinc-900 上 6.13 已达标，不改；暗色 orange-500 在 zinc-100 上只有 2.63，orange-600 是第一个达标的档（3.26）。",
+      "checkedAt": "2026-11-22"
+    },
+    {
+      "where": "导航条链接和展开箭头的键盘聚焦环（FOCUS_RING 常量，亮色深底 zinc-900 / 暗色浅底 zinc-100）",
+      "file": "components/kokonut-vue/MorphicNavbar/NavSegment.vue",
+      "upstream": "focus-visible:ring-orange-500 focus-visible:ring-inset'",
+      "ours": "focus-visible:ring-orange-500 focus-visible:ring-inset dark:focus-visible:ring-orange-600'",
+      "contrast": {
+        "light": { "background": "zinc-900", "before": 6.13, "after": 6.13 },
+        "dark": { "background": "zinc-100", "before": 2.63, "after": 3.26 }
+      },
+      "nonText": true,
+      "reason": "图形：链接和展开箭头 outline-none，聚焦时只有这圈内嵌环，WCAG 1.4.11 要 3:1。导航条底色亮色 zinc-900、暗色 zinc-100。亮色 orange-500 在 zinc-900 上 6.13 已达标，不改；暗色 orange-500 在 zinc-100 上只有 2.63，orange-600 是第一个达标的档（3.26）。",
+      "checkedAt": "2026-11-22"
+    }
+  ],
+  "smooth-drawer": [
+    {
+      "where": "抽屉顶部的拖动把手（小横条，aria-hidden；白底 / zinc-950）",
+      "file": "components/kokonut-vue/SmoothDrawer/SmoothDrawer.vue",
+      "upstream": "h-1 w-9 rounded-full bg-zinc-300 dark:bg-zinc-700",
+      "ours": "h-1 w-9 rounded-full bg-zinc-500",
+      "contrast": {
+        "light": { "background": "white", "before": 1.48, "after": 4.83 },
+        "dark": { "background": "zinc-950", "before": 1.9, "after": 4.12 }
+      },
+      "nonText": true,
+      "reason": "图形：把手是向下拖动抽屉的唯一视觉暗示，WCAG 1.4.11 要 3:1。亮色 zinc-300 在白底上 1.48，zinc-400 只有 2.63，改 zinc-500（4.83）；暗色 zinc-700 在 zinc-950 上 1.90，zinc-600 只有 2.57，改 zinc-500（4.12），亮暗共用一个类。",
+      "checkedAt": "2026-11-22"
+    },
+    {
+      "where": "Confirm 和 Order details 按钮的键盘聚焦环（两处同一个写法）",
+      "file": "components/kokonut-vue/SmoothDrawer/SmoothDrawer.vue",
+      "upstream": "focus-visible:ring-2 focus-visible:ring-zinc-400",
+      "ours": "focus-visible:ring-2 focus-visible:ring-zinc-500 dark:focus-visible:ring-zinc-400",
+      "contrast": {
+        "light": { "background": "white", "before": 2.63, "after": 4.83 },
+        "dark": { "background": "zinc-950", "before": 7.56, "after": 7.56 }
+      },
+      "nonText": true,
+      "reason": "图形：按钮 outline-none，聚焦时只有这圈环，WCAG 1.4.11 要 3:1。亮色 zinc-400 在白底上 2.63，zinc-500 是第一个达标的档（4.83）；暗色 zinc-400 在 zinc-950 上 7.56 已达标，不改（类里加 dark:focus-visible:ring-zinc-400 保持原值）。",
+      "checkedAt": "2026-11-22"
+    },
+    {
+      "where": "配送方式选项（sr-only 单选框所在的 label）的键盘聚焦环",
+      "file": "components/kokonut-vue/SmoothDrawer/SmoothDrawer.vue",
+      "upstream": "has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-zinc-400",
+      "ours": "has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-zinc-500 dark:has-[:focus-visible]:ring-zinc-400",
+      "contrast": {
+        "light": { "background": "white", "before": 2.63, "after": 4.83 },
+        "dark": { "background": "zinc-950", "before": 7.56, "after": 7.56 }
+      },
+      "nonText": true,
+      "reason": "图形：单选框被隐藏，聚焦时唯一的视觉指示是 label 上的这圈环，WCAG 1.4.11 要 3:1。亮色 zinc-400 在白底上 2.63，zinc-500 是第一个达标的档（4.83）；暗色 zinc-400 在 zinc-950 上 7.56 已达标，不改（类里加 dark:focus-visible:ring-zinc-400 保持原值）。",
       "checkedAt": "2026-11-22"
     }
   ]

@@ -41,7 +41,7 @@ function countFor(collection: SaveCollection, savedTo: string | null): number {
       <li v-for="collection in collections" :key="collection.id">
         <button
           :aria-current="collection.id === savedTo ? 'true' : 'false'"
-          class="flex h-11 w-full items-center gap-2.5 rounded-xl px-2 text-left text-sm outline-none transition-colors duration-150 hover:bg-zinc-100 focus-visible:bg-zinc-100 dark:focus-visible:bg-zinc-900 dark:hover:bg-zinc-900"
+          class="flex h-11 w-full items-center gap-2.5 rounded-xl px-2 text-left text-sm outline-none transition-colors duration-150 hover:bg-zinc-100 focus-visible:bg-zinc-100 focus-visible:ring-2 focus-visible:ring-zinc-500 focus-visible:ring-inset dark:focus-visible:bg-zinc-900 dark:focus-visible:ring-zinc-400 dark:hover:bg-zinc-900"
           type="button"
           @click="emit('move', collection.id)"
         >

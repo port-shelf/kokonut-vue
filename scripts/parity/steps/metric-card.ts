@@ -1,9 +1,16 @@
 import type { Locator } from 'playwright'
 import type { StepContext } from '../step.ts'
 import { advanceClock, defineStepOptions, defineSteps } from '../step.ts'
+import { LIGHT_FOCUS_RING_500 } from '../upstream-css.ts'
 
 // 卡片比默认的 400px 容器高，加高容器。
-export const options = defineStepOptions({ box: { height: 500 } })
+// upstreamCss 里的聚焦环、图形颜色：a11y-adjustments.json 里记录的非文字对比度调整套到上游上，比较只看有意改动以外的部分。
+export const options = defineStepOptions({
+  box: { height: 500 },
+  upstreamCss: `
+    ${LIGHT_FOCUS_RING_500}
+  `,
+})
 
 // 折线变形在 rAF 里跑（假时钟），数字滚动、药丸滑动、占比条是 CSS 过渡（真实时间）。
 // 每一步先推进假时钟让变形走完，再等真实时间让过渡播完，之后才是确定状态。

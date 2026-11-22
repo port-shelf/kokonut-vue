@@ -1,9 +1,16 @@
 import type { Locator } from 'playwright'
 import type { StepContext } from '../step.ts'
 import { advanceClock, defineStepOptions, defineSteps, finishAnimations } from '../step.ts'
+import { LIGHT_FOCUS_RING_500 } from '../upstream-css.ts'
 
 // 演示比默认的 400px 容器高，加高容器，整个演示都参与比较。
-export const options = defineStepOptions({ box: { height: 600 } })
+// upstreamCss 里的聚焦环、图形颜色：a11y-adjustments.json 里记录的非文字对比度调整套到上游上，比较只看有意改动以外的部分。
+export const options = defineStepOptions({
+  box: { height: 600 },
+  upstreamCss: `
+    ${LIGHT_FOCUS_RING_500}
+  `,
+})
 
 // 卡片是弹簧模拟（rAF，受假时钟控制）；详情是 motion 的布局动画和进出场动画。
 // 松手速度用事件的 timeStamp（真实时间），所以拖动后先真实等待超过 90ms 再松手，让速度读数为 0（两边一致）。

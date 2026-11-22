@@ -374,7 +374,7 @@ function handleKeyDown(event: KeyboardEvent): void {
       <canvas
         ref="canvas"
         :aria-label="`${label}${count ? `, ${count} stroke${count === 1 ? '' : 's'}` : ', empty'}`"
-        class="absolute inset-0 h-full w-full cursor-crosshair touch-none focus-visible:outline-2 focus-visible:outline-zinc-400 focus-visible:-outline-offset-2 dark:hue-rotate-180 dark:invert"
+        class="absolute inset-0 h-full w-full cursor-crosshair touch-none focus-visible:outline-2 focus-visible:outline-zinc-500 focus-visible:-outline-offset-2 dark:hue-rotate-180 dark:invert"
         role="img"
         tabindex="0"
         @lostpointercapture="handlePointerUp"
@@ -390,7 +390,7 @@ function handleKeyDown(event: KeyboardEvent): void {
       </p>
       <div class="flex shrink-0 gap-1">
         <button
-          class="rounded-md px-2.5 py-1 text-sm text-zinc-600 transition-colors duration-150 ease-out hover:bg-zinc-100 hover:text-zinc-900 focus-visible:outline-2 focus-visible:outline-zinc-400 disabled:pointer-events-none disabled:opacity-40 dark:text-zinc-400 dark:hover:bg-zinc-900 dark:hover:text-zinc-100"
+          class="rounded-md px-2.5 py-1 text-sm text-zinc-600 transition-colors duration-150 ease-out hover:bg-zinc-100 hover:text-zinc-900 focus-visible:outline-2 focus-visible:outline-zinc-500 disabled:pointer-events-none disabled:opacity-40 dark:text-zinc-400 dark:hover:bg-zinc-900 dark:hover:text-zinc-100"
           :disabled="!count || clearing"
           type="button"
           @click="undo"
@@ -398,7 +398,7 @@ function handleKeyDown(event: KeyboardEvent): void {
           Undo
         </button>
         <button
-          class="rounded-md px-2.5 py-1 text-sm text-zinc-600 transition-colors duration-150 ease-out hover:bg-zinc-100 hover:text-zinc-900 focus-visible:outline-2 focus-visible:outline-zinc-400 disabled:pointer-events-none disabled:opacity-40 dark:text-zinc-400 dark:hover:bg-zinc-900 dark:hover:text-zinc-100"
+          class="rounded-md px-2.5 py-1 text-sm text-zinc-600 transition-colors duration-150 ease-out hover:bg-zinc-100 hover:text-zinc-900 focus-visible:outline-2 focus-visible:outline-zinc-500 disabled:pointer-events-none disabled:opacity-40 dark:text-zinc-400 dark:hover:bg-zinc-900 dark:hover:text-zinc-100"
           :disabled="!count || clearing"
           type="button"
           @click="clear"

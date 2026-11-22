@@ -197,7 +197,7 @@ const initials = computed(() => props.host.name
         :key="d"
         :aria-pressed="d === minutes"
         :class="cn(
-          'relative z-10 h-8 flex-1 rounded-full font-medium text-xs tabular-nums outline-none transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-zinc-400',
+          'relative z-10 h-8 flex-1 rounded-full font-medium text-xs tabular-nums outline-none transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-zinc-500 dark:focus-visible:ring-zinc-400',
           d === minutes
             ? 'text-zinc-900 dark:text-zinc-50'
             : 'text-zinc-600 hover:text-zinc-800 dark:text-zinc-400 dark:hover:text-zinc-200',
@@ -257,7 +257,7 @@ const initials = computed(() => props.host.name
         <button
           v-if="start === null"
           :aria-label="`${day ? longDate(day.date) : 'Day'}: no time picked. Press Enter to place a ${lengthLabel(minutes)} meeting in the first free gap.`"
-          class="pointer-events-none absolute inset-0 rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+          class="pointer-events-none absolute inset-0 rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-sky-600 dark:focus-visible:ring-sky-400"
           type="button"
           @click="placeFirst"
         />
@@ -309,7 +309,7 @@ const initials = computed(() => props.host.name
             ref="meeting"
             :aria-label="`${longDate(day?.date ?? '')}, ${range(start, minutes)}. Arrow keys move it.`"
             :class="cn(
-              'flex h-full w-full items-start gap-1 overflow-hidden rounded-lg px-2 py-1 text-left font-medium text-[11px] tabular-nums leading-4 outline-none transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-sky-400 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-zinc-950',
+              'flex h-full w-full items-start gap-1 overflow-hidden rounded-lg px-2 py-1 text-left font-medium text-[11px] tabular-nums leading-4 outline-none transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-sky-600 dark:focus-visible:ring-sky-400 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-zinc-950',
               booked
                 ? 'bg-emerald-700 text-white dark:bg-emerald-500 dark:text-emerald-950'
                 : 'bg-sky-700 text-white shadow-[0_1px_2px_rgb(2_132_199/0.3)] dark:bg-sky-500 dark:text-sky-950',

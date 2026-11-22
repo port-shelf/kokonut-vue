@@ -223,7 +223,7 @@ function onKeydown(event: KeyboardEvent): void {
       'relative rounded-[3px] [-webkit-box-decoration-break:clone] [box-decoration-break:clone]',
       revealed
         ? 'outline-none'
-        : 'cursor-pointer bg-zinc-900/[0.06] outline-none transition-colors duration-150 hover:bg-zinc-900/10 focus-visible:ring-2 focus-visible:ring-zinc-400 dark:bg-white/[0.08] dark:hover:bg-white/12',
+        : 'cursor-pointer bg-zinc-900/[0.06] outline-none transition-colors duration-150 hover:bg-zinc-900/10 focus-visible:ring-2 focus-visible:ring-zinc-500 dark:bg-white/[0.08] dark:hover:bg-white/12 dark:focus-visible:ring-zinc-400',
       props.class,
     )"
     :role="revealed ? undefined : 'button'"

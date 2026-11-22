@@ -1,4 +1,12 @@
-import { defineSteps } from '../step.ts'
+import { defineStepOptions, defineSteps } from '../step.ts'
+import { LIGHT_FOCUS_RING_500 } from '../upstream-css.ts'
+
+// upstreamCss 里的聚焦环、图形颜色：a11y-adjustments.json 里记录的非文字对比度调整套到上游上，比较只看有意改动以外的部分。
+export const options = defineStepOptions({
+  upstreamCss: `
+    ${LIGHT_FOCUS_RING_500}
+  `,
+})
 
 // 演示里有三个按钮：默认、compact（初始已订阅）、icon。物理模拟走 rAF，受假时钟控制。
 // 鼠标移入会轻推铃铛（只对鼠标），摆动中途的帧用 info，静止后用 strict。

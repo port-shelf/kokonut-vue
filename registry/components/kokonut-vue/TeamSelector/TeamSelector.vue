@@ -315,7 +315,7 @@ function formatPrice(amount: number): string {
             :aria-valuenow="count"
             :aria-valuetext="`${count} ${unit}`"
             :class="cn(
-              'flex min-w-20 touch-pan-y select-none flex-col items-center rounded-xl px-2 py-1 outline-hidden transition-colors duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:bg-zinc-50 focus-visible:ring-2 focus-visible:ring-zinc-400/40 dark:focus-visible:ring-zinc-500/40 dark:hover:bg-zinc-800/60 [@media(pointer:fine)]:cursor-ew-resize',
+              'flex min-w-20 touch-pan-y select-none flex-col items-center rounded-xl px-2 py-1 outline-hidden transition-colors duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:bg-zinc-50 focus-visible:ring-2 focus-visible:ring-zinc-500 dark:hover:bg-zinc-800/60 [@media(pointer:fine)]:cursor-ew-resize',
               isScrubbing && 'bg-zinc-100 dark:bg-zinc-800',
             )"
             role="spinbutton"

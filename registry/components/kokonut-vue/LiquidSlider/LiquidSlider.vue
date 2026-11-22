@@ -468,7 +468,7 @@ const ticks = [0, 0.25, 0.5, 0.75, 1]
     :aria-valuenow="value"
     :aria-valuetext="`${formatValue(value)} ${unit}`.trim()"
     :class="cn(
-      'relative select-none overflow-hidden rounded-3xl border border-zinc-200 bg-white text-zinc-900 outline-none focus-visible:outline-2 focus-visible:outline-zinc-400 focus-visible:outline-offset-2 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100',
+      'relative select-none overflow-hidden rounded-3xl border border-zinc-200 bg-white text-zinc-900 outline-none focus-visible:outline-2 focus-visible:outline-zinc-500 focus-visible:outline-offset-2 dark:focus-visible:outline-zinc-400 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100',
       props.class,
     )"
     role="slider"

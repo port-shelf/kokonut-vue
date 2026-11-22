@@ -302,7 +302,7 @@ const change = computed(() => current.value?.change ?? 0)
       :aria-valuenow="selected + 1"
       :aria-valuetext="current ? `${current.name}, ${money.format(current.amount)}` : ''"
       :class="cn(
-        'relative mx-auto mt-3 aspect-square w-full max-w-[240px] touch-none select-none rounded-full outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-offset-4 dark:focus-visible:ring-offset-zinc-950',
+        'relative mx-auto mt-3 aspect-square w-full max-w-[240px] touch-none select-none rounded-full outline-none focus-visible:ring-2 focus-visible:ring-zinc-500 dark:focus-visible:ring-zinc-400 focus-visible:ring-offset-4 dark:focus-visible:ring-offset-zinc-950',
         dragging ? 'cursor-grabbing' : 'cursor-grab',
       )"
       role="slider"
@@ -376,7 +376,7 @@ const change = computed(() => current.value?.change ?? 0)
         <button
           :aria-pressed="i === selected"
           :class="cn(
-            'flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left text-xs outline-none transition-colors duration-150 ease-out focus-visible:ring-2 focus-visible:ring-zinc-400',
+            'flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left text-xs outline-none transition-colors duration-150 ease-out focus-visible:ring-2 focus-visible:ring-zinc-500 dark:focus-visible:ring-zinc-400',
             i === selected
               ? 'bg-zinc-100 dark:bg-zinc-900'
               : 'text-zinc-500 hover:bg-zinc-50 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-900/60 dark:hover:text-zinc-100',

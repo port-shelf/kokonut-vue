@@ -1,10 +1,15 @@
 import type { Locator } from 'playwright'
 import type { StepContext } from '../step.ts'
 import { advanceClock, defineStepOptions, defineSteps } from '../step.ts'
+import { LIGHT_FOCUS_RING_500 } from '../upstream-css.ts'
 
 // 进入视口时自动从平面升起并转过来（rAF 弹簧），起点取决于各自页面的加载时间。
 // 画布一量过尺寸就会被写上 width 属性（水合之前没有），以这一刻作为共同起点；用 count 不等待。
+// upstreamCss 里的聚焦环、图形颜色：a11y-adjustments.json 里记录的非文字对比度调整套到上游上，比较只看有意改动以外的部分。
 export const options = defineStepOptions({
+  upstreamCss: `
+    ${LIGHT_FOCUS_RING_500}
+  `,
   syncStart: {
     ready: async ({ root }) => (await root.locator('canvas[width]').count()) > 0,
   },

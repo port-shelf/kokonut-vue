@@ -1,11 +1,17 @@
 import type { Locator, Page } from 'playwright'
 import type { StepContext } from '../step.ts'
 import { advanceClock, defineStepOptions, defineSteps } from '../step.ts'
+import { LIGHT_FOCUS_RING_500, lightRing500 } from '../upstream-css.ts'
 
 // 唱片自动播放：先是 rAF 驱动的加速，转满后交给 WAAPI 匀速转动（截图时无限动画被取消，回到最后一次写入的角度），
 // 所以两边的起点要对齐。标志性状态：电平条被第一帧 rAF 改写过（服务端渲染的是 scaleY(0.14)，改写后是 scaleY(0.140)…）。
 // 只用 locator.count()，不会等待元素出现。
+// upstreamCss 里的聚焦环、图形颜色：a11y-adjustments.json 里记录的非文字对比度调整套到上游上，比较只看有意改动以外的部分。
 export const options = defineStepOptions({
+  upstreamCss: `
+    ${LIGHT_FOCUS_RING_500}
+    ${lightRing500('ring-zinc-400')}
+  `,
   syncStart: {
     ready: ({ root }) => root.locator('span.origin-bottom:not([style*="scaleY(0.14)"])').count().then(count => count > 0),
   },

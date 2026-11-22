@@ -32,7 +32,7 @@ const base
     v-else-if="seat.isOpen"
     :class="cn(
       base,
-      'bg-white font-medium text-[11px] text-zinc-500 tabular-nums outline-dashed outline-1 outline-zinc-300 -outline-offset-3 dark:bg-zinc-900 dark:text-zinc-400dark:outline-zinc-700',
+      'bg-white font-medium text-[11px] text-zinc-500 tabular-nums outline-dashed outline-1 outline-zinc-300 -outline-offset-3 dark:bg-zinc-900 dark:text-zinc-400 dark:outline-zinc-700',
     )"
   >{{ index + 1 }}</span>
   <span

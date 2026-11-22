@@ -196,7 +196,7 @@ function confirm(): void {
       <button
         ref="map"
         :aria-label="mapLabel"
-        class="relative block h-72 w-full cursor-grab touch-none select-none overflow-hidden rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 active:cursor-grabbing"
+        class="relative block h-72 w-full cursor-grab touch-none select-none overflow-hidden rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-zinc-500 dark:focus-visible:ring-zinc-400 active:cursor-grabbing"
         type="button"
         @keydown="onKey"
         @pointercancel="onUp"
@@ -234,7 +234,7 @@ function confirm(): void {
             :r="22"
           />
           <circle
-            class="fill-sky-500 stroke-white dark:stroke-zinc-900"
+            class="fill-sky-600 stroke-white dark:fill-sky-500 dark:stroke-zinc-900"
             :cx="YOU[0]"
             :cy="YOU[1]"
             :r="7"
@@ -245,7 +245,7 @@ function confirm(): void {
       </button>
       <button
         aria-label="Back to my location"
-        class="absolute right-3 bottom-3 flex size-9 items-center justify-center rounded-full bg-white text-zinc-700 shadow-[0_1px_3px_rgb(0_0_0/0.15),0_0_0_1px_rgb(0_0_0/0.04)] outline-none transition-colors duration-150 hover:text-zinc-950 focus-visible:ring-2 focus-visible:ring-zinc-400 dark:bg-zinc-800 dark:text-zinc-200 dark:hover:text-white"
+        class="absolute right-3 bottom-3 flex size-9 items-center justify-center rounded-full bg-white text-zinc-700 shadow-[0_1px_3px_rgb(0_0_0/0.15),0_0_0_1px_rgb(0_0_0/0.04)] outline-none transition-colors duration-150 hover:text-zinc-950 focus-visible:ring-2 focus-visible:ring-zinc-500 dark:focus-visible:ring-zinc-400 dark:bg-zinc-800 dark:text-zinc-200 dark:hover:text-white"
         type="button"
         @click="settle(YOU[0], YOU[1])"
       >
@@ -264,7 +264,7 @@ function confirm(): void {
     <div class="p-1">
       <button
         :class="cn(
-          'flex h-11 w-full items-center justify-center gap-2 rounded-xl font-medium text-sm outline-none transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-offset-2 disabled:opacity-40 dark:focus-visible:ring-offset-zinc-950',
+          'flex h-11 w-full items-center justify-center gap-2 rounded-xl font-medium text-sm outline-none transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-zinc-500 dark:focus-visible:ring-zinc-400 focus-visible:ring-offset-2 disabled:opacity-40 dark:focus-visible:ring-offset-zinc-950',
           confirmed
             ? 'bg-emerald-700 text-white dark:bg-emerald-500 dark:text-emerald-950'
             : 'bg-zinc-900 text-white hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-white',

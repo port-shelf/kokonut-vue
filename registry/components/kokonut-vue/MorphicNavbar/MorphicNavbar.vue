@@ -54,7 +54,7 @@ const COMPACT_AFTER = 80
 const SPRING = { type: 'spring', bounce: 0.15, visualDuration: 0.32 } as const
 
 const SURFACE = 'bg-zinc-900 dark:bg-zinc-100'
-const FOCUS_RING = 'outline-none focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-inset'
+const FOCUS_RING = 'outline-none focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-inset dark:focus-visible:ring-orange-600'
 
 /** Where each key sends keyboard focus, from index `i` of `n` links. */
 const KEY_MOVES: Record<string, (i: number, n: number) => number> = {

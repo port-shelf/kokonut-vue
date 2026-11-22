@@ -128,7 +128,7 @@ export function rowTone(error: boolean, focused: boolean): string {
     return 'border-red-400 dark:border-red-500/70'
   }
   return focused
-    ? 'border-zinc-400 ring-4 ring-zinc-900/5 dark:border-zinc-600 dark:ring-white/5'
+    ? 'border-zinc-500 ring-4 ring-zinc-900/5 dark:border-zinc-500 dark:ring-white/5'
     : 'border-zinc-200 dark:border-zinc-800'
 }
 

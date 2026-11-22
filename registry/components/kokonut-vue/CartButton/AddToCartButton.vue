@@ -238,7 +238,7 @@ const fade = computed(() => reduceMotion.value
         <motion.button
           :animate="{ opacity: 1, x: 0 }"
           :aria-label="value === 1 ? `Remove ${name}` : `One less ${name}`"
-          class="absolute inset-y-0 left-0 flex w-9 items-center justify-center rounded-full outline-none transition-colors duration-150 hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-white/50 focus-visible:ring-inset active:bg-white/20 dark:active:bg-black/10 dark:focus-visible:ring-black/30 dark:hover:bg-black/5"
+          class="absolute inset-y-0 left-0 flex w-9 items-center justify-center rounded-full outline-none transition-colors duration-150 hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-white/50 focus-visible:ring-inset active:bg-white/20 dark:active:bg-black/10 dark:focus-visible:ring-black/50 dark:hover:bg-black/5"
           :initial="{ opacity: 0, x: 16 }"
           :transition="fade"
           type="button"
@@ -275,7 +275,7 @@ const fade = computed(() => reduceMotion.value
           :aria-disabled="atMax"
           :aria-label="`One more ${name}`"
           :class="cn(
-            'absolute inset-y-0 right-0 flex w-9 items-center justify-center rounded-full outline-none transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-white/50 focus-visible:ring-inset dark:focus-visible:ring-black/30',
+            'absolute inset-y-0 right-0 flex w-9 items-center justify-center rounded-full outline-none transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-white/50 focus-visible:ring-inset dark:focus-visible:ring-black/50',
             atMax
               ? 'text-white/40 dark:text-zinc-900/35'
               : 'hover:bg-white/10 active:bg-white/20 dark:active:bg-black/10 dark:hover:bg-black/5',
@@ -294,7 +294,7 @@ const fade = computed(() => reduceMotion.value
         v-else
         ref="add"
         :aria-label="`${label} ${name} to cart`"
-        class="absolute inset-0 flex items-center justify-end rounded-full outline-none focus-visible:ring-2 focus-visible:ring-zinc-900/20 focus-visible:ring-inset dark:focus-visible:ring-white/25"
+        class="absolute inset-0 flex items-center justify-end rounded-full outline-none focus-visible:ring-2 focus-visible:ring-zinc-900/50 focus-visible:ring-inset dark:focus-visible:ring-white/40"
         type="button"
         @click="add"
       >
