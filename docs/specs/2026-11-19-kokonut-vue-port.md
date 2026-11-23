@@ -229,7 +229,7 @@ project: kokonut-vue
 - [x] T11 批量移植 texts（10 个）
 - [x] T12 批量移植 cards（17 个）
 - [x] T13 批量移植 inputs（16 个）
-- [ ] T14 批量移植 navigation（10 个）、feedback（5 个）、media（5 个）
+- [x] T14 批量移植 navigation（10 个）、feedback（5 个）、media（5 个）
 - [ ] T15 批量移植 backgrounds（10 个）
 - [ ] T16 批量移植 ai（27 个）
 - [ ] T17 zh、ja、ko 的组件文案翻译和校对（FR-7）；完成后把 `pnpm check` 里 `i18n:check` 的 `--allow-missing-content` 去掉
@@ -307,3 +307,4 @@ project: kokonut-vue
 - 2026-11-22 补查前几类（buttons、texts、cards、inputs，以及试点时的 morphic-navbar、smooth-drawer）的非文字对比度：四组只读审查、统一口径后修改，新增 71 条 `nonText` 记录。大多是聚焦环（亮色 zinc-400 在白底上 2.63 → zinc-500），其余是只有图标的提示、拖动把手、指示标记、seat-map 空座位的边界和 tip-selector 被遮罩裁掉的聚焦环。用户决定：uptime-card 的状态色条和输入框静止边框不改，seat-map 空座位加描边。顺带修了 team-selector SeatAvatar 里此前文字对比度调整时粘连的两个 class（`dark:text-zinc-400dark:outline-zinc-700`，暗色文字色和描边都没生效）。新增 `pnpm contrast` 统一计算对比度。
 - 2026-11-22 移植 promise-toast 时发现：motion-v 给每个 motion 元素挂焦点监听，Chrome 因此把动画用的 SVG 元素当成 Tab 停靠点。已移植的组件里 avatar-picker（6 处）、location-picker（2）、save-button、undo-button 的 Tab 会多停在 SVG 上；给所有 motion SVG 元素（10 个组件）加了 `tabindex="-1"`，Tab 顺序和上游逐一核对一致。规则写进 porting.md，键盘步骤以后要断言 `document.activeElement`。
 - 2026-11-22 反馈类 5 个组件完成（promise-toast、inline-alert、save-status、empty-state、helpful-rating）。和上游的明显差别都来自对比度修正：empty-state 行里方块的渐变、helpful-rating 选中胶囊的颜色各深一级（白色图标或首字母要过 3:1 / 4.5:1）。已知残差：inline-alert 的文字插值节点数不同（1/64px）、save-status 的 CloudOff 图标版本、empty-state 导入进度条在假时钟下停在 0（真实时间正常）。
+- 2026-11-23 媒体类 5 个组件完成（clip-trimmer、synced-transcript、focal-point-picker、photo-straighten、contact-sheet；audio-player-card 是 Pro 预览，没有源码，不在范围内）。T14 完成。和上游的明显差别都来自对比度修正：画在照片上的控件图形（focal-point-picker 的准星、contact-sheet 的红圈和叉）加了半透明或纯黑描边，按截图里取样的照片像素算，保证对任何照片都过 3:1；photo-straighten 的 “Level” 徽章、contact-sheet 的 “Sent to edit” 底色各深一级；photo-straighten 的刻度尺滑块原来的聚焦环被 `mask-image` 裁掉看不见，改到外层。已知残差：clip-trimmer、focal-point-picker 页脚文字插值节点数不同（1/64px，focal-point-picker 已用拆节点实验确认）；photo-straighten 在 ±45° 时旋转照片的边缘 0.01–0.04%（Chrome 光栅化方式不同，两边都加 `will-change: transform` 后为 0.00%）。

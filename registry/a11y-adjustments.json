@@ -3283,5 +3283,305 @@
       "reason": "文字（14–16px，要 4.5:1）：占位文字是文本框里唯一的提示，axe 不检查 ::placeholder，手算。亮色 zinc-400 在 zinc-100 上只有 2.39:1；zinc-500 也只有 4.39:1，不够，所以用 zinc-600（7.02:1）。暗色 zinc-500 在 zinc-900 上 3.67:1，改成 zinc-400（6.74:1）。",
       "checkedAt": "2026-11-22"
     }
+  ],
+  "clip-trimmer": [
+    {
+      "where": "刻度尺上的秒数标签（0s、5s、10s，10px，aria-hidden，axe 扫描看不到；吸附时的 orange-700 / orange-400 已达标，不改）",
+      "file": "components/kokonut-vue/ClipTrimmer/ClipTrimmer.vue",
+      "upstream": "text-zinc-400 dark:text-zinc-500",
+      "ours": "text-zinc-500 dark:text-zinc-400",
+      "contrast": {
+        "light": { "background": "white", "before": 2.63, "after": 4.83 },
+        "dark": { "background": "zinc-950", "before": 4.12, "after": 7.56 }
+      },
+      "reason": "10px 小字要 4.5:1：亮色 zinc-400 在白底上 2.63 改 zinc-500（4.83）；暗色 zinc-500 在 zinc-950 上 4.12 改 zinc-400（7.56）。",
+      "checkedAt": "2026-11-22"
+    },
+    {
+      "where": "刻度尺上每一秒的刻度线（1px 宽，aria-hidden，白 / zinc-950 底）",
+      "file": "components/kokonut-vue/ClipTrimmer/ClipTrimmer.vue",
+      "upstream": "bg-zinc-300 dark:bg-zinc-700",
+      "ours": ": 'bg-zinc-500',",
+      "contrast": {
+        "light": { "background": "white", "before": 1.48, "after": 4.83 },
+        "dark": { "background": "zinc-950", "before": 1.9, "after": 4.12 }
+      },
+      "nonText": true,
+      "reason": "图形：整秒的刻度线是刻度尺上的标记，只有每 5 秒有文字标签，其余的秒只有这条线（和 scroll-index 的刻度同一条规则，WCAG 1.4.11 要 3:1）。亮色 zinc-300 在白底上 1.48，zinc-400 只有 2.63，改 zinc-500（4.83）；暗色 zinc-700 在 zinc-950 上 1.90，zinc-600 只有 2.57，改 zinc-500（4.12），亮暗用同一个类。手柄吸附到的那一条是 orange-600（白底 3.59、zinc-950 上 5.54），本来就够，不改。",
+      "checkedAt": "2026-11-22"
+    },
+    {
+      "where": "左右两个裁剪手柄获得键盘聚焦时的 2px 焦点环（白底，offset 2）",
+      "file": "components/kokonut-vue/ClipTrimmer/ClipTrimmer.vue",
+      "upstream": "focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-zinc-950",
+      "ours": "focus-visible:ring-2 focus-visible:ring-zinc-500 focus-visible:ring-offset-2 dark:focus-visible:ring-zinc-400 dark:focus-visible:ring-offset-zinc-950",
+      "contrast": {
+        "light": { "background": "white", "before": 2.63, "after": 4.83 },
+        "dark": { "background": "zinc-950", "before": 7.56, "after": 7.56 }
+      },
+      "nonText": true,
+      "reason": "图形：手柄 outline-none，键盘聚焦时唯一的指示就是这圈环（手柄本身的橙色在聚焦前后不变）。上游 zinc-400 在白底上 2.63:1，低于 3:1；改成 zinc-500（4.83）。暗色 zinc-400 在 zinc-950 上 7.56，不变，沿用项目的写法加 dark:。",
+      "checkedAt": "2026-11-22"
+    },
+    {
+      "where": "底部 Reset 按钮获得键盘聚焦时的 2px 焦点环（白底）",
+      "file": "components/kokonut-vue/ClipTrimmer/ClipTrimmer.vue",
+      "upstream": "focus-visible:ring-2 focus-visible:ring-zinc-400 disabled:pointer-events-none",
+      "ours": "focus-visible:ring-2 focus-visible:ring-zinc-500 disabled:pointer-events-none",
+      "contrast": {
+        "light": { "background": "white", "before": 2.63, "after": 4.83 },
+        "dark": { "background": "zinc-950", "before": 7.56, "after": 7.56 }
+      },
+      "nonText": true,
+      "reason": "图形：按钮 outline-none，聚焦时只有这圈环（聚焦不改变文字颜色，悬停才改）。上游 zinc-400 在白底上 2.63:1；改成 zinc-500（4.83）。暗色 zinc-400 在 zinc-950 上 7.56，不变（加 dark:focus-visible:ring-zinc-400 保持原值）。按钮文字 zinc-500 / zinc-400 在白 / zinc-950 上 4.83 / 7.56，悬停 zinc-900 在 zinc-100、zinc-100 在 zinc-900 上也都够，不改。",
+      "checkedAt": "2026-11-22"
+    }
+  ],
+  "synced-transcript": [
+    {
+      "kind": "aria",
+      "where": "播放速度按钮的可访问名称（可见文字是 1× / 1.5× / 2×）",
+      "file": "components/kokonut-vue/SyncedTranscript/SyncedTranscript.vue",
+      "upstream": "aria-label={`Playback speed ${rate}x`}",
+      "ours": ":aria-label=\"`Playback speed ${rate}×`\"",
+      "rule": "label-content-name-mismatch",
+      "reason": "按钮上可见的文字是 “1×”（乘号 ×，U+00D7），名称里写的是字母 x，可见文字不是名称的一部分（WCAG 2.5.3）。名称改成用同一个乘号，读出来和屏幕上一致，其余不变。",
+      "checkedAt": "2026-11-22"
+    },
+    {
+      "where": "还没读到的词（未读词，15px 正文，白 / zinc-950 底）；已读词 zinc-900 / zinc-100 对激活词的高亮底 zinc-100 / zinc-800/80 是 16.11 / 14.59，不改",
+      "file": "components/kokonut-vue/SyncedTranscript/Paragraph.vue",
+      "upstream": "text-zinc-400 dark:text-zinc-500",
+      "ours": "text-zinc-500 dark:text-zinc-400",
+      "contrast": {
+        "light": { "background": "white", "before": 2.63, "after": 4.83 },
+        "dark": { "background": "zinc-950", "before": 4.12, "after": 7.56 }
+      },
+      "reason": "亮色 zinc-400 在白底上 2.63:1，暗色 zinc-500 在 zinc-950 上 4.12:1，都低于 4.5:1；改成 zinc-500（4.83）和 zinc-400（7.56）。未读词不会落在高亮底上（高亮只跟着已读的激活词）；和已读词（亮 17.73、暗 18.07）仍然分得开。",
+      "checkedAt": "2026-11-22"
+    },
+    {
+      "where": "每段说话人旁的时间戳按钮（0:00 之类，12px，静止；悬停变 zinc-900 / zinc-100 没有底色，白 / zinc-950 上 17.73 / 18.07，不改）",
+      "file": "components/kokonut-vue/SyncedTranscript/SyncedTranscript.vue",
+      "upstream": "text-zinc-400 tabular-nums outline-none transition-colors duration-150 ease-out hover:text-zinc-900 focus-visible:ring-2 focus-visible:ring-zinc-400 dark:text-zinc-500 dark:hover:text-zinc-100",
+      "ours": "text-zinc-500 tabular-nums outline-none transition-colors duration-150 ease-out hover:text-zinc-900 focus-visible:ring-2 focus-visible:ring-zinc-500 dark:text-zinc-400 dark:hover:text-zinc-100 dark:focus-visible:ring-zinc-400",
+      "contrast": {
+        "light": { "background": "white", "before": 2.63, "after": 4.83 },
+        "dark": { "background": "zinc-950", "before": 4.12, "after": 7.56 }
+      },
+      "reason": "12px 小字：亮色 zinc-400 在白底 2.63:1、暗色 zinc-500 在 zinc-950 上 4.12:1，改成 zinc-500（4.83）和 zinc-400（7.56）。聚焦环的颜色见下一条。",
+      "checkedAt": "2026-11-22"
+    },
+    {
+      "where": "速度按钮、转写区、时间戳按钮、整段文字按钮、播放按钮、进度条（slider）的键盘聚焦环，贴着白 / zinc-950 的卡片底（播放按钮的环带 2px 偏移，环外是卡片底）",
+      "file": "components/kokonut-vue/SyncedTranscript/SyncedTranscript.vue",
+      "upstream": "focus-visible:ring-2 focus-visible:ring-zinc-400",
+      "ours": "focus-visible:ring-2 focus-visible:ring-zinc-500",
+      "contrast": {
+        "light": { "background": "white", "before": 2.63, "after": 4.83 },
+        "dark": { "background": "zinc-950", "before": 7.56, "after": 7.56 }
+      },
+      "nonText": true,
+      "reason": "图形：这些元素都是 outline-none，键盘聚焦时唯一的指示就是这圈环（WCAG 1.4.11，3:1）。亮色 zinc-400 在白底上 2.63:1，改成 zinc-500（4.83）；暗色 zinc-400 在 zinc-950 上 7.56，不变（加 dark:focus-visible:ring-zinc-400 保持原值）。转写区的环是 ring-inset，上下两端被 mask-image 的 24px 渐变遮掉，左右两侧可见；这个元素本来不在 Tab 顺序里（里面有可聚焦的子元素），不另外改结构。",
+      "checkedAt": "2026-11-22"
+    },
+    {
+      "where": "“Back to now” 按钮（白 / zinc-100 填充）的键盘聚焦环；环一侧贴着填充，另一侧贴着转写区的白 / zinc-950 底",
+      "file": "components/kokonut-vue/SyncedTranscript/SyncedTranscript.vue",
+      "upstream": "focus-visible:ring-2 focus-visible:ring-zinc-400 dark:bg-zinc-100 dark:text-zinc-900",
+      "ours": "focus-visible:ring-2 focus-visible:ring-zinc-500 dark:bg-zinc-100 dark:text-zinc-900",
+      "contrast": {
+        "light": { "background": "white", "before": 2.63, "after": 4.83 },
+        "dark": { "background": "zinc-100", "before": 2.39, "after": 4.39 }
+      },
+      "nonText": true,
+      "reason": "图形：按钮 outline-none，聚焦时只有这圈环。亮色 zinc-400 在白底 2.63:1，改 zinc-500（白底 4.83，贴着 zinc-900 填充 3.67）。暗色按钮填充是 zinc-100，环紧贴填充：zinc-400 对 zinc-100 只有 2.39:1（对 zinc-950 底 7.56），所以暗色也用 zinc-500：对填充 4.39、对 zinc-950 底 4.12，两侧都够，去掉暗色的 zinc-400 写法。按钮文字（白对 zinc-900 17.73、zinc-900 对 zinc-100 16.11）不改。",
+      "checkedAt": "2026-11-22"
+    }
+  ],
+  "focal-point-picker": [
+    {
+      "where": "三个裁剪预览按钮（Avatar / Banner / Story）获得键盘聚焦时的 2px 外环（白底，offset 2）",
+      "file": "components/kokonut-vue/FocalPointPicker/FocalPointPicker.vue",
+      "upstream": "group-focus-visible:ring-2 group-focus-visible:ring-zinc-400",
+      "ours": "group-focus-visible:ring-2 group-focus-visible:ring-zinc-500",
+      "contrast": {
+        "light": { "background": "white", "before": 2.63, "after": 4.83 },
+        "dark": { "background": "zinc-950", "before": 7.56, "after": 7.56 }
+      },
+      "nonText": true,
+      "reason": "图形：按钮 outline-none，键盘聚焦时的指示是预览框外的这圈环（聚焦同时选中，但亮色里 group-focus-visible 的 zinc-400 压过选中的 zinc-900，实测上游线上页面 Tab 到预览框时环就是 zinc-400，像素 159,159,169）。亮色 zinc-400 在白底上 2.63:1，改 zinc-500（4.83）。暗色实测环是选中的 dark:ring-zinc-100（244,244,245，对 zinc-950 是 18.07），这个 class 压过聚焦的颜色，所以暗色不变、不加 dark: 写法（加了反而会盖掉更亮的 zinc-100）。悬停或选中的 zinc-900 / zinc-100 环对白 / zinc-950 是 17.73 / 18.07，不改；裁剪标签 zinc-500 / zinc-400 是 4.83 / 7.56、页脚文字同，坐标 zinc-900 / zinc-100 也都够，不改。",
+      "checkedAt": "2026-11-22"
+    },
+    {
+      "where": "十字准星四条 1px 白色臂线（拖动把手，叠在照片上；只有 drop-shadow 0 0 1px 黑 70% 的光晕）",
+      "file": "components/kokonut-vue/FocalPointPicker/FocalPointPicker.vue",
+      "upstream": "bg-white",
+      "ours": "bg-white shadow-[0_0_0_1px_rgb(0_0_0/0.5)]",
+      "contrast": {
+        "light": { "background": "照片（实测默认位置 1.75）；加黑 50% 描边后对任意照片 ≥ 3.98", "before": 1.75, "after": 3.98 },
+        "dark": { "background": "照片（同亮色，照片不随主题变）", "before": 1.75, "after": 3.98 }
+      },
+      "nonText": true,
+      "reason": "图形：准星是拖动把手，你靠它认出焦点在哪。对比度取决于照片：在截图里取默认位置（68%，38%）周围 41×41 像素（去掉臂线两侧 4px），照片亮度中位数 0.549（日落天空），白线对照片只有 1.75:1，亮度最大处 1.53:1，drop-shadow 光晕只有 1px 模糊，保证不了。给每条臂线加 1px 的黑 50% 描边（box-shadow 0 0 0 1px），白线的两侧紧贴 rgb(0 0 0 / 0.5) 叠在照片上的颜色：照片是纯白时最差，白对它 3.98:1（pnpm contrast white black/50 white），其余都更高；颜色本身没改，原有的 drop-shadow 保留。",
+      "checkedAt": "2026-11-22"
+    },
+    {
+      "where": "准星中心的 6px 圆点（orange-600 填充 + 1px 白环，叠在照片上）",
+      "file": "components/kokonut-vue/FocalPointPicker/FocalPointPicker.vue",
+      "upstream": "bg-orange-600 ring-1 ring-white",
+      "ours": "bg-orange-600 shadow-[0_0_0_3px_rgb(0_0_0/0.5)] ring-1 ring-white",
+      "contrast": {
+        "light": { "background": "照片（实测默认位置 1.75）；加黑 50% 外环后对任意照片 ≥ 3.98", "before": 1.75, "after": 3.98 },
+        "dark": { "background": "照片（同亮色，照片不随主题变）", "before": 1.75, "after": 3.98 }
+      },
+      "nonText": true,
+      "reason": "图形：圆点是把手的中心，也是焦点的位置。橙色 orange-600 对白环是 3.59:1（够），但白环和橙点对照片的对比度取决于照片：默认位置周围实测白环对日落天空只有 1.75:1。在白环外再加 2px 可见的黑 50% 外环（box-shadow 0 0 0 3px，下面 1px 被白环盖住），白环两侧：里面是橙点（3.59），外面是 rgb(0 0 0 / 0.5) 叠在照片上，照片纯白时最差 3.98:1，其余更高。颜色没改。",
+      "checkedAt": "2026-11-22"
+    }
+  ],
+  "photo-straighten": [
+    {
+      "where": "刻度尺上 ±15、±30、±45 的数字标签（10px，0 的绿色标签不变）",
+      "file": "components/kokonut-vue/PhotoStraighten/PhotoStraighten.vue",
+      "upstream": "text-zinc-400 dark:text-zinc-500",
+      "ours": "text-zinc-500 dark:text-zinc-400",
+      "contrast": {
+        "light": { "background": "white", "before": 2.63, "after": 4.83 },
+        "dark": { "background": "zinc-950", "before": 4.12, "after": 7.56 }
+      },
+      "reason": "文字：axe 在亮色里报了这些标签（2.63:1，只报了画面里露出来的几个）；暗色 zinc-500 在 zinc-950 上 4.12:1 同样不到 4.5，一并改成 zinc-400。",
+      "checkedAt": "2026-11-22"
+    },
+    {
+      "where": "刻度尺上每 5° 的长刻度线（1px 宽，h-3）",
+      "file": "components/kokonut-vue/PhotoStraighten/PhotoStraighten.vue",
+      "upstream": "h-3 bg-zinc-400 dark:bg-zinc-500",
+      "ours": "h-3 bg-zinc-500",
+      "contrast": {
+        "light": { "background": "white", "before": 2.63, "after": 4.83 },
+        "dark": { "background": "zinc-950", "before": 4.12, "after": 4.12 }
+      },
+      "nonText": true,
+      "reason": "图形：刻度是读出当前角度的唯一视觉线索（滑块没有别的刻度读数，旁边的角度读数只给当前值），属于“刻度和指示标记”。亮色 zinc-400 在白底上 2.63:1，改 zinc-500（4.83）；暗色 zinc-500 在 zinc-950 上 4.12:1 已达 3:1，不改。",
+      "checkedAt": "2026-11-22"
+    },
+    {
+      "where": "刻度尺上每 1° 的短刻度线（1px 宽，h-2）",
+      "file": "components/kokonut-vue/PhotoStraighten/PhotoStraighten.vue",
+      "upstream": "h-2 bg-zinc-300 dark:bg-zinc-700",
+      "ours": "h-2 bg-zinc-500",
+      "contrast": {
+        "light": { "background": "white", "before": 1.48, "after": 4.83 },
+        "dark": { "background": "zinc-950", "before": 1.9, "after": 4.12 }
+      },
+      "nonText": true,
+      "reason": "图形：同长刻度，是读角度的刻度。亮色 zinc-300 在白底上 1.48:1、暗色 zinc-700 在 zinc-950 上 1.90:1。zinc-400 和 zinc-600 之间没有够 3:1 的更浅色（zinc-400 白底 2.63），所以两种模式都用 zinc-500（4.83 / 4.12）；长短刻度现在靠高度区分（h-3 / h-2），颜色相同。0° 的绿色刻度（emerald-600 白底 3.67、emerald-400 暗色 10.29）和中心黑色指示条（zinc-900 17.73 / zinc-100 18.07）本来就够，不改。",
+      "checkedAt": "2026-11-22"
+    },
+    {
+      "where": "照片左上角的 “Level” 徽章（11px 白字，emerald 半透明底，叠在照片上）",
+      "file": "components/kokonut-vue/PhotoStraighten/PhotoStraighten.vue",
+      "upstream": "bg-emerald-600/90",
+      "ours": "bg-emerald-700/95",
+      "contrast": {
+        "light": { "background": "照片：实测徽章底色 #099160（白字 4.01）；最差情形照片纯白，调整后 4.89", "before": 3.21, "after": 4.89 },
+        "dark": { "background": "照片（同亮色，照片不随主题变）", "before": 3.21, "after": 4.89 }
+      },
+      "reason": "文字：11px 不算大字。上游 emerald-600/90 在纯白照片上白字只有 3.21:1，在纯黑上也只有 4.41:1，所以不论照片怎样都不够（截图实测像素 #099160，4.01:1）。emerald-700 不透明时 5.37，保留一点透明度的最小值 /95：照片纯白时最差 4.89:1，其余更高。“Crooked” 的 black/55 底最差（纯白照片）4.76:1，实测 #181715 白字 17.91，不改。",
+      "checkedAt": "2026-11-22"
+    },
+    {
+      "where": "Auto 和 Reset 两个按钮获得键盘聚焦时的 2px 环（白 / zinc-950 底，悬停时是 zinc-100 / zinc-900）",
+      "file": "components/kokonut-vue/PhotoStraighten/PhotoStraighten.vue",
+      "upstream": "focus-visible:ring-2 focus-visible:ring-zinc-400 dark:text-zinc-400",
+      "ours": "focus-visible:ring-2 focus-visible:ring-zinc-500 dark:text-zinc-400 dark:focus-visible:ring-zinc-400",
+      "contrast": {
+        "light": { "background": "white", "before": 2.63, "after": 4.83 },
+        "dark": { "background": "zinc-950", "before": 7.56, "after": 7.56 }
+      },
+      "nonText": true,
+      "reason": "图形：按钮 outline-none，且按钮没有填充，键盘聚焦时这圈环是唯一的指示（悬停的 zinc-100 底只是鼠标状态）。亮色 zinc-400 在白底上 2.63:1，改 zinc-500（4.83，贴着悬停底 zinc-100 也有 4.39）；暗色 zinc-400 本来 7.56，写成 dark:focus-visible:ring-zinc-400 保持不变。两个按钮的类一致。静止、悬停的文字（zinc-600 / zinc-400，悬停 zinc-900 对 zinc-100 等）都达标，禁用的 Reset 不要求。",
+      "checkedAt": "2026-11-22"
+    },
+    {
+      "where": "刻度尺滑块（role=slider）获得键盘聚焦时的 2px 环",
+      "file": "components/kokonut-vue/PhotoStraighten/PhotoStraighten.vue",
+      "upstream": "focus-visible:ring-2 focus-visible:ring-zinc-400",
+      "ours": "has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-zinc-500 dark:has-[:focus-visible]:ring-zinc-400",
+      "contrast": {
+        "light": { "background": "white", "before": 2.63, "after": 4.83 },
+        "dark": { "background": "zinc-950", "before": 7.56, "after": 7.56 }
+      },
+      "nonText": true,
+      "reason": "图形：滑块 outline-none，聚焦指示只有这圈环。上游把环画在带 mask-image 的元素自己身上，外扩的 box-shadow 被遮罩裁掉，实测上游线上页面聚焦后一像素环都看不到（等于没有指示）。改成画在没有遮罩的外层包装上（has-[:focus-visible]），颜色同按钮：亮色 zinc-500 对白底 4.83，暗色 zinc-400 对 zinc-950 7.56（before 栏是上游那个颜色就算画得出来的值）。",
+      "checkedAt": "2026-11-22"
+    }
+  ],
+  "contact-sheet": [
+    {
+      "where": "Loupe 开关按钮获得键盘聚焦时的 2px 环（页面白 / zinc-900 底；按下是 zinc-900 / zinc-100 填充，未按下是 zinc-100 / zinc-800 填充）",
+      "file": "components/kokonut-vue/ContactSheet/ContactSheet.vue",
+      "upstream": "focus-visible:ring-2 focus-visible:ring-zinc-400",
+      "ours": "transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-zinc-500'",
+      "contrast": {
+        "light": { "background": "white 页面 4.83；按下 zinc-900 填充 3.67；未按下 zinc-100 填充 4.39，取最低", "before": 2.63, "after": 3.67 },
+        "dark": { "background": "zinc-900 页面 3.67；按下 zinc-100 填充 4.39；未按下 zinc-800 填充 3.08，取最低（上游 zinc-400 贴按下的 zinc-100 填充只有 2.39）", "before": 2.39, "after": 3.08 }
+      },
+      "nonText": true,
+      "reason": "图形：按钮 outline-none，键盘聚焦时这圈环是唯一的指示。环贴着按钮填充，所以要和页面底色、按下和未按下两种填充都够 3:1：亮色 zinc-400 在白底只有 2.63；暗色 zinc-400 在页面 zinc-900 上 6.74 够，但贴按下状态的 zinc-100 填充只有 2.39。两个模式都用 zinc-500（同 synced-transcript 的做法）。按下与否的状态由填充色（zinc-900 / zinc-100 对 zinc-100 / zinc-800）加 aria-pressed 和文字 “Loupe” 表达，文字对比度都达标（zinc-600 对 zinc-100 7.02，zinc-300 对 zinc-800 10.07），不改。",
+      "checkedAt": "2026-11-23"
+    },
+    {
+      "where": "Clear 按钮获得键盘聚焦时的 2px 环（页面白底，悬停 zinc-100 / zinc-800）",
+      "file": "components/kokonut-vue/ContactSheet/ContactSheet.vue",
+      "upstream": "focus-visible:ring-2 focus-visible:ring-zinc-400 disabled:opacity-40 dark:text-zinc-300",
+      "ours": "focus-visible:ring-zinc-500 disabled:opacity-40 dark:text-zinc-300 dark:focus-visible:ring-zinc-400",
+      "contrast": {
+        "light": { "background": "white 4.83；悬停 zinc-100 4.39，取最低", "before": 2.63, "after": 4.39 },
+        "dark": { "background": "zinc-900 6.74；悬停 zinc-800 5.66，取最低", "before": 5.66, "after": 5.66 }
+      },
+      "nonText": true,
+      "reason": "图形：按钮 outline-none 且静止没有填充，键盘聚焦时这圈环是唯一的指示。亮色 zinc-400 在白底 2.63:1，改 zinc-500；暗色 zinc-400 已经够（对 zinc-900 6.74、对悬停 zinc-800 5.66），写成 dark:focus-visible:ring-zinc-400 保持不变。禁用状态（Clear 在没有标记时）不要求。",
+      "checkedAt": "2026-11-23"
+    },
+    {
+      "where": "Export 按钮获得键盘聚焦时的 2px 环（带 2px 偏移，偏移色白 / zinc-900）",
+      "file": "components/kokonut-vue/ContactSheet/ContactSheet.vue",
+      "upstream": "focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-offset-2 disabled:opacity-40 dark:focus-visible:ring-offset-zinc-900",
+      "ours": "focus-visible:ring-zinc-500 focus-visible:ring-offset-2 disabled:opacity-40 dark:focus-visible:ring-zinc-400 dark:focus-visible:ring-offset-zinc-900",
+      "contrast": {
+        "light": { "background": "white（偏移色）", "before": 2.63, "after": 4.83 },
+        "dark": { "background": "zinc-900（偏移色）", "before": 6.74, "after": 6.74 }
+      },
+      "nonText": true,
+      "reason": "图形：按钮 outline-none，环是键盘聚焦的唯一指示；环和按钮填充之间隔着 2px 偏移，贴着的是偏移色。亮色 zinc-400 在白底 2.63:1，改 zinc-500；暗色 zinc-400 对 zinc-900 已经 6.74，保持不变。",
+      "checkedAt": "2026-11-23"
+    },
+    {
+      "where": "导出后按钮上的 “Sent to edit”（12px 白字，emerald 填充；只在点击 Export 之后出现，axe 静止扫描看不到）",
+      "file": "components/kokonut-vue/ContactSheet/ContactSheet.vue",
+      "upstream": "bg-emerald-600 text-white dark:bg-emerald-500 dark:text-emerald-950",
+      "ours": "bg-emerald-700 text-white dark:bg-emerald-500 dark:text-emerald-950",
+      "contrast": {
+        "light": { "background": "emerald-700 填充", "before": 3.67, "after": 5.37 },
+        "dark": { "background": "emerald-500 填充", "before": 6.14, "after": 6.14 }
+      },
+      "reason": "文字：12px 不是大字。亮色白字在 emerald-600 上 3.67:1，改 emerald-700 达到 5.37:1；暗色 emerald-950 在 emerald-500 上 6.14:1 已达标，不改。",
+      "checkedAt": "2026-11-23"
+    },
+    {
+      "where": "挑中的红色手绘圈和淘汰的红叉（画在照片上，是区分哪几格被挑中、被淘汰的唯一视觉线索；“N picked” 只给数量）",
+      "file": "components/kokonut-vue/ContactSheet/MarkStroke.vue",
+      "upstream": "overflow-visible text-red-600 dark:text-red-500",
+      "ours": "overflow-visible text-red-600 [filter:drop-shadow(1px_0_0_#000)_drop-shadow(-1px_0_0_#000)_drop-shadow(0_1px_0_#000)_drop-shadow(0_-1px_0_#000)] dark:text-red-500",
+      "contrast": {
+        "light": { "background": "红线两侧的 1px 黑色外描边（不再依赖照片）；上游贴着照片像素时最低 1.00", "before": 1, "after": 4.41 },
+        "dark": { "background": "红线两侧的 1px 黑色外描边（不再依赖照片）；上游贴着照片像素时最低 1.00", "before": 1, "after": 5.5 }
+      },
+      "nonText": true,
+      "reason": "图形：在 12 张照片上沿红线取样（截图里取线下面的照片像素，每点取最差）：挑中圈在青绿湖水、雾、日落等照片上最低 1.00:1，圈上 25–47% 的点低于 3:1（暗色 red-500 同样）；淘汰叉落在压暗到 35% 的照片上，最低 1.11–2.0（亮色）、1.52–2.76（暗色），22–74% 的点低于 3:1。加 1px 黑色外描边（drop-shadow 四方向叠加，不改 DOM 和动画），红线贴着的永远是黑色：亮色 red-600 对黑 4.41、暗色 red-500 对黑 5.50。圈超出格子的部分压在 zinc-950 的胶片条（red-600 4.17，red-500 5.21）、白色 / zinc-900 的孔洞（red-600 对白 4.76，red-500 对 zinc-900 4.64），都达标，不用改。",
+      "checkedAt": "2026-11-23"
+    }
   ]
 }

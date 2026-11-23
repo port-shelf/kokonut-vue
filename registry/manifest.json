@@ -74,9 +74,19 @@
     "upstreamBlob": "2db844dee07d0feed967b6c2255f4ebaeed70791",
     "status": "ported"
   },
+  "clip-trimmer": {
+    "upstreamPath": "components/kokonutui/clip-trimmer.tsx",
+    "upstreamBlob": "593af402fa24ee61fea156ea16612dfe49b728a6",
+    "status": "ported"
+  },
   "command-button": {
     "upstreamPath": "components/kokonutui/command-button.tsx",
     "upstreamBlob": "a3f17fbcc8d335ce5ad9f6caaefc2a2dcc52f4e3",
+    "status": "ported"
+  },
+  "contact-sheet": {
+    "upstreamPath": "components/kokonutui/contact-sheet.tsx",
+    "upstreamBlob": "9d26559ba98f0d8d853eb68371d1d9211bd83cb7",
     "status": "ported"
   },
   "cradle-text": {
@@ -107,6 +117,11 @@
   "file-upload": {
     "upstreamPath": "components/kokonutui/file-upload.tsx",
     "upstreamBlob": "582a40fb36cc59ffb75d852eaed6d35f82ef6025",
+    "status": "ported"
+  },
+  "focal-point-picker": {
+    "upstreamPath": "components/kokonutui/focal-point-picker.tsx",
+    "upstreamBlob": "4d3a020f936ba85eb64d4eb7021e2c39e8d9b0a2",
     "status": "ported"
   },
   "glitch-text": {
@@ -207,6 +222,11 @@
   "particle-button": {
     "upstreamPath": "components/kokonutui/particle-button.tsx",
     "upstreamBlob": "4794c7669e9a6b6e8536e09f8fa4c81c82e15a53",
+    "status": "ported"
+  },
+  "photo-straighten": {
+    "upstreamPath": "components/kokonutui/photo-straighten.tsx",
+    "upstreamBlob": "4fb15caabd49089f694eb43c99823d2acff1508b",
     "status": "ported"
   },
   "plucked-text": {
@@ -327,6 +347,11 @@
   "swoosh-text": {
     "upstreamPath": "components/kokonutui/swoosh-text.tsx",
     "upstreamBlob": "f251136b466283e5161808a6a4d680e302c9163c",
+    "status": "ported"
+  },
+  "synced-transcript": {
+    "upstreamPath": "components/kokonutui/synced-transcript.tsx",
+    "upstreamBlob": "91b2c99c6828b54661dfb44807a03497bda8029a",
     "status": "ported"
   },
   "team-selector": {

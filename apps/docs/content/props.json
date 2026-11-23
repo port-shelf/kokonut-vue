@@ -747,6 +747,59 @@
     ],
     "slots": []
   },
+  "clip-trimmer": {
+    "props": [
+      {
+        "name": "src",
+        "type": "string",
+        "default": "PANORAMA",
+        "required": false,
+        "description": "A wide image the demo pans across to stand in for footage. Swap the preview and filmstrip for your own video and frame grabs."
+      },
+      {
+        "name": "alt",
+        "type": "string",
+        "default": "'A valley road at dusk'",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "duration",
+        "type": "number",
+        "default": "12",
+        "required": false,
+        "description": "Clip length in seconds."
+      },
+      {
+        "name": "defaultRange",
+        "type": "ClipRange",
+        "default": "{ start: 2.4, end: 9 }",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "minLength",
+        "type": "number",
+        "default": "1",
+        "required": false,
+        "description": "The shortest clip you can trim to, in seconds."
+      },
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": "Extra classes merged onto the root element."
+      }
+    ],
+    "events": [
+      {
+        "name": "rangeChange",
+        "payload": "range: ClipRange",
+        "description": "Called with the new range on mount and whenever the trim changes."
+      }
+    ],
+    "slots": []
+  },
   "command-button": {
     "props": [
       {
@@ -783,6 +836,59 @@
         "description": "Button label. When no default slot is passed it shows \"Search\"; an empty default slot renders no label."
       }
     ]
+  },
+  "contact-sheet": {
+    "props": [
+      {
+        "name": "frames",
+        "type": "ContactFrame[]",
+        "default": "DEMO_FRAMES",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "perStrip",
+        "type": "number",
+        "default": "4",
+        "required": false,
+        "description": "Frames per strip."
+      },
+      {
+        "name": "firstFrame",
+        "type": "number",
+        "default": "12",
+        "required": false,
+        "description": "Printed on the film edge before each frame number."
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "default": "'Roll 14 · Lisbon'",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "defaultMarks",
+        "type": "Record<number, Mark>",
+        "default": "{ 1: 'pick', 5: 'reject', 8: 'pick' }",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": "Extra classes merged onto the root element."
+      }
+    ],
+    "events": [
+      {
+        "name": "export",
+        "payload": "picked: number[]",
+        "description": "Called with the picked frame indexes when you press Export."
+      }
+    ],
+    "slots": []
   },
   "cradle-text": {
     "props": [
@@ -1131,6 +1237,59 @@
         "name": "fileRemove",
         "payload": "file: File",
         "description": "Called when a row is removed (cancelling its upload if needed)."
+      }
+    ],
+    "slots": []
+  },
+  "focal-point-picker": {
+    "props": [
+      {
+        "name": "src",
+        "type": "string",
+        "default": "PHOTO",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "alt",
+        "type": "string",
+        "default": "'Peaks above a sea of clouds'",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "imageRatio",
+        "type": "number",
+        "default": "3 / 2",
+        "required": false,
+        "description": "The image's natural width over height."
+      },
+      {
+        "name": "defaultValue",
+        "type": "FocalPoint",
+        "default": "{ x: 0.68, y: 0.38 }",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "crops",
+        "type": "FocalCrop[]",
+        "default": "DEFAULT_CROPS",
+        "required": false,
+        "description": "The crops your layouts use; each previews the point live."
+      },
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": "Extra classes merged onto the root element."
+      }
+    ],
+    "events": [
+      {
+        "name": "valueChange",
+        "payload": "point: FocalPoint",
+        "description": "Called with the new point on mount and whenever it changes."
       }
     ],
     "slots": []
@@ -2069,6 +2228,59 @@
         "description": "Icon rendered after the idle label. Replaces `icon`."
       }
     ]
+  },
+  "photo-straighten": {
+    "props": [
+      {
+        "name": "src",
+        "type": "string",
+        "default": "PHOTO",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "alt",
+        "type": "string",
+        "default": "'A lake below mountains'",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "aspectRatio",
+        "type": "number",
+        "default": "4 / 3",
+        "required": false,
+        "description": "Width over height of the crop."
+      },
+      {
+        "name": "tilt",
+        "type": "number",
+        "default": "4.2",
+        "required": false,
+        "description": "How crooked the photo is, in degrees; what Auto corrects. The demo tilts its photo by this much so there is something to fix."
+      },
+      {
+        "name": "defaultAngle",
+        "type": "number",
+        "default": "0",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": "Extra classes merged onto the root element."
+      }
+    ],
+    "events": [
+      {
+        "name": "angleChange",
+        "payload": "degrees: number",
+        "description": "Called with the new angle, in degrees, whenever it changes."
+      }
+    ],
+    "slots": []
   },
   "plucked-text": {
     "props": [
@@ -3188,6 +3400,44 @@
       }
     ],
     "events": [],
+    "slots": []
+  },
+  "synced-transcript": {
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "default": "'Frame Rate · Episode 48'",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "segments",
+        "type": "TranscriptSegment[]",
+        "default": "DEFAULT_SEGMENTS",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "duration",
+        "type": "number",
+        "required": false,
+        "description": "Seconds. Defaults to the end of the last segment. Playback is simulated; drive it from your own audio with `timeChange`."
+      },
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": "Extra classes merged onto the root element."
+      }
+    ],
+    "events": [
+      {
+        "name": "timeChange",
+        "payload": "seconds: number",
+        "description": "Called with the playhead position in seconds, on mount and whenever it moves."
+      }
+    ],
     "slots": []
   },
   "team-selector": {
