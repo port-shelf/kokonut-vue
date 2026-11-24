@@ -29,6 +29,9 @@ export const VIEWPORT_CLASS = 'parity-viewport'
 /** 页面本来就有的 body 子元素带上这个属性，整页截图时把它们藏起来，只留演示容器和之后新增的浮层。 */
 const PAGE_ATTR = 'data-parity-page'
 
+/** 上游站点加载的统计脚本：它也会调 Math.random，而且早晚不定，见 StepOptions.alignRandom。 */
+export const ANALYTICS = ['**/static.cloudflareinsights.com/**', '**/cdn-cgi/rum**']
+
 const SEEDED_RANDOM = `(() => {
   let seed = 0x2F6B
   Math.random = () => {
@@ -76,6 +79,12 @@ export interface OpenDemoOptions {
   box?: BoxSize
   /** 加载完后额外注入的样式（只给上游传，见 StepOptions.upstreamCss）。 */
   css?: string
+  /** 页面一开始解析就套上盒子，见 StepOptions.earlyBox。 */
+  earlyBox?: boolean
+  /** 页面脚本运行前先空取几个随机数（只给我们这边传，见 StepOptions.alignRandom）。 */
+  randomSkip?: number
+  /** 拦掉这些地址的请求（只给上游传，见 StepOptions.alignRandom）。 */
+  block?: string[]
 }
 
 /**
@@ -122,13 +131,35 @@ export async function openDemo(context: BrowserContext, url: string, selector: s
   }
 }
 
-async function openDemoOnce(context: BrowserContext, url: string, selector: string, scheme: Scheme, { syncStart = false, repaint: shouldRepaint = false, box = BOX, css }: OpenDemoOptions): Promise<Page> {
+async function openDemoOnce(context: BrowserContext, url: string, selector: string, scheme: Scheme, { syncStart = false, repaint: shouldRepaint = false, box = BOX, css, earlyBox = false, randomSkip = 0, block = [] }: OpenDemoOptions): Promise<Page> {
   const page = await context.newPage()
   try {
     await page.clock.install({ time: START })
     if (syncStart)
       await page.clock.pauseAt(START + 1)
     await page.addInitScript(SEEDED_RANDOM)
+    if (randomSkip > 0) {
+      await page.addInitScript((n) => {
+        for (let i = 0; i < n; i++)
+          Math.random()
+      }, randomSkip)
+    }
+    for (const pattern of block)
+      await page.route(pattern, route => route.abort())
+    if (earlyBox) {
+      // 初始化脚本运行时 document.documentElement 还是 null：等解析器建出 <head> 再插样式，仍早于页面脚本执行。
+      await page.addInitScript((content) => {
+        const observer = new MutationObserver(() => {
+          if (!document.head)
+            return
+          observer.disconnect()
+          const style = document.createElement('style')
+          style.textContent = content
+          document.head.appendChild(style)
+        })
+        observer.observe(document, { childList: true, subtree: true })
+      }, boxCss(selector, scheme, box))
+    }
     const response = await page.goto(url, { waitUntil: 'networkidle', timeout: 60_000 })
     if (!response?.ok())
       throw new Error(`${url} 返回 ${response?.status()}`)
@@ -176,6 +207,32 @@ async function advanceUntilMounted(page: Page, selector: string, maxMs = 10_000)
   throw new Error(`演示在 ${maxMs}ms（假时钟）内没有挂载`)
 }
 
+/**
+ * 记下页面里还没完成的图片请求。静止截图在上游懒挂载之后才开始数：组件挂载后才用 new Image() 请求的远程照片（例：rain-glass-background），
+ * 上游挂载时才开始加载，我们的页面一水合就加载完了；不等它，截到的上游是没有照片的样子。
+ */
+function trackImages(page: Page): { settled: (maxMs?: number) => Promise<void> } {
+  const pending = new Set<unknown>()
+  page.on('request', (request) => {
+    if (request.resourceType() === 'image')
+      pending.add(request)
+  })
+  const done = (request: unknown): void => {
+    pending.delete(request)
+  }
+  page.on('requestfinished', done)
+  page.on('requestfailed', done)
+  return {
+    async settled(maxMs = 20_000) {
+      for (let waited = 0; pending.size > 0; waited += 100) {
+        if (waited >= maxMs)
+          throw new Error(`还有 ${pending.size} 个图片请求在 ${maxMs}ms 内没完成`)
+        await page.waitForTimeout(100)
+      }
+    },
+  }
+}
+
 /** 静止截图同步挂载后等多少真实毫秒（见 capture）。 */
 const MOUNT_SETTLE_REAL_MS = 500
 
@@ -188,10 +245,12 @@ export async function capture(context: BrowserContext, url: string, selector: st
   const page = await openDemo(context, url, selector, scheme, options)
   try {
     if (options.syncStart) {
+      const images = trackImages(page)
       await advanceUntilMounted(page, selector)
       // 挂载后假时钟停着，等一段真实时间让 React 的调度（MessageChannel，不受假时钟控制）把 effect 跑完，
       // 组件的定时器就都从挂载这一刻开始计时；否则上游的 effect 晚于我们注册，循环位置对不上。
       await page.waitForTimeout(MOUNT_SETTLE_REAL_MS)
+      await images.settled()
     }
     // 切片之间让真实事件循环转一下（见 advanceClock），同上。
     await advanceClock(page, advanceMs)

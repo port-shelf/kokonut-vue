@@ -88,6 +88,19 @@ export interface StepOptions {
    * 例：`.preview-surface .bg-sky-600 { background-color: oklch(50% 0.134 242.749) !important; }`。
    */
   upstreamCss?: string
+  /**
+   * 页面一开始解析就把盒子样式注入进去（静止截图和交互步骤都生效），而不是加载完才套。
+   * 只给挂载时就按容器宽度摆放内容的组件开（例：shape-hero 的物理堆按 world.width 撒开）：我们的 SSG 页面一加载就水合，
+   * 默认做法下它量到的是套盒子前的宽度；上游的演示是懒挂载的，挂载时盒子已经套好，两边的堆就完全不同。
+   */
+  earlyBox?: boolean
+  /**
+   * 让两边的种子随机数序列在组件取第一个随机数时对齐（静止截图和交互步骤都生效）。两边的 Math.random 都换成了同一个种子的生成器，
+   * 但上游是线上页面：站点自己的模块会先取几个，Cloudflare 的统计脚本也会取、而且早晚不定。开启后上游拦掉统计脚本，
+   * 我们这边在页面脚本运行前空取 oursSkip 个，补上上游站点模块先取的那几个（例：flow-field 为 2）。数字用探针量：
+   * 在组件第一次取随机数时数两边各已取了多少。
+   */
+  alignRandom?: { oursSkip: number }
 }
 
 export function defineStepOptions(options: StepOptions): StepOptions {

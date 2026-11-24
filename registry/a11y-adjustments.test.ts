@@ -32,7 +32,8 @@ describe('a11y 调整记录', () => {
   it.each(entries)('%s', (_, slug, item) => {
     const entry = registry.items.find(i => i.name === slug)
     expect(entry, `${slug} 不是 registry 条目`).toBeDefined()
-    expect(entry!.files.map(f => f.path)).toContain(item.file)
+    // 文件要是这个条目自己的文件；组件没有默认内容、文字只在文档站演示里时（例：flow-field），也可以是这个组件的演示。
+    expect([...entry!.files.map(f => f.path), `../apps/docs/src/demos/${slug}.vue`]).toContain(item.file)
     const url = new URL(item.file, import.meta.url)
     expect(existsSync(url)).toBe(true)
     expect(readFileSync(url, 'utf8')).toContain(item.ours)

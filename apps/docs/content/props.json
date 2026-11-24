@@ -378,6 +378,58 @@
     ],
     "slots": []
   },
+  "background-paths": {
+    "props": [
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": "Extra classes merged onto the root element."
+      },
+      {
+        "name": "count",
+        "type": "number",
+        "default": "42",
+        "required": false,
+        "description": "Number of lines, shared across the three depth layers."
+      },
+      {
+        "name": "spread",
+        "type": "number",
+        "default": "1",
+        "required": false,
+        "description": "How far the ribbon fans out, as a share of the height."
+      },
+      {
+        "name": "angle",
+        "type": "number",
+        "default": "-8",
+        "required": false,
+        "description": "Tilt of the ribbon, in degrees."
+      },
+      {
+        "name": "speed",
+        "type": "number",
+        "default": "1",
+        "required": false,
+        "description": "How fast the ribbon flows. 0 holds it still."
+      },
+      {
+        "name": "interactive",
+        "type": "boolean",
+        "default": "true",
+        "required": false,
+        "description": "Part the lines around the cursor."
+      }
+    ],
+    "events": [],
+    "slots": [
+      {
+        "name": "default",
+        "description": "Content shown over the lines. Provide an empty slot for a bare background."
+      }
+    ]
+  },
   "bell-button": {
     "props": [
       {
@@ -747,6 +799,37 @@
     ],
     "slots": []
   },
+  "caustics-background": {
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "default": "'Swim before work.'",
+        "required": false,
+        "description": "The headline. It floats on the water and casts a shadow on the floor."
+      },
+      {
+        "name": "interactive",
+        "type": "boolean",
+        "default": "true",
+        "required": false,
+        "description": "Set false for water you can't touch."
+      },
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": "Extra classes merged onto the root element."
+      }
+    ],
+    "events": [],
+    "slots": [
+      {
+        "name": "default",
+        "description": "Content under the headline. Give an element `data-shadow=\"box\"` and it casts a shadow too. Provide an empty slot for a bare background."
+      }
+    ]
+  },
   "clip-trimmer": {
     "props": [
       {
@@ -1074,6 +1157,82 @@
     ],
     "slots": []
   },
+  "dot-field": {
+    "props": [
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": "Extra classes merged onto the root element."
+      },
+      {
+        "name": "spacing",
+        "type": "number",
+        "default": "16",
+        "required": false,
+        "description": "Distance between dots, in px."
+      },
+      {
+        "name": "interactive",
+        "type": "boolean",
+        "default": "true",
+        "required": false,
+        "description": "Let a swipe push the dots and a click send a shockwave."
+      },
+      {
+        "name": "seed",
+        "type": "number",
+        "default": "7",
+        "required": false,
+        "description": "Seed for the halftone pattern, so a page always opens on the same one."
+      }
+    ],
+    "events": [],
+    "slots": [
+      {
+        "name": "default",
+        "description": "Content shown over the field. Provide an empty slot for a bare background."
+      }
+    ]
+  },
+  "drape-background": {
+    "props": [
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": "Extra classes merged onto the root element."
+      },
+      {
+        "name": "wind",
+        "type": "number",
+        "default": "1",
+        "required": false,
+        "description": "Strength of the breeze. 0 lets the curtain hang still."
+      },
+      {
+        "name": "pleat",
+        "type": "number",
+        "default": "34",
+        "required": false,
+        "description": "Depth of the pleats along the top, in px."
+      },
+      {
+        "name": "interactive",
+        "type": "boolean",
+        "default": "true",
+        "required": false,
+        "description": "Push the fabric with the cursor and grab it to drag it around."
+      }
+    ],
+    "events": [],
+    "slots": [
+      {
+        "name": "default",
+        "description": "Content shown over the curtain. Provide an empty slot for a bare background."
+      }
+    ]
+  },
   "dynamic-text": {
     "props": [
       {
@@ -1240,6 +1399,44 @@
       }
     ],
     "slots": []
+  },
+  "flow-field": {
+    "props": [
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": "Extra classes merged onto the root element."
+      },
+      {
+        "name": "density",
+        "type": "number",
+        "default": "1",
+        "required": false,
+        "description": "Multiplies the number of particles (about 700 at 1)."
+      },
+      {
+        "name": "speed",
+        "type": "number",
+        "default": "1",
+        "required": false,
+        "description": "How fast the wind blows. 0 holds a still frame."
+      },
+      {
+        "name": "interactive",
+        "type": "boolean",
+        "default": "true",
+        "required": false,
+        "description": "The cursor parts the streams and stirs a wake; a click sends a gust."
+      }
+    ],
+    "events": [],
+    "slots": [
+      {
+        "name": "default",
+        "description": "Content drawn over the wind, such as a hero's heading."
+      }
+    ]
   },
   "focal-point-picker": {
     "props": [
@@ -1525,6 +1722,43 @@
       {
         "name": "complete",
         "description": "Label once the hold completes. Replaces `completeLabel`."
+      }
+    ]
+  },
+  "ink-background": {
+    "props": [
+      {
+        "name": "text",
+        "type": "string",
+        "default": "'Write freely.'",
+        "required": false,
+        "description": "The headline written in ink. It bleeds when stirred and gathers again."
+      },
+      {
+        "name": "accent",
+        "type": "string",
+        "required": false,
+        "description": "Color of the ink a click drops. Leave it out for the same ink as the headline."
+      },
+      {
+        "name": "interactive",
+        "type": "boolean",
+        "default": "true",
+        "required": false,
+        "description": "Set false for a still backdrop."
+      },
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": "Extra classes merged onto the root element."
+      }
+    ],
+    "events": [],
+    "slots": [
+      {
+        "name": "default",
+        "description": "Content over the ink, under the headline. Provide an empty slot for a bare background."
       }
     ]
   },
@@ -2469,6 +2703,51 @@
     ],
     "slots": []
   },
+  "rain-glass-background": {
+    "props": [
+      {
+        "name": "src",
+        "type": "string",
+        "default": "'https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=1800&q=80&auto=format&fit=crop'",
+        "required": false,
+        "description": "The view behind the window. Served with CORS so WebGL can read it."
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "default": "'Stay in when it rains.'",
+        "required": false,
+        "description": "The headline."
+      },
+      {
+        "name": "rain",
+        "type": "number",
+        "default": "0.6",
+        "required": false,
+        "description": "How hard it rains, from 0 (a few drops) to 1 (a downpour)."
+      },
+      {
+        "name": "interactive",
+        "type": "boolean",
+        "default": "true",
+        "required": false,
+        "description": "Set false for a window you can't wipe."
+      },
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": "Extra classes merged onto the root element."
+      }
+    ],
+    "events": [],
+    "slots": [
+      {
+        "name": "default",
+        "description": "Content under the headline. Provide an empty slot for a bare background."
+      }
+    ]
+  },
   "receipt-printer": {
     "props": [
       {
@@ -2785,6 +3064,56 @@
       {
         "name": "default",
         "description": "The text to light. Plain text only."
+      }
+    ]
+  },
+  "shape-hero": {
+    "props": [
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": "Extra classes merged onto the root element."
+      },
+      {
+        "name": "as",
+        "type": "'p' | 'h1' | 'h2' | 'h3'",
+        "default": "'h1'",
+        "required": false,
+        "description": "Heading element for the title, so the page decides where its `h1` is."
+      },
+      {
+        "name": "shapes",
+        "type": "HeroShape[]",
+        "default": "DEFAULT_SHAPES",
+        "required": false,
+        "description": "Shapes that drop into the hero, pile up and can be thrown around."
+      },
+      {
+        "name": "fill",
+        "type": "number",
+        "default": "0.3",
+        "required": false,
+        "description": "Share of the hero's area the pile may fill; extra shapes are left out."
+      }
+    ],
+    "events": [],
+    "slots": [
+      {
+        "name": "eyebrow",
+        "description": "Small line above the title, such as a badge or a link. Nothing is shown unless provided."
+      },
+      {
+        "name": "title",
+        "description": "The title. Provide an empty slot for an empty heading."
+      },
+      {
+        "name": "description",
+        "description": "Text under the title. Provide an empty slot to leave it out."
+      },
+      {
+        "name": "actions",
+        "description": "Call-to-action buttons under the description. Provide an empty slot to leave them out."
       }
     ]
   },
@@ -3774,6 +4103,58 @@
       {
         "name": "default",
         "description": "Canvas content drawn behind the dock. Defaults to a dot grid."
+      }
+    ]
+  },
+  "topo-background": {
+    "props": [
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": "Extra classes for the root. The map draws on a transparent canvas, so `class=\"bg-transparent\"` lays it over your own page background."
+      },
+      {
+        "name": "interval",
+        "type": "number",
+        "default": "0.07",
+        "required": false,
+        "description": "Height difference between two contour lines. Lower draws more lines."
+      },
+      {
+        "name": "speed",
+        "type": "number",
+        "default": "1",
+        "required": false,
+        "description": "How fast the terrain drifts. 0 holds it still."
+      },
+      {
+        "name": "interactive",
+        "type": "boolean",
+        "default": "true",
+        "required": false,
+        "description": "Raise a hill under the cursor and send a ripple on click."
+      },
+      {
+        "name": "seed",
+        "type": "number",
+        "default": "26",
+        "required": false,
+        "description": "Seed for the terrain, so a page always opens on the same map."
+      },
+      {
+        "name": "labels",
+        "type": "boolean",
+        "default": "true",
+        "required": false,
+        "description": "Print elevations on the index contours, as on a survey map."
+      }
+    ],
+    "events": [],
+    "slots": [
+      {
+        "name": "default",
+        "description": "Content shown over the map. Provide an empty slot for a bare background."
       }
     ]
   },

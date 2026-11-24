@@ -14,6 +14,10 @@ describe('contrastOf', () => {
     expect(contrastOf(['zinc-500', 'zinc-900'])).toBeCloseTo(3.67, 2)
   })
 
+  it('色相写 none 的颜色（zinc-50）当作无色相', () => {
+    expect(contrastOf(['zinc-50', '#fafafa'])).toBeCloseTo(1, 2)
+  })
+
   it('半透明前景按混合后的颜色算', () => {
     expect(contrastOf(['white/100', 'zinc-900'])).toBeGreaterThan(contrastOf(['white/50', 'zinc-900']))
   })

@@ -2618,6 +2618,198 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "dot-field",
+      "type": "registry:component",
+      "title": "Dot Field",
+      "description": "A halftone dot membrane that ripples behind a swipe and rings out from a click, built with React and Canvas.",
+      "files": [
+        {
+          "path": "components/kokonut-vue/DotField/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/DotField/dotField.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/DotField/DotField.vue",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "background-paths",
+      "type": "registry:component",
+      "title": "Background Paths",
+      "description": "A ribbon of lines in one color that keeps flowing at any size and parts around the cursor.",
+      "files": [
+        {
+          "path": "components/kokonut-vue/BackgroundPaths/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/BackgroundPaths/backgroundPaths.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/BackgroundPaths/BackgroundPaths.vue",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "shape-hero",
+      "type": "registry:component",
+      "title": "Shape Hero",
+      "description": "A landing hero where shapes drop in, pile up under the headline and can be grabbed and thrown.",
+      "files": [
+        {
+          "path": "components/kokonut-vue/ShapeHero/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/ShapeHero/defaults.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/ShapeHero/physics.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/ShapeHero/shapeHero.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/ShapeHero/ShapeContent.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/ShapeHero/ShapeHero.vue",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flow-field",
+      "type": "registry:component",
+      "title": "Wind",
+      "description": "Streamlines that part around the cursor, swirl in its wake and scatter on click, built with React and Canvas.",
+      "files": [
+        {
+          "path": "components/kokonut-vue/FlowField/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/FlowField/flowField.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/FlowField/FlowField.vue",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "topo-background",
+      "type": "registry:component",
+      "title": "Topo Background",
+      "description": "A living contour map that drifts, rises under the cursor and ripples on click, built with React and Canvas.",
+      "files": [
+        {
+          "path": "components/kokonut-vue/TopoBackground/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/TopoBackground/topoBackground.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/TopoBackground/TopoBackground.vue",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "drape-background",
+      "type": "registry:component",
+      "title": "Drape Background",
+      "description": "A pleated curtain in a breeze that you can push and pull, built with React, WebGL and a cloth simulation.",
+      "files": [
+        {
+          "path": "components/kokonut-vue/DrapeBackground/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/DrapeBackground/drapeBackground.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/DrapeBackground/DrapeBackground.vue",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ink-background",
+      "type": "registry:component",
+      "title": "Ink Background",
+      "description": "A hero written in ink on water. Stir it and the letters bleed, click to drop ink, and the headline gathers itself again. Built with WebGL.",
+      "files": [
+        {
+          "path": "components/kokonut-vue/InkBackground/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/InkBackground/inkBackground.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/InkBackground/InkBackground.vue",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "caustics-background",
+      "type": "registry:component",
+      "title": "Caustics Background",
+      "description": "A hero on the floor of a pool. Light ripples across it, clicks drop rings that bend the light, and the headline's shadow wobbles below.",
+      "files": [
+        {
+          "path": "components/kokonut-vue/CausticsBackground/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/CausticsBackground/causticsBackground.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/CausticsBackground/CausticsBackground.vue",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "rain-glass-background",
+      "type": "registry:component",
+      "title": "Rain Glass Background",
+      "description": "A hero seen through a rainy window. Drops gather and run, each a tiny lens on the view, and dragging wipes the fog off the glass.",
+      "files": [
+        {
+          "path": "components/kokonut-vue/RainGlassBackground/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/RainGlassBackground/rainGlassBackground.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/RainGlassBackground/RainGlassBackground.vue",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }

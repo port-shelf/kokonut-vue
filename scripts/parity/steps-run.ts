@@ -9,7 +9,7 @@ import { mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { compareImages, sideBySide } from './image.ts'
-import { BOX, openDemo, SELECTORS, VIEWPORT_CLASS, viewportFor } from './page.ts'
+import { ANALYTICS, BOX, openDemo, SELECTORS, VIEWPORT_CLASS, viewportFor } from './page.ts'
 import { advanceClock, advanceUntilReady, createContext } from './step.ts'
 import { judgeStep, stepImageBase, stepLimit, validateStepOptions, validateSteps } from './steps-report.ts'
 
@@ -52,13 +52,20 @@ async function snap(page: Page, step: Step, box: BoxSize): Promise<Buffer> {
   }
 }
 
+/** alignRandom 选项落到某一侧的打开参数：上游拦统计脚本，我们空取随机数。 */
+export function randomFor(options: StepOptions, side: Side): { randomSkip?: number, block?: string[] } {
+  if (!options.alignRandom)
+    return {}
+  return side === 'upstream' ? { block: ANALYTICS } : { randomSkip: options.alignRandom.oursSkip }
+}
+
 /** 一侧的所有步骤：每步一张截图，某一步出错后后面的步骤状态不可信，都记成同一个错误。 */
 async function playSide(browser: Browser, steps: Step[], options: StepOptions, url: string, side: Side, scheme: Scheme): Promise<Array<Buffer | string>> {
   const context = await browser.newContext({ viewport: viewportFor(stepBox(options)), deviceScaleFactor: 1, colorScheme: scheme, reducedMotion: 'no-preference', locale: 'en-US' })
   const shots: Array<Buffer | string> = []
   try {
     const sync = options.syncStart
-    const page = await openDemo(context, url, SELECTORS[side], scheme, { syncStart: !!sync, repaint: options.repaint, box: stepBox(options), css: side === 'upstream' ? options.upstreamCss : undefined })
+    const page = await openDemo(context, url, SELECTORS[side], scheme, { syncStart: !!sync, repaint: options.repaint, box: stepBox(options), css: side === 'upstream' ? options.upstreamCss : undefined, earlyBox: options.earlyBox, ...randomFor(options, side) })
     const ctx = createContext(page, page.locator(SELECTORS[side]).first(), side)
     if (sync) {
       try {

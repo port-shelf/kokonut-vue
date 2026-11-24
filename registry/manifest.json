@@ -34,6 +34,11 @@
     "upstreamBlob": "a9f05d0b9fd70d39921e2d6ae194407a411d9ff1",
     "status": "ported"
   },
+  "background-paths": {
+    "upstreamPath": "components/kokonutui/background-paths.tsx",
+    "upstreamBlob": "db2383baf75bc0ece4ede929d6870bddd7f32da6",
+    "status": "ported"
+  },
   "bell-button": {
     "upstreamPath": "components/kokonutui/bell-button.tsx",
     "upstreamBlob": "aeac4befdaf586bad2aa1faf623d1df8bf0e0046",
@@ -74,6 +79,11 @@
     "upstreamBlob": "2db844dee07d0feed967b6c2255f4ebaeed70791",
     "status": "ported"
   },
+  "caustics-background": {
+    "upstreamPath": "components/kokonutui/caustics-background.tsx",
+    "upstreamBlob": "2c73f9db278b274b5e8e9ab172afdade4ea81121",
+    "status": "ported"
+  },
   "clip-trimmer": {
     "upstreamPath": "components/kokonutui/clip-trimmer.tsx",
     "upstreamBlob": "593af402fa24ee61fea156ea16612dfe49b728a6",
@@ -104,6 +114,16 @@
     "upstreamBlob": "79c37dad883bec3edaeb53f6e39d3bb99cec1c8d",
     "status": "ported"
   },
+  "dot-field": {
+    "upstreamPath": "components/kokonutui/dot-field.tsx",
+    "upstreamBlob": "da05673c074622efb78abce5fad0562c6c881753",
+    "status": "ported"
+  },
+  "drape-background": {
+    "upstreamPath": "components/kokonutui/drape-background.tsx",
+    "upstreamBlob": "561ec878c36d8f3bec346820728822e9105ff36a",
+    "status": "ported"
+  },
   "dynamic-text": {
     "upstreamPath": "components/kokonutui/dynamic-text.tsx",
     "upstreamBlob": "70f8d75b492b70e24ddcf7d2dfe471564b4ea0ea",
@@ -117,6 +137,11 @@
   "file-upload": {
     "upstreamPath": "components/kokonutui/file-upload.tsx",
     "upstreamBlob": "582a40fb36cc59ffb75d852eaed6d35f82ef6025",
+    "status": "ported"
+  },
+  "flow-field": {
+    "upstreamPath": "components/kokonutui/flow-field.tsx",
+    "upstreamBlob": "de515d4915c182eb93704c272b2f1ecd66374b58",
     "status": "ported"
   },
   "focal-point-picker": {
@@ -147,6 +172,11 @@
   "hold-button": {
     "upstreamPath": "components/kokonutui/hold-button.tsx",
     "upstreamBlob": "aa27ee1aea10b3caf0af92d5186806e0a9df9af3",
+    "status": "ported"
+  },
+  "ink-background": {
+    "upstreamPath": "components/kokonutui/ink-background.tsx",
+    "upstreamBlob": "3cd3ebadb92a8443ee6d0093196636e0d9e4d4a0",
     "status": "ported"
   },
   "inline-alert": {
@@ -249,6 +279,11 @@
     "upstreamBlob": "502e267d88b3e16beb2ca2034206010671ee8339",
     "status": "ported"
   },
+  "rain-glass-background": {
+    "upstreamPath": "components/kokonutui/rain-glass-background.tsx",
+    "upstreamBlob": "9e08b2243e89a2272c2e20655fd892c6d16b4bf9",
+    "status": "ported"
+  },
   "receipt-printer": {
     "upstreamPath": "components/kokonutui/receipt-printer.tsx",
     "upstreamBlob": "0e65532e63ebb6e129ade385f4cdecd54648aefa",
@@ -277,6 +312,11 @@
   "shadow-text": {
     "upstreamPath": "components/kokonutui/shadow-text.tsx",
     "upstreamBlob": "37254ae460ee61d33cc4127f364acb7979d7e402",
+    "status": "ported"
+  },
+  "shape-hero": {
+    "upstreamPath": "components/kokonutui/shape-hero.tsx",
+    "upstreamBlob": "e1590df5b222cb3ff023e575a2fd09cff41a86f1",
     "status": "ported"
   },
   "signature-pad": {
@@ -377,6 +417,11 @@
   "toolbar": {
     "upstreamPath": "components/kokonutui/toolbar.tsx",
     "upstreamBlob": "38a7d4af720680a1695fc004d962e743ef0684ea",
+    "status": "ported"
+  },
+  "topo-background": {
+    "upstreamPath": "components/kokonutui/topo-background.tsx",
+    "upstreamBlob": "64560eae6a3ff104ca3282d48f0f424a84fffe32",
     "status": "ported"
   },
   "type-writer": {

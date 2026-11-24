@@ -55,9 +55,10 @@ function parseValue(value: string): Rgb {
     const h = hex[1]!.length === 3 ? [...hex[1]!].map(x => x + x).join('') : hex[1]!
     return [0, 2, 4].map(i => Number.parseInt(h.slice(i, i + 2), 16) / 255) as Rgb
   }
-  const ok = /^oklch\(\s*([\d.]+)(%?)\s+([\d.]+)\s+([\d.]+)\s*\)$/.exec(v)
+  // 色相写 none 表示没有色相（Tailwind 的 zinc-50 是 oklch(98.5% 0 none)），按 0 算。
+  const ok = /^oklch\(\s*([\d.]+)(%?)\s+([\d.]+)\s+([\d.]+|none)\s*\)$/.exec(v)
   if (ok)
-    return oklchToRgb(Number(ok[1]) / (ok[2] ? 100 : 1), Number(ok[3]), Number(ok[4]))
+    return oklchToRgb(Number(ok[1]) / (ok[2] ? 100 : 1), Number(ok[3]), ok[4] === 'none' ? 0 : Number(ok[4]))
   const named = themeColors().get(v)
   if (named)
     return parseValue(named)

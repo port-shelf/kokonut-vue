@@ -230,7 +230,7 @@ project: kokonut-vue
 - [x] T12 批量移植 cards（17 个）
 - [x] T13 批量移植 inputs（16 个）
 - [x] T14 批量移植 navigation（10 个）、feedback（5 个）、media（5 个）
-- [ ] T15 批量移植 backgrounds（10 个）
+- [x] T15 批量移植 backgrounds（10 个）
 - [ ] T16 批量移植 ai（27 个）
 - [ ] T17 zh、ja、ko 的组件文案翻译和校对（FR-7）；完成后把 `pnpm check` 里 `i18n:check` 的 `--allow-missing-content` 去掉
 - [ ] T18 安装冒烟脚本：在全新项目里安装全部 116 个组件（FR-5）
@@ -308,3 +308,4 @@ project: kokonut-vue
 - 2026-11-22 移植 promise-toast 时发现：motion-v 给每个 motion 元素挂焦点监听，Chrome 因此把动画用的 SVG 元素当成 Tab 停靠点。已移植的组件里 avatar-picker（6 处）、location-picker（2）、save-button、undo-button 的 Tab 会多停在 SVG 上；给所有 motion SVG 元素（10 个组件）加了 `tabindex="-1"`，Tab 顺序和上游逐一核对一致。规则写进 porting.md，键盘步骤以后要断言 `document.activeElement`。
 - 2026-11-22 反馈类 5 个组件完成（promise-toast、inline-alert、save-status、empty-state、helpful-rating）。和上游的明显差别都来自对比度修正：empty-state 行里方块的渐变、helpful-rating 选中胶囊的颜色各深一级（白色图标或首字母要过 3:1 / 4.5:1）。已知残差：inline-alert 的文字插值节点数不同（1/64px）、save-status 的 CloudOff 图标版本、empty-state 导入进度条在假时钟下停在 0（真实时间正常）。
 - 2026-11-23 媒体类 5 个组件完成（clip-trimmer、synced-transcript、focal-point-picker、photo-straighten、contact-sheet；audio-player-card 是 Pro 预览，没有源码，不在范围内）。T14 完成。和上游的明显差别都来自对比度修正：画在照片上的控件图形（focal-point-picker 的准星、contact-sheet 的红圈和叉）加了半透明或纯黑描边，按截图里取样的照片像素算，保证对任何照片都过 3:1；photo-straighten 的 “Level” 徽章、contact-sheet 的 “Sent to edit” 底色各深一级；photo-straighten 的刻度尺滑块原来的聚焦环被 `mask-image` 裁掉看不见，改到外层。已知残差：clip-trimmer、focal-point-picker 页脚文字插值节点数不同（1/64px，focal-point-picker 已用拆节点实验确认）；photo-straighten 在 ±45° 时旋转照片的边缘 0.01–0.04%（Chrome 光栅化方式不同，两边都加 `will-change: transform` 后为 0.00%）。
+- 2026-11-23 背景类 9 个组件完成（dot-field、background-paths、shape-hero、flow-field、topo-background、drape-background、ink-background、caustics-background、rain-glass-background；halftone-background 在试点时已完成）。T15 完成。新定的对比度规则（用户确认）：画布图案上的文字按文字框里最坏的像素算；比笔画还细的图案（1–2px 的点、细线）按平均色算；粗图案持续盖在文字下、任何文字颜色都过不了时，在不达标的模式上给文字加底色同色的光晕。按此复查了 halftone-background，无需改动。由此产生的修正：dot-field、drape-background 说明文字加深，flow-field 演示文字加深（记录可以指向演示文件），caustics-background 暗色、rain-glass-background 亮暗两种模式的文字光晕。只在用户交互后片刻才盖到文字的（shape-hero 拖着的形状、ink-background 搅动的墨）不改。对比工具新增三项：`earlyBox`（挂载时按容器宽度布局的组件，盒子在页面开始解析时就注入）、`alignRandom`（拦掉上游的统计脚本，我们这边补取上游站点模块先取的随机数）、静止截图等挂载后的图片请求完成；`pnpm contrast` 能认 zinc-50。已知残差：两边 rAF 帧格错开不到一帧、上游懒挂载导致 `born` 差约 11ms（ink、caustics，实验确认）；shape-hero 拖动和 ink-background 搅动后的步骤是混沌系统，只记录。

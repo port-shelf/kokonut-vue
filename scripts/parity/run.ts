@@ -38,7 +38,7 @@ import { capture, launch, SELECTORS, VIEWPORT, viewportFor } from './page.ts'
 import { checkExceptions, checkFalsePositives, formatReport, judge } from './report.ts'
 import { serveDist } from './serve.ts'
 import { formatStepsReport, selectStepSlugs, stepsFailed } from './steps-report.ts'
-import { listStepFiles, loadSteps, runSteps, stepBox } from './steps-run.ts'
+import { listStepFiles, loadSteps, randomFor, runSteps, stepBox } from './steps-run.ts'
 
 const ROOT = resolve(import.meta.dirname, '../..')
 /** 有 syncStart 的组件，静止截图在挂载后推进多少假毫秒。 */
@@ -167,12 +167,12 @@ async function main(): Promise<void> {
       // 步骤文件里的选项对静止截图也生效：repaint 照用；有 syncStart 的（自动播放、循环的组件）加载期间暂停假时钟，
       // 两边在同一假时刻挂载，再一起推进 STATIC_SYNC_MS 截图，不受各自加载快慢影响。
       const stepOptions = stepSlugs.has(slug) ? (await loadSteps(slug)).options : {}
-      const open = { repaint: stepOptions.repaint, syncStart: !!stepOptions.syncStart, advanceMs: stepOptions.syncStart ? STATIC_SYNC_MS : 0, box: stepBox(stepOptions) }
+      const open = { repaint: stepOptions.repaint, syncStart: !!stepOptions.syncStart, advanceMs: stepOptions.syncStart ? STATIC_SYNC_MS : 0, box: stepBox(stepOptions), earlyBox: stepOptions.earlyBox }
       for (const scheme of schemes) {
         const context = await browser.newContext({ viewport: viewportFor(open.box), deviceScaleFactor: 1, colorScheme: scheme, reducedMotion: 'reduce', locale: 'en-US' })
         try {
-          const upstream = await capture(context, `${upstreamOrigin}/docs/${category}/${slug}`, SELECTORS.upstream, scheme, { ...open, css: stepOptions.upstreamCss })
-          const mine = await capture(context, ours(`docs/${category}/${slug}/`), SELECTORS.ours, scheme, open)
+          const upstream = await capture(context, `${upstreamOrigin}/docs/${category}/${slug}`, SELECTORS.upstream, scheme, { ...open, css: stepOptions.upstreamCss, ...randomFor(stepOptions, 'upstream') })
+          const mine = await capture(context, ours(`docs/${category}/${slug}/`), SELECTORS.ours, scheme, { ...open, ...randomFor(stepOptions, 'ours') })
           const compared = compareImages(upstream, mine)
           const dir = join(OUT, slug)
           mkdirSync(dir, { recursive: true })

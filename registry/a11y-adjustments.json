@@ -3583,5 +3583,139 @@
       "reason": "图形：在 12 张照片上沿红线取样（截图里取线下面的照片像素，每点取最差）：挑中圈在青绿湖水、雾、日落等照片上最低 1.00:1，圈上 25–47% 的点低于 3:1（暗色 red-500 同样）；淘汰叉落在压暗到 35% 的照片上，最低 1.11–2.0（亮色）、1.52–2.76（暗色），22–74% 的点低于 3:1。加 1px 黑色外描边（drop-shadow 四方向叠加，不改 DOM 和动画），红线贴着的永远是黑色：亮色 red-600 对黑 4.41、暗色 red-500 对黑 5.50。圈超出格子的部分压在 zinc-950 的胶片条（red-600 4.17，red-500 5.21）、白色 / zinc-900 的孔洞（red-600 对白 4.76，red-500 对 zinc-900 4.64），都达标，不用改。",
       "checkedAt": "2026-11-23"
     }
+  ],
+  "dot-field": [
+    {
+      "where": "默认内容的说明文字 “A halftone membrane. Swipe fast…”（16px；画布的点会画在它后面，axe 看不到画布）",
+      "file": "components/kokonut-vue/DotField/DotField.vue",
+      "upstream": "text-zinc-500 dark:text-zinc-400",
+      "ours": "text-zinc-800 dark:text-zinc-100",
+      "contrast": {
+        "light": { "background": "#a4a4a5（文字下面最深的点心）", "before": 1.94, "after": 5.98 },
+        "dark": { "background": "#666669（文字下面最亮的点心）", "before": 2.18, "after": 5.2 }
+      },
+      "reason": "文字：16px 不是大字。静态底色上 zinc-500 对白 4.83、zinc-400 对 zinc-950 7.56 都达标，但画布的点（空闲漂移、划动尾迹、冲击环的各帧）会画到文字后面：隐藏文字后在截图里取文字框内的底色像素，亮色最深 #a4a4a5、暗色最亮 #666669（点心，最坏情况；各时刻和各操作之后取最差）。zinc-500 对 #a4a4a5 只有 1.94:1，zinc-400 对 #666669 只有 2.18:1。zinc-700 对 #a4a4a5 4.20 仍不够，改 zinc-800（5.98:1）；暗色 zinc-200 只有 4.51 太贴边，改 zinc-100（5.20:1）。标题是大字（36–48px），zinc-900 对 #a4a4a5 7.12、zinc-100 对 #666669 5.20，已达标，不改。画布本身是 aria-hidden 的装饰，不算非文字对比度。",
+      "checkedAt": "2026-11-23"
+    }
+  ],
+  "shape-hero": [
+    {
+      "where": "橙色 “Topo” 胶囊里的白字（18px、font-medium；形状是 aria-hidden，但 axe 仍报 color-contrast）",
+      "file": "components/kokonut-vue/ShapeHero/defaults.ts",
+      "upstream": "bg-orange-500 text-white",
+      "ours": "bg-orange-700 text-white",
+      "contrast": {
+        "light": { "background": "orange-700 填充", "before": 2.89, "after": 5.23 },
+        "dark": { "background": "orange-700 填充", "before": 2.89, "after": 5.23 }
+      },
+      "reason": "文字：18px、字重 500，不是大字（要 18.66px 且 ≥700）。白字在 orange-500 上 2.89:1，orange-600 只有 3.59:1，改 orange-700 达到 5.23:1。只改这一个带字的胶囊（单独的 ACCENT_TEXT），没有字的橙色圆点保持 orange-500。亮暗两种配色里橙色填充不变，数值相同。",
+      "checkedAt": "2026-11-23"
+    }
+  ],
+  "flow-field": [
+    {
+      "where": "演示里的说明文字 “The air parts around your cursor…”（16px；文字只在演示里，组件没有默认内容；流线画在它后面，axe 看不到画布）",
+      "file": "../apps/docs/src/demos/flow-field.vue",
+      "upstream": "text-zinc-500 dark:text-zinc-400",
+      "ours": "text-zinc-600 dark:text-zinc-400",
+      "contrast": {
+        "light": { "background": "#e1e1e2（文字框内平均色，最深的一次取样）", "before": 3.69, "after": 5.91 },
+        "dark": { "background": "#2b2b2d（文字框内平均色，最亮的一次取样）", "before": 5.37, "after": 5.37 }
+      },
+      "reason": "文字：16px 不是大字。流线只有 1.2px 粗，比文字笔画细，按文字框内的平均色算（细图案规则，最坏像素时任何文字颜色都过不了）。隐藏文字后在静止、空闲漂移、指针停在文字上、划过文字、点击阵风、折线移动和移出的截图里取两行文字框内的底色：亮色平均色最深 #e1e1e2，暗色最亮 #2b2b2d（最坏单个像素亮色 #202023、暗色 #efeff0）。zinc-500 对 #e1e1e2 只有 3.69:1，改 zinc-600 达到 5.91:1。暗色 zinc-400 对 #2b2b2d 已有 5.37:1，不改，前后数值相同。标题是大字（36–48px），zinc-900 / zinc-100 已达标，不改。画布本身是 aria-hidden 的装饰，不算非文字对比度。",
+      "checkedAt": "2026-11-23"
+    }
+  ],
+  "drape-background": [
+    {
+      "where": "默认内容的说明文字 “A pleated curtain in a light breeze…”（16px；布画在它后面，axe 看不到画布）",
+      "file": "components/kokonut-vue/DrapeBackground/DrapeBackground.vue",
+      "upstream": "text-zinc-500 dark:text-zinc-400",
+      "ours": "text-zinc-600 dark:text-zinc-400",
+      "contrast": {
+        "light": { "background": "#d6d6da（文字下面最深的布面像素，即 shade 色 zinc-300）", "before": 3.33, "after": 5.33 },
+        "dark": { "background": "#27272a（文字下面最亮的布面像素，即 lit 色 zinc-800）", "before": 5.66, "after": 5.66 }
+      },
+      "reason": "文字：16px 不是大字。布是平滑的着色曲面，不是细图案，按文字框内最坏的像素算：隐藏文字后在静止、悬停、划过、抓住拖动、松手、点在文字上、移出和 10 秒空闲漂移的各帧里取两个文字元素的行框内像素，亮色最深 #d6d6da、暗色最亮 #27272a（着色器只在 lit 和 shade 两色之间插值，所以这就是理论极值，标题和说明文字各自取样结果相同）。亮色另外要在页面底色 zinc-100 上算（布被拉开后文字可能直接落在底色上）：zinc-500 对 zinc-100 只有 4.39:1，对 #d6d6da 只有 3.33:1，改 zinc-600 对 #d6d6da 达到 5.33:1（对 zinc-100 更高）。暗色 zinc-400 对 #27272a 已有 5.66:1，不改，前后数值相同。标题是大字（36–48px），zinc-900 对 #d6d6da 12.23:1、zinc-100 对 #27272a 13.53:1，已达标，不改。画布本身是 aria-hidden 的装饰，不算非文字对比度。",
+      "checkedAt": "2026-11-23"
+    }
+  ],
+  "caustics-background": [
+    {
+      "where": "标题 “Swim before work.”（响应式 48–72px，大字；焦散的亮线画在它后面，axe 看不到画布）",
+      "file": "components/kokonut-vue/CausticsBackground/CausticsBackground.vue",
+      "upstream": "tracking-[-0.045em] sm:text-7xl",
+      "ours": "tracking-[-0.045em] sm:text-7xl dark:[text-shadow:0_0_5px_#06201f,0_0_5px_#06201f,0_0_5px_#06201f,0_0_12px_#06201f,0_0_12px_#06201f,0_0_12px_#06201f]",
+      "contrast": {
+        "light": { "background": "#c0d6d5（文字笔画周围最坏的像素）", "before": 11.66, "after": 11.66 },
+        "dark": { "background": "#3ea89d（光晕前笔画周围最坏的像素，即着色器的亮色）；光晕后 #2a7a72", "before": 2.76, "after": 4.88 }
+      },
+      "largeText": true,
+      "reason": "大字（48–72px，要 3:1）。亮色不改：zinc-900 对最坏像素 #c0d6d5 是 11.66:1。暗色里焦散的亮线是粗图案（核心约 20px，比笔画粗），而且一直在飘：隐藏文字后取静止、空闲漂移、首滴雨、单击、14 次连点、三次横扫、悬停的约 40 秒各帧里笔画外扩 2px 内的底色像素，最亮的是着色器的亮色 #3ea89d（环波峰处 c=1）。白字对它只有 2.76:1（纯白也只有 2.88:1）；空闲时也有 #399c92（3.17:1）。文字颜色没法同时过浅色亮线（#3ea89d）和深色水底（#06201f，4.5:1 要求文字亮度至少 0.23，而对亮线 4.5:1 要求至多 0.03），所以给文字加水底色 #06201f 的柔和光晕（text-shadow，只加在暗色）：3 层 5px 加 3 层 12px，笔画周围最坏像素降到 #2a7a72，4.88:1，留有余量。文字颜色不变。画布本身是 aria-hidden 的装饰，不算非文字对比度。",
+      "checkedAt": "2026-11-23"
+    },
+    {
+      "where": "默认内容的说明文字 “Book a lane at any of 40 city pools…”（16px；焦散画在它后面，axe 看不到画布）",
+      "file": "components/kokonut-vue/CausticsBackground/CausticsBackground.vue",
+      "upstream": "leading-relaxed dark:text-zinc-300\"",
+      "ours": "leading-relaxed dark:text-zinc-300 dark:[text-shadow:0_0_5px_#06201f,0_0_5px_#06201f,0_0_5px_#06201f,0_0_5px_#06201f,0_0_5px_#06201f,0_0_5px_#06201f,0_0_5px_#06201f,0_0_5px_#06201f,0_0_5px_#06201f,0_0_5px_#06201f,0_0_5px_#06201f,0_0_5px_#06201f,0_0_12px_#06201f,0_0_12px_#06201f,0_0_12px_#06201f,0_0_12px_#06201f,0_0_12px_#06201f,0_0_12px_#06201f,0_0_12px_#06201f,0_0_12px_#06201f]",
+      "contrast": {
+        "light": { "background": "#c0d6d5（文字笔画周围最坏的像素）", "before": 5.08, "after": 5.08 },
+        "dark": { "background": "#3ea89d（光晕前笔画周围最坏的像素）；光晕后 #1e5f59", "before": 1.95, "after": 5.01 }
+      },
+      "reason": "文字：16px 不是大字。亮色不改：zinc-600 对最坏像素 #c0d6d5 是 5.08:1（理论最深的水底 #bdd3d2 上是 4.94:1）。暗色同标题：焦散亮线（粗图案，一直在飘）最亮 #3ea89d，zinc-300 对它只有 1.95:1，空闲时也只有 3.02:1（#2f847c），没有任何文字颜色能同时过亮线和水底。加水底色 #06201f 的光晕（text-shadow，只加在暗色）：12 层 5px 加 8 层 12px。笔画外扩 2px 内的最坏像素在同样约 40 秒的采样里是 #1e5f59，5.01:1。更弱的光晕不够：只用 10 层 6px 是 2.66:1，5px 加 12px 各 8 层和 4 层是 3.45:1。文字颜色不变。画布本身是 aria-hidden 的装饰，不算非文字对比度。",
+      "checkedAt": "2026-11-23"
+    },
+    {
+      "where": "幽灵链接 “Find a pool”（14px，直接落在焦散上；axe 看不到画布）",
+      "file": "components/kokonut-vue/CausticsBackground/CausticsBackground.vue",
+      "upstream": "dark:hover:bg-white/10 dark:hover:text-zinc-50\"",
+      "ours": "dark:hover:bg-white/10 dark:hover:text-zinc-50 dark:[text-shadow:0_0_5px_#06201f,0_0_5px_#06201f,0_0_5px_#06201f,0_0_5px_#06201f,0_0_5px_#06201f,0_0_5px_#06201f,0_0_5px_#06201f,0_0_5px_#06201f,0_0_5px_#06201f,0_0_5px_#06201f,0_0_5px_#06201f,0_0_5px_#06201f,0_0_12px_#06201f,0_0_12px_#06201f,0_0_12px_#06201f,0_0_12px_#06201f,0_0_12px_#06201f,0_0_12px_#06201f,0_0_12px_#06201f,0_0_12px_#06201f]",
+      "contrast": {
+        "light": { "background": "#b6c9ca（文字笔画周围最坏的像素，含按钮投下的影子）", "before": 6.06, "after": 6.06 },
+        "dark": { "background": "#57afa6（光晕前笔画周围最坏的像素：指针停在链接上时亮线加上 hover 底色）；光晕后 #3e5151", "before": 1.76, "after": 5.68 }
+      },
+      "reason": "文字：14px 不是大字。亮色不改：zinc-700 对最坏像素 #b6c9ca 是 6.06:1。暗色同说明文字：zinc-300 对亮线 #3ea89d 只有 1.95:1，加上 hover 底色（white/10）的亮线 #57afa6 只有 1.76:1，空闲时 #35867e 也只有 2.92:1。加同一个水底色光晕（12 层 5px 加 8 层 12px，只加在暗色）后，笔画外扩 2px 内的最坏像素是 #3e5151（悬停底色上），5.68:1；空闲时最坏 #0c3734，8.82:1。取样时统一用 zinc-300 算，悬停时实际文字色是更亮的 zinc-50，比表里的数值更高。文字颜色不变。画布本身是 aria-hidden 的装饰，不算非文字对比度。",
+      "checkedAt": "2026-11-23"
+    }
+  ],
+  "rain-glass-background": [
+    {
+      "where": "标题 “Stay in when it rains.”（响应式 48–72px，大字；雨滴和雾画在它后面，axe 看不到画布）",
+      "file": "components/kokonut-vue/RainGlassBackground/RainGlassBackground.vue",
+      "upstream": "tracking-[-0.045em] sm:text-7xl\"",
+      "ours": "tracking-[-0.045em] sm:text-7xl [text-shadow:0_0_5px_#e4e4e7,0_0_5px_#e4e4e7,0_0_5px_#e4e4e7,0_0_12px_#e4e4e7,0_0_12px_#e4e4e7,0_0_12px_#e4e4e7] dark:[text-shadow:0_0_5px_#18181b,0_0_5px_#18181b,0_0_5px_#18181b,0_0_12px_#18181b,0_0_12px_#18181b,0_0_12px_#18181b]",
+      "contrast": {
+        "light": { "background": "#303235（光晕前笔画周围最坏的像素，深色雨滴的边）；光晕后 #95959a", "before": 1.38, "after": 5.95 },
+        "dark": { "background": "#ffffff（光晕前笔画周围最坏的像素，雨滴的高光）；光晕后 #717a82", "before": 1.04, "after": 4.18 }
+      },
+      "largeText": true,
+      "reason": "大字（48–72px，要 3:1）。雨滴是粗图案（5–16px 的透镜，比笔画粗），一直在照片上，并且每滴把照片里的暗部或亮部放大：隐藏文字后取静止、空闲漂移、擦拭后、悬停的约 25 秒各帧里笔画外扩 2px 内的底色像素，亮色里最暗的是深色雨滴的边（#303235，zinc-900 文字 1.38:1），暗色里最亮的是雨滴的高光（#ffffff，zinc-50 文字 1.04:1）。文字下的雾化照片均值是中间调（亮色约 #bdbbb8，暗色约 #454340），没有任何文字颜色能同时过这些极值和照片：给文字加根元素底色的柔和光晕（text-shadow，亮色 zinc-200 #e4e4e7，暗色 zinc-900 #18181b，两个模式都加）：3 层 5px 加 3 层 12px，笔画周围最坏像素亮色升到 #95959a（5.95:1），暗色升到 #717a82（4.18:1，大字要 3:1，留有余量）。2 层加 2 层时暗色只有 3.17:1，所以取 3 层。文字颜色不变。画布本身是 aria-hidden 的装饰，不算非文字对比度。",
+      "checkedAt": "2026-11-23"
+    },
+    {
+      "where": "默认内容的说明文字 “Cabins two hours from the city…”（16px；雨滴画在它后面，axe 看不到画布）",
+      "file": "components/kokonut-vue/RainGlassBackground/RainGlassBackground.vue",
+      "upstream": "leading-relaxed dark:text-zinc-300\"",
+      "ours": "leading-relaxed dark:text-zinc-300 [text-shadow:0_0_5px_#e4e4e7,0_0_5px_#e4e4e7,0_0_5px_#e4e4e7,0_0_5px_#e4e4e7,0_0_5px_#e4e4e7,0_0_5px_#e4e4e7,0_0_5px_#e4e4e7,0_0_5px_#e4e4e7,0_0_5px_#e4e4e7,0_0_5px_#e4e4e7,0_0_5px_#e4e4e7,0_0_5px_#e4e4e7,0_0_5px_#e4e4e7,0_0_5px_#e4e4e7,0_0_5px_#e4e4e7,0_0_5px_#e4e4e7,0_0_12px_#e4e4e7,0_0_12px_#e4e4e7,0_0_12px_#e4e4e7,0_0_12px_#e4e4e7,0_0_12px_#e4e4e7,0_0_12px_#e4e4e7,0_0_12px_#e4e4e7,0_0_12px_#e4e4e7,0_0_12px_#e4e4e7,0_0_12px_#e4e4e7,0_0_12px_#e4e4e7,0_0_12px_#e4e4e7] dark:[text-shadow:0_0_5px_#18181b,0_0_5px_#18181b,0_0_5px_#18181b,0_0_5px_#18181b,0_0_5px_#18181b,0_0_5px_#18181b,0_0_5px_#18181b,0_0_5px_#18181b,0_0_5px_#18181b,0_0_5px_#18181b,0_0_5px_#18181b,0_0_5px_#18181b,0_0_12px_#18181b,0_0_12px_#18181b,0_0_12px_#18181b,0_0_12px_#18181b,0_0_12px_#18181b,0_0_12px_#18181b,0_0_12px_#18181b,0_0_12px_#18181b,0_0_5px_#18181b,0_0_5px_#18181b,0_0_5px_#18181b,0_0_5px_#18181b,0_0_12px_#18181b,0_0_12px_#18181b,0_0_12px_#18181b,0_0_12px_#18181b]",
+      "contrast": {
+        "light": { "background": "#3c3e41（光晕前笔画周围最坏的像素，深色雨滴的边）；光晕后 #c0c1c5", "before": 1.03, "after": 5.82 },
+        "dark": { "background": "#bfffff（光晕前笔画周围最坏的像素，雨滴的高光）；光晕后 #1e3a3a", "before": 1.34, "after": 8.25 }
+      },
+      "reason": "文字：16px 不是大字。雨滴是粗图案（5–16px 的透镜，比笔画粗），一直在文字下面：隐藏文字后取静止、空闲漂移、擦拭后、悬停的约 25 秒各帧里笔画外扩 2px 内的底色像素，亮色里最暗 #3c3e41（zinc-700 文字 1.03:1），暗色里最亮 #bfffff（zinc-300 文字 1.34:1），文字下照片的均值是中间调，没有任何文字颜色能同时过极值和照片。给文字加根元素底色的柔和光晕（text-shadow，亮色 zinc-200 #e4e4e7：16 层 5px 加 12 层 12px；暗色 zinc-900 #18181b：同样 16 层 5px 加 12 层 12px），笔画周围最坏像素亮色升到 #c0c1c5（5.82:1），暗色升到 #1e3a3a（8.25:1）。12 加 8 层的余量太小：亮色 4.54–4.70:1，暗色擦拭后某一帧最坏 #605b58 只有 4.53:1，所以两个模式都取 16 加 12。文字颜色不变。画布本身是 aria-hidden 的装饰，不算非文字对比度。",
+      "checkedAt": "2026-11-23"
+    },
+    {
+      "where": "幽灵链接 “See the cabins”（14px，直接落在雨滴和照片上；axe 看不到画布）",
+      "file": "components/kokonut-vue/RainGlassBackground/RainGlassBackground.vue",
+      "upstream": "dark:hover:bg-white/10 dark:hover:text-zinc-50\"",
+      "ours": "dark:hover:bg-white/10 dark:hover:text-zinc-50 [text-shadow:0_0_5px_#e4e4e7,0_0_5px_#e4e4e7,0_0_5px_#e4e4e7,0_0_5px_#e4e4e7,0_0_5px_#e4e4e7,0_0_5px_#e4e4e7,0_0_5px_#e4e4e7,0_0_5px_#e4e4e7,0_0_5px_#e4e4e7,0_0_5px_#e4e4e7,0_0_5px_#e4e4e7,0_0_5px_#e4e4e7,0_0_12px_#e4e4e7,0_0_12px_#e4e4e7,0_0_12px_#e4e4e7,0_0_12px_#e4e4e7,0_0_12px_#e4e4e7,0_0_12px_#e4e4e7,0_0_12px_#e4e4e7,0_0_12px_#e4e4e7] dark:[text-shadow:0_0_5px_#18181b,0_0_5px_#18181b,0_0_5px_#18181b,0_0_5px_#18181b,0_0_5px_#18181b,0_0_5px_#18181b,0_0_5px_#18181b,0_0_5px_#18181b,0_0_5px_#18181b,0_0_5px_#18181b,0_0_5px_#18181b,0_0_5px_#18181b,0_0_12px_#18181b,0_0_12px_#18181b,0_0_12px_#18181b,0_0_12px_#18181b,0_0_12px_#18181b,0_0_12px_#18181b,0_0_12px_#18181b,0_0_12px_#18181b]",
+      "contrast": {
+        "light": { "background": "#4a958a（光晕前笔画周围最坏的像素，深色雨滴落在湖面上）；光晕后 #c3d3d4", "before": 2.97, "after": 6.77 },
+        "dark": { "background": "#91e9da（光晕前笔画周围最坏的像素，雨滴的高光）；光晕后 #1d3635", "before": 1.05, "after": 8.71 }
+      },
+      "reason": "文字：14px 不是大字。链接直接落在雨滴和照片上，雨滴是粗图案：隐藏文字后取静止、空闲漂移、擦拭后、悬停的约 25 秒各帧里笔画外扩 2px 内的底色像素，亮色里最暗 #4a958a（zinc-700 文字 2.97:1，湖面的深青色加深色雨滴；另一次采样的静止帧是 4.89:1，随雨滴位置变化），暗色里最亮 #91e9da（zinc-300 文字 1.05:1）。没有任何文字颜色能同时过极值和照片。加同样的根元素底色光晕（亮色 zinc-200、暗色 zinc-900，各 12 层 5px 加 8 层 12px），笔画周围最坏像素亮色升到 #c3d3d4（6.77:1），暗色升到 #1d3635（8.71:1）。取样时统一用 zinc-700 / zinc-300 算，悬停时暗色实际文字色是更亮的 zinc-50，亮色是更深的 zinc-900，比表里的数值更高。文字颜色不变。画布本身是 aria-hidden 的装饰，不算非文字对比度。",
+      "checkedAt": "2026-11-23"
+    }
   ]
 }
