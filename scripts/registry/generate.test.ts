@@ -40,7 +40,7 @@ describe('generateRegistry', () => {
     expect(errors).toEqual([])
     expect(JSON.parse(json).items[0].registryDependencies).toEqual([
       'button',
-      'https://kokonut-vue.github.io/kokonut-vue/r/use-helper.json',
+      'https://port-shelf.github.io/kokonut-vue/r/use-helper.json',
     ])
   })
 

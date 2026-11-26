@@ -26,7 +26,7 @@ A one-to-one Vue 3 port of all 116 Kokonut UI components, distributed as a shadc
 
 ## Capabilities and Constraints
 
-- Deployed as a static site on GitHub Pages at `https://kokonut-vue.github.io/kokonut-vue/`; every route is prerendered, no server rewrites.
+- Deployed as a static site on GitHub Pages at `https://port-shelf.github.io/kokonut-vue/`; every route is prerendered, no server rewrites.
 - Four locales: en (source), zh, ja, ko. Per-component copy is only title, description and keywords.
 - Primary viewport: a 13-inch laptop browser window, about 1280×720. Wider screens are secondary.
 - Components and docs use Tailwind CSS v4.

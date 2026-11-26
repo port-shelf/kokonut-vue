@@ -9,8 +9,8 @@ describe('renderLlmsTxt', () => {
         { name: 'utils', type: 'registry:lib', title: 'cn', description: 'Class merging.' },
       ],
     })
-    expect(text).toContain('## Composables\n\n- [use-mobile](https://kokonut-vue.github.io/kokonut-vue/r/use-mobile.json): Mobile breakpoint.')
-    expect(text).toContain('- [cn](https://kokonut-vue.github.io/kokonut-vue/r/utils.json): Class merging.')
+    expect(text).toContain('## Composables\n\n- [use-mobile](https://port-shelf.github.io/kokonut-vue/r/use-mobile.json): Mobile breakpoint.')
+    expect(text).toContain('- [cn](https://port-shelf.github.io/kokonut-vue/r/utils.json): Class merging.')
     expect(text).not.toContain('## Components')
     expect(text).toContain('npx shadcn-vue@latest add @kokonut-vue/<name>')
   })

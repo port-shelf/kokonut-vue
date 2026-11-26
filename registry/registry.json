@@ -1,7 +1,7 @@
 {
   "$schema": "https://shadcn-vue.com/schema/registry.json",
   "name": "kokonut-vue",
-  "homepage": "https://kokonut-vue.github.io/kokonut-vue",
+  "homepage": "https://port-shelf.github.io/kokonut-vue",
   "items": [
     {
       "name": "utils",
@@ -94,7 +94,7 @@
       ],
       "registryDependencies": [
         "dropdown-menu",
-        "https://kokonut-vue.github.io/kokonut-vue/r/use-auto-resize-textarea.json",
+        "https://port-shelf.github.io/kokonut-vue/r/use-auto-resize-textarea.json",
         "textarea"
       ],
       "files": [
@@ -2822,7 +2822,7 @@
       ],
       "registryDependencies": [
         "dropdown-menu",
-        "https://kokonut-vue.github.io/kokonut-vue/r/use-auto-resize-textarea.json",
+        "https://port-shelf.github.io/kokonut-vue/r/use-auto-resize-textarea.json",
         "textarea"
       ],
       "files": [

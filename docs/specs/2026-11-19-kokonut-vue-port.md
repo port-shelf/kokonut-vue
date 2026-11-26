@@ -68,7 +68,7 @@ project: kokonut-vue
 ## 5. 功能需求
 
 ### FR-1 仓库骨架
-- 描述：在 `kokonut-vue/kokonut-vue` 新建 pnpm monorepo，包含 `registry/`（组件源码）、`apps/docs`（文档站）、`scripts/`（同步和检查脚本）。
+- 描述：在 `port-shelf/kokonut-vue` 新建 pnpm monorepo，包含 `registry/`（组件源码）、`apps/docs`（文档站）、`scripts/`（同步和检查脚本）。
 - 规则：Node 版本和 pnpm catalogs 的写法照抄 astryx-vue；运行时依赖只有 `vue`、`motion-v`、`@lucide/vue`、`clsx`、`tailwind-merge`、`class-variance-authority`、`reka-ui`；`package.json` 的 `upstream` 字段记录上游提交。
 - 验收：
   - [x] Given 刚克隆的仓库 When 执行 `pnpm install && pnpm check` Then 全部通过。
@@ -123,7 +123,7 @@ project: kokonut-vue
   - [ ] Given 一个没装过 shadcn-vue 组件的项目 When 安装 `@kokonut-vue/ai-prompt` Then textarea 和 dropdown-menu 被自动装上，组件可以运行。
 
 ### FR-5 Registry 构建与校验
-- 描述：`registry/registry.json` 由 `scripts/registry/generate.ts` 根据 `registry/items.ts` 和源码里的 import 生成（提交进仓库，`pnpm registry:check` 校验它是最新的），然后用 `shadcn-vue build --cwd registry` 输出到 `apps/docs/public/r/*.json`，再随文档站一起部署。用户在 `components.json` 里配置 `"@kokonut-vue": "https://kokonut-vue.github.io/kokonut-vue/r/{name}.json"` 后，就可以按命名空间安装；也支持直接用 URL 安装。
+- 描述：`registry/registry.json` 由 `scripts/registry/generate.ts` 根据 `registry/items.ts` 和源码里的 import 生成（提交进仓库，`pnpm registry:check` 校验它是最新的），然后用 `shadcn-vue build --cwd registry` 输出到 `apps/docs/public/r/*.json`，再随文档站一起部署。用户在 `components.json` 里配置 `"@kokonut-vue": "https://port-shelf.github.io/kokonut-vue/r/{name}.json"` 后，就可以按命名空间安装；也支持直接用 URL 安装。
 - 规则：
   - 条目只手写名字、类型、文件和描述；`dependencies` 和 `registryDependencies` 从 import 推导，所以不会和代码不一致（比上游手写再校验更省事）。
   - npm 包必须在根 `package.json` 里以 `catalog:runtime` 声明，否则报错；`vue` 由用户提供，不写进依赖。
@@ -173,7 +173,7 @@ project: kokonut-vue
   - [ ] 例外清单不超过 15 个组件，而且每个都有人工核对记录。
 
 ### FR-10 发布与部署
-- 描述：文档站和 `/r/*.json` 一起用 GitHub Actions 部署到 GitHub Pages，地址 `https://kokonut-vue.github.io/kokonut-vue/`（项目站点，Vite 的 `base` 设为 `/kokonut-vue/`）。每个路由都预渲染出自己的 `index.html`，另生成 `404.html`，不依赖服务器重写。README 提供中英两种语言，顶部写明"非官方移植，与 Kokonut UI 无隶属关系"；`THIRD_PARTY_NOTICES.md` 附上上游的 MIT 许可证全文。
+- 描述：文档站和 `/r/*.json` 一起用 GitHub Actions 部署到 GitHub Pages，地址 `https://port-shelf.github.io/kokonut-vue/`（项目站点，Vite 的 `base` 设为 `/kokonut-vue/`）。每个路由都预渲染出自己的 `index.html`，另生成 `404.html`，不依赖服务器重写。README 提供中英两种语言，顶部写明"非官方移植，与 Kokonut UI 无隶属关系"；`THIRD_PARTY_NOTICES.md` 附上上游的 MIT 许可证全文。
 - 验收：
   - [ ] Given 线上站点 When 在全新项目中执行 `npx shadcn-vue@latest add @kokonut-vue/hold-button` Then 安装成功并能渲染。
 
@@ -184,7 +184,7 @@ project: kokonut-vue
 - `registry/manifest.json`：`{ [条目名]: { upstreamPath, upstreamBlob, status: "ported" | "deprecated" } }`，包括组件、composable 和 utils。分类从 catalog.json 取，不重复记。
 - `package.json` 里的 `upstream` 字段：`{ repository, commit, syncedAt }`。
 - `registry/parity-exceptions.json`：`{ [slug]: { reason, checkedAt } }`，最多 15 个，`pnpm parity` 会检查格式。
-- 线上地址：`https://kokonut-vue.github.io/kokonut-vue/r/<slug>.json`。地址只在 `apps/docs/site.config.ts` 里定义一次，脚本和文档页都从这里读取。
+- 线上地址：`https://port-shelf.github.io/kokonut-vue/r/<slug>.json`。地址只在 `apps/docs/site.config.ts` 里定义一次，脚本和文档页都从这里读取。
 
 ## 7. 界面与交互
 - 文档站布局沿用上游：左侧是分类侧边栏，中间是正文，组件页内用标签页切换演示和代码。视觉风格尽量贴近上游，让用户一眼认出是 Kokonut 的 Vue 版，同时页面上始终标明"非官方"。
@@ -245,7 +245,7 @@ project: kokonut-vue
   - 上游配色对比度不足时修改并记录，而不是保持和上游完全一致（2026-11-19 用户确认）。
 - 假设：
   - 以后如果换成自定义域名，GitHub Pages 会把 github.io 地址 301 跳转到新域名，已经配置旧地址的用户仍能安装；但 `components.json` 里的地址最好在文档里提示更新。
-  - 本地目录为 `/Users/tu/code/github/kokonut-vue`，GitHub 组织 `kokonut-vue` 由用户自己创建；用户自己提交代码。
+  - 本地目录为 `/Users/tu/code/github/kokonut-vue`，GitHub 仓库 `port-shelf/kokonut-vue`（用户已有的移植组织）；用户自己提交代码。
   - registry 的样式目录名用 `kokonut-vue`，不跟 shadcn 的 `new-york` 等风格名挂钩，因为上游只有一种风格。
   - 一致性以上游线上演示页（kokonutui.com）为基准，而不是本地跑上游代码；如果上游页面结构不便于截图，就本地运行上游锁定提交。
   - 不主动联系上游作者；MIT 许可允许移植，等项目上线后再考虑联系。
@@ -310,3 +310,4 @@ project: kokonut-vue
 - 2026-11-23 媒体类 5 个组件完成（clip-trimmer、synced-transcript、focal-point-picker、photo-straighten、contact-sheet；audio-player-card 是 Pro 预览，没有源码，不在范围内）。T14 完成。和上游的明显差别都来自对比度修正：画在照片上的控件图形（focal-point-picker 的准星、contact-sheet 的红圈和叉）加了半透明或纯黑描边，按截图里取样的照片像素算，保证对任何照片都过 3:1；photo-straighten 的 “Level” 徽章、contact-sheet 的 “Sent to edit” 底色各深一级；photo-straighten 的刻度尺滑块原来的聚焦环被 `mask-image` 裁掉看不见，改到外层。已知残差：clip-trimmer、focal-point-picker 页脚文字插值节点数不同（1/64px，focal-point-picker 已用拆节点实验确认）；photo-straighten 在 ±45° 时旋转照片的边缘 0.01–0.04%（Chrome 光栅化方式不同，两边都加 `will-change: transform` 后为 0.00%）。
 - 2026-11-23 背景类 9 个组件完成（dot-field、background-paths、shape-hero、flow-field、topo-background、drape-background、ink-background、caustics-background、rain-glass-background；halftone-background 在试点时已完成）。T15 完成。新定的对比度规则（用户确认）：画布图案上的文字按文字框里最坏的像素算；比笔画还细的图案（1–2px 的点、细线）按平均色算；粗图案持续盖在文字下、任何文字颜色都过不了时，在不达标的模式上给文字加底色同色的光晕。按此复查了 halftone-background，无需改动。由此产生的修正：dot-field、drape-background 说明文字加深，flow-field 演示文字加深（记录可以指向演示文件），caustics-background 暗色、rain-glass-background 亮暗两种模式的文字光晕。只在用户交互后片刻才盖到文字的（shape-hero 拖着的形状、ink-background 搅动的墨）不改。对比工具新增三项：`earlyBox`（挂载时按容器宽度布局的组件，盒子在页面开始解析时就注入）、`alignRandom`（拦掉上游的统计脚本，我们这边补取上游站点模块先取的随机数）、静止截图等挂载后的图片请求完成；`pnpm contrast` 能认 zinc-50。已知残差：两边 rAF 帧格错开不到一帧、上游懒挂载导致 `born` 差约 11ms（ink、caustics，实验确认）；shape-hero 拖动和 ink-background 搅动后的步骤是混沌系统，只记录。
 - 2026-11-25 ai 类 26 个组件完成（ai-input-search、ai-loading、ai-text-loading、ai-voice、ai-tool-approval、ai-tool-calls、ai-checkout、ai-connect、ai-send、ai-schedule、ai-attachment、ai-code-run、ai-order-status、ai-handoff、ai-context-meter、ai-citations、ai-diff-review、ai-model-selector、ai-token-alternatives、ai-branches、ai-agent-lanes、ai-inline-edit、ai-message-queue、ai-redact、ai-memory、ai-autocomplete；ai-prompt 在试点时已完成），116 个组件全部移植。T16 完成。和上游的明显差别都来自无障碍修正（27 个组件共 192 条记录）：浅灰文字和占位符加深一级；上游全局 `button { outline: none }` 让很多按钮完全没有键盘焦点指示，或只有约 1.1:1 的底色，补了 2px 聚焦环；聚焦环一律从步骤截图的像素读数，不按类名算。用户决定（2026-11-24）：ai-loading、ai-text-loading 的逐字闪烁波浪，ai-code-run 播放中未执行行的调暗（以及 ai-agent-lanes 未开始车道标签的调暗、流式写入时正在淡入的词）都是播放中的临时状态，按上游保留，axe 用新的 `exclude` 只排除这些元素。ai-message-queue 的拖动排序：起初看起来是 motion-v 的 Reorder 有问题，用户先选了自己实现拖动；随后查明真正原因是上游 `uid()` 生成的 id 和演示初始队列重复（Vue 的 keyed diff 因此出错），修掉后 motion-v 的 Reorder 和上游逐帧一致，用户改选回 Reorder（2026-11-25）。顺带修正的已提交组件：ai-prompt 的聚焦环（亮色 2.16:1、暗色被 `dark:ring-*` 盖住）、page-flip 翻页按钮暗色聚焦环（1.39 → 3.91），两者都是暗色基础色压过 `focus-visible` 颜色的同一个问题（`dark` 变体和 `:focus-visible` 特异性相同且更靠后）；ai-prompt 斜杠菜单的步骤改用键盘（鼠标点击传送到 body 的菜单项会被舞台拦截，偶发失败）。content.test 里“没移植的组件没有 API 元数据”改成检查 116 个都有。对比工具新增四项：`syncStart.staticMs`（静止截图的推进时刻，避开循环切换的瞬间）、步骤的 `fresh`（重新打开演示，覆盖互斥的终点分支）、误报清单的 `exclude`（只排除指定元素，其余规则照常扫）、同步起点的静止截图前先走完有终点的 Web Animations（全量复跑时 ai-tool-calls、ai-diff-review 的上游一侧停在 opacity 0 的进场动画起点，探针确认 finish 后正常；和步骤里的 `finishAnimations` 相同，只多走 50ms 让 motion 写入结束值）。已知残差：React 插值文本拆成多个文本节点（0.01–0.03%，多处用拆节点实验确认）、假时钟下 React 渲染滞后导致的时间读数和播放头（只出现在 info 帧）、ai-branches 静止截图里 `pathLength` 画线未画完（0.02–0.03%，推进时钟后 0.00%）、线上上游偶尔把 ai-inline-edit 的编辑条停在 opacity 0（步骤里只对上游补一次重渲染，静止截图出现时重跑）。
+- 2026-11-26 仓库放到用户已有的移植组织 `port-shelf` 下（`port-shelf/kokonut-vue`，公开），不新建 `kokonut-vue` 组织（用户决定）。站点和注册表地址改为 `https://port-shelf.github.io/kokonut-vue/`，项目站点的 `base` 仍是 `/kokonut-vue/`；安装用的命名空间 `@kokonut-vue` 不变。

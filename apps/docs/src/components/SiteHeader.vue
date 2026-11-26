@@ -28,7 +28,7 @@ const { locale, t } = useI18n()
       <RouterLink :to="`/${locale}/docs/installation`" active-class="" exact-active-class="" :aria-current="$route.name === 'installation' ? 'page' : undefined">
         {{ t('nav.installation') }}
       </RouterLink>
-      <a href="https://github.com/kokonut-vue/kokonut-vue">GitHub</a>
+      <a href="https://github.com/port-shelf/kokonut-vue">GitHub</a>
     </nav>
     <div class="header-end">
       <SearchBox />
