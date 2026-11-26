@@ -3,7 +3,14 @@ import type { StepContext } from '../step.ts'
 import { advanceClock, defineStepOptions, defineSteps } from '../step.ts'
 
 // 演示比默认的 400px 容器高（书 3:2 加页码行），加高容器，整个演示都参与比较。
-export const options = defineStepOptions({ box: { height: 560 } })
+// upstreamCss：上下页按钮的聚焦环（a11y-adjustments.json 里 page-flip 的记录）。上游是 focus-visible:ring-emerald-700/50，
+// 暗色下还被 dark:ring-white/15 盖过；我们两种模式都是 emerald-700。
+export const options = defineStepOptions({
+  box: { height: 560 },
+  upstreamCss: [
+    '.preview-surface button.focus-visible\\:ring-emerald-700\\/50:focus-visible { --tw-ring-color: oklch(50.8% 0.118 165.612) !important; }',
+  ].join('\n'),
+})
 
 // 翻页是 motion 的 animate（rAF，受假时钟控制）；书本整体居中的位移是 CSS 过渡（500ms，走真实时间）。
 // 动画中途只用 info，落定后（假时钟走完、再等真实时间让居中过渡结束）才用 strict。
@@ -124,4 +131,14 @@ export default defineSteps([
     }
   }, advance: 0 },
   { name: 'start-settled', run: settle(0) },
+  // 聚焦后按一下 Shift，focus-visible 才会出现：上一页、下一页按钮的聚焦环。
+  { name: 'focus-next', run: async (ctx) => {
+    await leave(ctx)
+    await nav(ctx.root, 'Next page').focus()
+    await ctx.key('Shift')
+  }, advance: 300 },
+  { name: 'focus-prev', run: async ({ root, key }) => {
+    await nav(root, 'Previous page').focus()
+    await key('Shift')
+  }, advance: 300 },
 ])

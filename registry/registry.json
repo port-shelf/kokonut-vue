@@ -2810,6 +2810,1196 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "ai-input-search",
+      "type": "registry:component",
+      "title": "AI Input Search",
+      "description": "AI composer with a Tools menu (browse, investigate, draft, run code, reason), a model picker and a live trace that stacks each source's avatar as it is read.",
+      "dependencies": [
+        "@lucide/vue",
+        "motion-v"
+      ],
+      "registryDependencies": [
+        "dropdown-menu",
+        "https://kokonut-vue.github.io/kokonut-vue/r/use-auto-resize-textarea.json",
+        "textarea"
+      ],
+      "files": [
+        {
+          "path": "components/kokonut-vue/AiInputSearch/AiInputSearch.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiInputSearch/defaults.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiInputSearch/FileChip.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiInputSearch/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiInputSearch/ModelMenu.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiInputSearch/RunsLeft.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiInputSearch/SendStopButton.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiInputSearch/SourceAvatar.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiInputSearch/SourceList.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiInputSearch/SourceStack.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiInputSearch/ToolHeader.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiInputSearch/ToolPill.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiInputSearch/Trace.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiInputSearch/useContentWidth.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiInputSearch/utils.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ai-loading",
+      "type": "registry:component",
+      "title": "AI State Loading",
+      "description": "Agent progress as a list of steps with a live log, elapsed time and a summary when done.",
+      "dependencies": [
+        "@lucide/vue",
+        "motion-v"
+      ],
+      "files": [
+        {
+          "path": "components/kokonut-vue/AiLoading/AiLoading.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiLoading/demo.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiLoading/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiLoading/StepIcon.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiLoading/StepLog.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiLoading/StepRow.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiLoading/timing.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiLoading/utils.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiLoading/WaveText.vue",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ai-text-loading",
+      "type": "registry:component",
+      "title": "AI Text Loading",
+      "description": "AI thinking text with a soft wave through the letters and words that swap letter by letter.",
+      "dependencies": [
+        "motion-v"
+      ],
+      "files": [
+        {
+          "path": "components/kokonut-vue/AiTextLoading/AiTextLoading.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiTextLoading/index.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ai-voice",
+      "type": "registry:component",
+      "title": "AI Voice",
+      "description": "Voice input with a scrolling waveform, then a take you can play back, discard or send.",
+      "dependencies": [
+        "@lucide/vue",
+        "motion-v"
+      ],
+      "files": [
+        {
+          "path": "components/kokonut-vue/AiVoice/AiVoice.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiVoice/ButtonFaces.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiVoice/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiVoice/ReviewActions.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiVoice/utils.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ai-tool-approval",
+      "type": "registry:component",
+      "title": "AI Tool Approval",
+      "description": "Approve or deny an agent's tool calls. Destructive calls need a press and hold, and decided calls fold into a trace with their output.",
+      "dependencies": [
+        "@lucide/vue",
+        "motion-v"
+      ],
+      "files": [
+        {
+          "path": "components/kokonut-vue/AiToolApproval/AiToolApproval.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiToolApproval/ApprovalCard.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiToolApproval/demo.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiToolApproval/HoldToAllow.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiToolApproval/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiToolApproval/StatusIcon.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiToolApproval/ToolIcon.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiToolApproval/ToolInput.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiToolApproval/TraceLine.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiToolApproval/utils.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ai-tool-calls",
+      "type": "registry:component",
+      "title": "AI Tool Calls",
+      "description": "Tool calls inside a chat reply. Each call streams in as one row with a live timer, then they fold into a single line once the answer is ready.",
+      "dependencies": [
+        "@lucide/vue",
+        "motion-v"
+      ],
+      "files": [
+        {
+          "path": "components/kokonut-vue/AiToolCalls/AiToolCalls.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiToolCalls/CallRow.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiToolCalls/demo.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiToolCalls/IconStack.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiToolCalls/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiToolCalls/Spinner.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiToolCalls/useToolCalls.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiToolCalls/utils.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ai-checkout",
+      "type": "registry:component",
+      "title": "AI Checkout",
+      "description": "An order the assistant puts together, paid without leaving the chat. The button fills while the charge runs, then the card folds into a one-line receipt.",
+      "dependencies": [
+        "@lucide/vue",
+        "motion-v"
+      ],
+      "files": [
+        {
+          "path": "components/kokonut-vue/AiCheckout/AiCheckout.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiCheckout/AutoHeight.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiCheckout/Bag.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiCheckout/BagStack.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiCheckout/CardChip.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiCheckout/defaults.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiCheckout/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiCheckout/Line.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiCheckout/PayButton.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiCheckout/Receipt.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiCheckout/Rolling.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiCheckout/Stepper.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiCheckout/utils.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ai-connect",
+      "type": "registry:component",
+      "title": "AI Connect",
+      "description": "A tool call that stops because an app is not connected. Connect it right in the message, and the call picks up where it stopped.",
+      "dependencies": [
+        "@lucide/vue",
+        "motion-v"
+      ],
+      "files": [
+        {
+          "path": "components/kokonut-vue/AiConnect/AccessCard.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiConnect/AiConnect.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiConnect/AutoHeight.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiConnect/CallBand.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiConnect/defaults.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiConnect/GitHubMark.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiConnect/Handshake.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiConnect/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiConnect/Spinner.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiConnect/StateIcon.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiConnect/utils.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ai-send",
+      "type": "registry:component",
+      "title": "AI Send",
+      "description": "An email the assistant drafted, editable in place. Send starts a short countdown you can undo before anything goes out.",
+      "dependencies": [
+        "@lucide/vue",
+        "motion-v"
+      ],
+      "files": [
+        {
+          "path": "components/kokonut-vue/AiSend/AiSend.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiSend/AutoHeight.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiSend/defaults.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiSend/Field.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiSend/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiSend/SendButton.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiSend/utils.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ai-schedule",
+      "type": "registry:component",
+      "title": "AI Schedule",
+      "description": "Meeting times the assistant found, each with a strip of both calendars so you can see why it is free. Booking folds the list into the event.",
+      "dependencies": [
+        "@lucide/vue",
+        "motion-v"
+      ],
+      "files": [
+        {
+          "path": "components/kokonut-vue/AiSchedule/AiSchedule.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiSchedule/Avatar.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiSchedule/BookButton.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiSchedule/DayLanes.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiSchedule/defaults.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiSchedule/DrawnCheck.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiSchedule/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiSchedule/KeyDot.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiSchedule/SlotRow.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiSchedule/Spinner.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiSchedule/utils.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ai-attachment",
+      "type": "registry:component",
+      "title": "AI Attachment",
+      "description": "A file dropped into the chat uploads, then the assistant reads it page by page. Page citations in the answer light up the page they point at.",
+      "dependencies": [
+        "motion-v"
+      ],
+      "files": [
+        {
+          "path": "components/kokonut-vue/AiAttachment/AiAttachment.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiAttachment/Cite.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiAttachment/demo.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiAttachment/FileChip.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiAttachment/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiAttachment/Page.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiAttachment/SentText.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiAttachment/Spinner.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiAttachment/usePlayback.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiAttachment/utils.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ai-code-run",
+      "type": "registry:component",
+      "title": "AI Code Run",
+      "description": "The assistant runs a short Python script in the reply. A marker steps down the lines, the output prints, and the chart it draws grows in.",
+      "dependencies": [
+        "@lucide/vue",
+        "motion-v"
+      ],
+      "files": [
+        {
+          "path": "components/kokonut-vue/AiCodeRun/AiCodeRun.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiCodeRun/AutoHeight.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiCodeRun/Chart.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiCodeRun/demo.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiCodeRun/Highlight.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiCodeRun/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiCodeRun/StatusLabel.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiCodeRun/usePlayback.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiCodeRun/utils.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ai-order-status",
+      "type": "registry:component",
+      "title": "AI Order Status",
+      "description": "A live delivery card in the reply. The courier moves along the route while the ETA counts down, and the route turns green on arrival.",
+      "dependencies": [
+        "@lucide/vue",
+        "motion-v"
+      ],
+      "files": [
+        {
+          "path": "components/kokonut-vue/AiOrderStatus/AiOrderStatus.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiOrderStatus/CourierRow.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiOrderStatus/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiOrderStatus/Pin.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiOrderStatus/Steps.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiOrderStatus/useEta.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiOrderStatus/utils.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ai-handoff",
+      "type": "registry:component",
+      "title": "AI Handoff",
+      "description": "The assistant hands the chat to a person, with what they will see so you don't repeat yourself. The queue counts down and the agent joins the thread.",
+      "dependencies": [
+        "@lucide/vue",
+        "motion-v"
+      ],
+      "files": [
+        {
+          "path": "components/kokonut-vue/AiHandoff/AiHandoff.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiHandoff/AutoHeight.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiHandoff/defaults.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiHandoff/DrawnCheck.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiHandoff/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiHandoff/useQueue.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiHandoff/utils.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ai-context-meter",
+      "type": "registry:component",
+      "title": "AI Context Meter",
+      "description": "How full the context window is, as a ring in the prompt footer that opens a breakdown by source and compacts when it fills.",
+      "dependencies": [
+        "motion-v"
+      ],
+      "files": [
+        {
+          "path": "components/kokonut-vue/AiContextMeter/AiContextMeter.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiContextMeter/Breakdown.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiContextMeter/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiContextMeter/Ring.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiContextMeter/Tweened.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiContextMeter/useDemoContext.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiContextMeter/useTweened.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiContextMeter/utils.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ai-citations",
+      "type": "registry:component",
+      "title": "AI Inline Citations",
+      "description": "An answer with source chips beside each claim. One preview glides between chips and lights up the sentence it backs.",
+      "dependencies": [
+        "@lucide/vue",
+        "motion-v"
+      ],
+      "files": [
+        {
+          "path": "components/kokonut-vue/AiCitations/AiCitations.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiCitations/demo.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiCitations/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiCitations/Monogram.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiCitations/usePreview.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiCitations/utils.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ai-diff-review",
+      "type": "registry:component",
+      "title": "AI Diff Review",
+      "description": "A coding agent's edits streaming in file by file, then reviewed per file with accept, reject and undo.",
+      "dependencies": [
+        "@lucide/vue",
+        "motion-v"
+      ],
+      "files": [
+        {
+          "path": "components/kokonut-vue/AiDiffReview/AiDiffReview.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiDiffReview/ChangeBar.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiDiffReview/Collapse.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiDiffReview/demo.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiDiffReview/FileRow.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiDiffReview/Hunk.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiDiffReview/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiDiffReview/utils.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ai-model-selector",
+      "type": "registry:component",
+      "title": "AI Model Selector",
+      "description": "Pick a model and how hard it thinks. Effort is a detent track that reshapes for each model and keeps your level when you switch.",
+      "dependencies": [
+        "@lucide/vue",
+        "motion-v"
+      ],
+      "files": [
+        {
+          "path": "components/kokonut-vue/AiModelSelector/AiModelSelector.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiModelSelector/defaults.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiModelSelector/EffortGlyph.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiModelSelector/EffortTrack.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiModelSelector/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiModelSelector/ModelMark.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiModelSelector/utils.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ai-token-alternatives",
+      "type": "registry:component",
+      "title": "AI Token Alternatives",
+      "description": "An answer where every unsure word shows what else the model weighed. Pick another word and the reply writes itself again from there.",
+      "dependencies": [
+        "@lucide/vue",
+        "motion-v"
+      ],
+      "files": [
+        {
+          "path": "components/kokonut-vue/AiTokenAlternatives/AiTokenAlternatives.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiTokenAlternatives/Alternatives.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiTokenAlternatives/defaults.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiTokenAlternatives/EditChips.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiTokenAlternatives/HeatSwitch.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiTokenAlternatives/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiTokenAlternatives/TokenView.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiTokenAlternatives/utils.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ai-branches",
+      "type": "registry:component",
+      "title": "AI Conversation Branches",
+      "description": "A chat where editing a message starts a new branch. A small tree beside it shows every version, and you can jump between them.",
+      "dependencies": [
+        "@lucide/vue",
+        "motion-v"
+      ],
+      "files": [
+        {
+          "path": "components/kokonut-vue/AiBranches/AiBranches.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiBranches/defaults.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiBranches/EditBox.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiBranches/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiBranches/MessageView.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiBranches/Rail.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiBranches/utils.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ai-agent-lanes",
+      "type": "registry:component",
+      "title": "AI Agent Lanes",
+      "description": "A lead agent hands work to sub-agents that run side by side. Each gets a lane of tool calls, and you can scrub through the whole run.",
+      "dependencies": [
+        "@lucide/vue",
+        "motion-v"
+      ],
+      "files": [
+        {
+          "path": "components/kokonut-vue/AiAgentLanes/AiAgentLanes.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiAgentLanes/Connectors.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiAgentLanes/defaults.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiAgentLanes/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiAgentLanes/LaneLabel.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiAgentLanes/Legend.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiAgentLanes/PlayIcon.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiAgentLanes/Scrubber.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiAgentLanes/StepBar.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiAgentLanes/StepTip.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiAgentLanes/Transcript.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiAgentLanes/utils.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ai-inline-edit",
+      "type": "registry:component",
+      "title": "AI Inline Edit",
+      "description": "Select text in a document and ask AI to rewrite it. The edit streams in place as a word-level diff you accept, discard or try again.",
+      "dependencies": [
+        "@lucide/vue",
+        "motion-v"
+      ],
+      "files": [
+        {
+          "path": "components/kokonut-vue/AiInlineEdit/AiInlineEdit.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiInlineEdit/BarBody.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiInlineEdit/defaults.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiInlineEdit/DiffRun.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiInlineEdit/Dots.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiInlineEdit/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiInlineEdit/Paragraph.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiInlineEdit/PromptBar.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiInlineEdit/ReviewBar.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiInlineEdit/utils.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ai-message-queue",
+      "type": "registry:component",
+      "title": "AI Message Queue",
+      "description": "Keep typing while the agent works. Follow-ups stack above the composer, where you can reorder, edit or send one now, and go in one by one when the run ends.",
+      "dependencies": [
+        "@lucide/vue",
+        "motion-v"
+      ],
+      "files": [
+        {
+          "path": "components/kokonut-vue/AiMessageQueue/AgentBlock.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiMessageQueue/AiMessageQueue.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiMessageQueue/ComposerAction.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiMessageQueue/defaults.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiMessageQueue/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiMessageQueue/QueueList.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiMessageQueue/QueueRow.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiMessageQueue/StatusIcon.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiMessageQueue/utils.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ai-redact",
+      "type": "registry:component",
+      "title": "AI Redact",
+      "description": "Masks names, emails, card numbers and keys as placeholders before a prompt is sent, then fills the real values back into the reply.",
+      "dependencies": [
+        "@lucide/vue",
+        "motion-v"
+      ],
+      "files": [
+        {
+          "path": "components/kokonut-vue/AiRedact/AiRedact.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiRedact/defaults.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiRedact/Highlights.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiRedact/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiRedact/Segments.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiRedact/TokenChip.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiRedact/utils.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiRedact/ViewSwitch.vue",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ai-memory",
+      "type": "registry:component",
+      "title": "AI Memory",
+      "description": "An assistant that saves what it learns about you into a memory list. New facts replace the ones they contradict, and you can edit or forget any of them.",
+      "dependencies": [
+        "@lucide/vue",
+        "motion-v"
+      ],
+      "files": [
+        {
+          "path": "components/kokonut-vue/AiMemory/AiMemory.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiMemory/defaults.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiMemory/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiMemory/MemoryRow.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiMemory/MemorySwitch.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiMemory/Thinking.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiMemory/utils.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ai-autocomplete",
+      "type": "registry:component",
+      "title": "AI Autocomplete",
+      "description": "A text box that suggests how your sentence ends in grey after the caret. Tab takes it all, the right arrow takes one word, and typing the same letters keeps it.",
+      "files": [
+        {
+          "path": "components/kokonut-vue/AiAutocomplete/AcceptBar.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiAutocomplete/AiAutocomplete.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiAutocomplete/AiAutocompleteDemo.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiAutocomplete/defaults.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiAutocomplete/index.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/kokonut-vue/AiAutocomplete/Mirror.ts",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }

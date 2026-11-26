@@ -9,9 +9,139 @@
     "upstreamBlob": "4ccdd9c7b485002b8c0d66a19b3635864f232165",
     "status": "ported"
   },
+  "ai-agent-lanes": {
+    "upstreamPath": "components/kokonutui/ai-agent-lanes.tsx",
+    "upstreamBlob": "8d16d4df3212e76f96aa25bda2687f039f4d755a",
+    "status": "ported"
+  },
+  "ai-attachment": {
+    "upstreamPath": "components/kokonutui/ai-attachment.tsx",
+    "upstreamBlob": "b3f261f8957c70b0af0488a9179b48908bb235ca",
+    "status": "ported"
+  },
+  "ai-autocomplete": {
+    "upstreamPath": "components/kokonutui/ai-autocomplete.tsx",
+    "upstreamBlob": "4f91dc7864c84159efce4e87d12381ef7dfc7bb9",
+    "status": "ported"
+  },
+  "ai-branches": {
+    "upstreamPath": "components/kokonutui/ai-branches.tsx",
+    "upstreamBlob": "bca33e55fd244359501f024dc29a53c1c1cee898",
+    "status": "ported"
+  },
+  "ai-checkout": {
+    "upstreamPath": "components/kokonutui/ai-checkout.tsx",
+    "upstreamBlob": "dc878666490ba2ab819e4952711c11a28bd23c58",
+    "status": "ported"
+  },
+  "ai-citations": {
+    "upstreamPath": "components/kokonutui/ai-citations.tsx",
+    "upstreamBlob": "9564cdc7d2bdff2191cbf0064025c26ed3d64ec9",
+    "status": "ported"
+  },
+  "ai-code-run": {
+    "upstreamPath": "components/kokonutui/ai-code-run.tsx",
+    "upstreamBlob": "db6030aa18082e99841120e0704a251ff3828805",
+    "status": "ported"
+  },
+  "ai-connect": {
+    "upstreamPath": "components/kokonutui/ai-connect.tsx",
+    "upstreamBlob": "b31be2d0256abebdc8244d5eec24ec65c48bcced",
+    "status": "ported"
+  },
+  "ai-context-meter": {
+    "upstreamPath": "components/kokonutui/ai-context-meter.tsx",
+    "upstreamBlob": "1bc68fa6d6ed18f397f3dbe1d727f4badd21311a",
+    "status": "ported"
+  },
+  "ai-diff-review": {
+    "upstreamPath": "components/kokonutui/ai-diff-review.tsx",
+    "upstreamBlob": "224ee6ad51361d47b13136ef6375c088740d081f",
+    "status": "ported"
+  },
+  "ai-handoff": {
+    "upstreamPath": "components/kokonutui/ai-handoff.tsx",
+    "upstreamBlob": "9f081170f9c35392bed3d31710c806ef73bb5ac1",
+    "status": "ported"
+  },
+  "ai-inline-edit": {
+    "upstreamPath": "components/kokonutui/ai-inline-edit.tsx",
+    "upstreamBlob": "6f78fb312e6389380d777afe2869cae9de691285",
+    "status": "ported"
+  },
+  "ai-input-search": {
+    "upstreamPath": "components/kokonutui/ai-input-search.tsx",
+    "upstreamBlob": "ba017095e0db2e0c8fabbd62b03c071c75bb1a64",
+    "status": "ported"
+  },
+  "ai-loading": {
+    "upstreamPath": "components/kokonutui/ai-loading.tsx",
+    "upstreamBlob": "a5fb5c74c7ab66e4d1d8885c0c382544a6fe2850",
+    "status": "ported"
+  },
+  "ai-memory": {
+    "upstreamPath": "components/kokonutui/ai-memory.tsx",
+    "upstreamBlob": "4695aaac34754cb618a820f5944a746657eb8b87",
+    "status": "ported"
+  },
+  "ai-message-queue": {
+    "upstreamPath": "components/kokonutui/ai-message-queue.tsx",
+    "upstreamBlob": "9aa63a542e00140940e9058153b3d81099df0e67",
+    "status": "ported"
+  },
+  "ai-model-selector": {
+    "upstreamPath": "components/kokonutui/ai-model-selector.tsx",
+    "upstreamBlob": "29c8a6a1c19141bf36b99f57c413d77f3148dc5e",
+    "status": "ported"
+  },
+  "ai-order-status": {
+    "upstreamPath": "components/kokonutui/ai-order-status.tsx",
+    "upstreamBlob": "f1748cb7511f49703bbef3bfb6843120b6cf6584",
+    "status": "ported"
+  },
   "ai-prompt": {
     "upstreamPath": "components/kokonutui/ai-prompt.tsx",
     "upstreamBlob": "816e156fcfbd28b24aa3cfb9a9f1d410a0d6f08e",
+    "status": "ported"
+  },
+  "ai-redact": {
+    "upstreamPath": "components/kokonutui/ai-redact.tsx",
+    "upstreamBlob": "1c2538b618eae97af7a2b6ebf20139660f58b200",
+    "status": "ported"
+  },
+  "ai-schedule": {
+    "upstreamPath": "components/kokonutui/ai-schedule.tsx",
+    "upstreamBlob": "30774b92d4c84d805ae3f7fbc9713ca7ebffcf79",
+    "status": "ported"
+  },
+  "ai-send": {
+    "upstreamPath": "components/kokonutui/ai-send.tsx",
+    "upstreamBlob": "58abf1c309227c7c992d467a5b2c5266a475f6a9",
+    "status": "ported"
+  },
+  "ai-text-loading": {
+    "upstreamPath": "components/kokonutui/ai-text-loading.tsx",
+    "upstreamBlob": "c7402f88a58e52ded7e9db0d3c34d8a0f2c55aaf",
+    "status": "ported"
+  },
+  "ai-token-alternatives": {
+    "upstreamPath": "components/kokonutui/ai-token-alternatives.tsx",
+    "upstreamBlob": "26aac9c0cad5ef0bb891cd992a43c0e22c459e47",
+    "status": "ported"
+  },
+  "ai-tool-approval": {
+    "upstreamPath": "components/kokonutui/ai-tool-approval.tsx",
+    "upstreamBlob": "18ea0f567af2b9a58132425128e96381fc2674fa",
+    "status": "ported"
+  },
+  "ai-tool-calls": {
+    "upstreamPath": "components/kokonutui/ai-tool-calls.tsx",
+    "upstreamBlob": "bbba9c0032ae93cd2c7329033079ad7be1ad1058",
+    "status": "ported"
+  },
+  "ai-voice": {
+    "upstreamPath": "components/kokonutui/ai-voice.tsx",
+    "upstreamBlob": "3877f484d4acd8804720ee60be0fd8e7fd9f75c0",
     "status": "ported"
   },
   "amount-pad": {

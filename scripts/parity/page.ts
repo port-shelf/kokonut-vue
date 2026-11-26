@@ -235,6 +235,23 @@ function trackImages(page: Page): { settled: (maxMs?: number) => Promise<void> }
 
 /** 静止截图同步挂载后等多少真实毫秒（见 capture）。 */
 const MOUNT_SETTLE_REAL_MS = 500
+const FINISH_REAL_MS = 600
+
+/**
+ * 同步起点的静止截图前，把有终点的 Web Animations 走完，再等一段真实时间让结束回调写入最终值。
+ * 假时钟停着时 motion 的透明度、模糊等进场动画会停在起点；截图的 animations: 'disabled' 虽然把它们跳到终点，
+ * 但上游（motion/react）要在结束回调里才写最终值，于是上游截到的还是 opacity 0（例：ai-tool-calls 的回答、ai-diff-review 后面几行，
+ * 探针确认 14 个 opacity/filter 动画停在 running，finish 后回答变为 opacity 1）。和步骤里的 finishAnimations 一样，只是不再推进假时钟，静止截图的时刻不变。
+ */
+async function finishEntrances(page: Page): Promise<void> {
+  await page.evaluate(() => document.getAnimations().forEach((animation) => {
+    if (Number.isFinite(animation.effect?.getComputedTiming().endTime))
+      animation.finish()
+  }))
+  await page.waitForTimeout(FINISH_REAL_MS)
+  // motion 的帧循环走 rAF（受假时钟控制），要再走一帧才把结束值写到元素上。
+  await advanceClock(page, 50)
+}
 
 export interface CaptureOptions extends OpenDemoOptions {
   /** 打开后再按 50ms 切片推进多少假毫秒才截图（配合 syncStart：两边在同一假时刻挂载，推进同样的时长就停在循环的同一位置）。 */
@@ -254,6 +271,8 @@ export async function capture(context: BrowserContext, url: string, selector: st
     }
     // 切片之间让真实事件循环转一下（见 advanceClock），同上。
     await advanceClock(page, advanceMs)
+    if (options.syncStart)
+      await finishEntrances(page)
     return await page.screenshot({ clip: { x: 0, y: 0, ...(options.box ?? BOX) }, animations: 'disabled', caret: 'hide' })
   }
   finally {

@@ -8,5 +8,28 @@
     "rules": ["label-content-name-mismatch"],
     "reason": "地图按钮的可访问名称是 “Pickup map. Pickup at …. Drag or use arrow keys to move it.”，axe 把按钮里 aria-hidden 的 SVG 手绘地图上的街名、公园名、河名（Mercer Ave、Linden Park……）当成可见文字，要求名称包含它们。这些文字是插画的一部分，读屏用户拿到的是当前接送点地址，把几十个地名塞进名称反而更糟。上游同一位置（.h-72）报同样的规则。",
     "checkedAt": "2026-11-21"
+  },
+  "ai-citations": {
+    "rules": ["label-content-name-mismatch"],
+    "reason": "四个引用按钮的名称是 “Sources: emilkowal.ski”、“Sources: web.dev, MDN” 等，可见内容是 aria-hidden 的字母头像加站点名（“E emilkowal.ski”）。axe 把头像里的字母 “E” 也算进可见文字，名称里没有 “Eemilkowal.ski” 就报错；在上游页面上用实验确认：名称里要包含字母和站点名贴在一起的 “Eemilkowal.ski” 才不报，其余写法（含 “E emilkowal.ski”）都报。字母头像代替品牌标志，是 aria-hidden 的装饰，名称已包含完整的可见站点名，语音控制说站点名就能点中；为过检查拼出 “Eemilkowal.ski” 反而更糟，所以不改名称。已知的小缺口：“web.dev +1” 的 “+1” 不在名称里（名称写了两个来源的站点名）。上游同一位置报同样的规则。",
+    "checkedAt": "2026-11-24"
+  },
+  "ai-code-run": {
+    "rules": [],
+    "exclude": ["[data-state=\"running\"] span.opacity-55"],
+    "reason": "axe 在演示播放中扫到 10 处：还没跑到的代码行按上游的 opacity-55 变淡（亮色最差 blue-600/55 在白底上 2.40:1，暗色 violet-400/55 在 zinc-900 上 2.76:1）。这是播放中的临时进度状态，跑到的那一行起恢复全色（用户 2026-11-24 决定保持上游）。上游同一位置报同样的结果。只排除这些变淡的行，其他元素的所有规则照常扫。",
+    "checkedAt": "2026-11-24"
+  },
+  "ai-token-alternatives": {
+    "rules": [],
+    "exclude": ["[data-state=\"streaming\"] p.leading-7 > *"],
+    "reason": "axe 在答案一个词一个词写进来的时候扫到 1 处：刚出现的词按上游的入场动画（opacity 0 → 1，blur 3px → 0，0.28 秒）正在淡入，扫到的瞬间前景色 #3a3a3d 叠在 #18181b 上只有 1.56:1。写完后的静止状态没有任何报错（两种模式亲自扫过）。这是播放中的临时状态，上游同一入场动画。只排除 data-state=streaming 时答案段落里的词，其他元素的所有规则照常扫。",
+    "checkedAt": "2026-11-25"
+  },
+  "ai-agent-lanes": {
+    "rules": [],
+    "exclude": ["ul > li > button.opacity-50"],
+    "reason": "axe 在演示播放中扫到 3 处：还没开始的子 agent 标签按上游的 opacity-50 整体变淡（亮色 zinc-500/50 在白底上 1.98:1，暗色 zinc-400/50 在 zinc-900 上 2.65:1）。这是播放进度状态，轮到它开始的那一刻起恢复全色（和 ai-code-run 未跑到的代码行同类，用户 2026-11-24 决定播放调暗保持上游）。上游同一位置报同样的结果。只排除这些变淡的标签，其他元素的所有规则照常扫。",
+    "checkedAt": "2026-11-25"
   }
 }

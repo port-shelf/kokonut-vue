@@ -3,7 +3,7 @@ import type { Buffer } from 'node:buffer'
 import { PNG } from 'pngjs'
 import { describe, expect, it } from 'vitest'
 import { compareImages, sideBySide } from './image'
-import { checkExceptions, formatReport, judge } from './report'
+import { checkExceptions, checkFalsePositives, formatReport, judge } from './report'
 
 /** 白底图，可以在 (x, y) 画一个 w × h 的色块。 */
 function image(width: number, height: number, rects: Array<[number, number, number, number, [number, number, number]]> = []): Buffer {
@@ -96,6 +96,16 @@ describe('checkExceptions', () => {
     ])
     expect(checkExceptions({ a: { reason: 'r', checkedAt: '2026-11-19' }, b: { reason: 'r', checkedAt: '2026-11-19' } }, known, 1))
       .toEqual(['例外清单有 2 个组件，超过上限 1 个'])
+  })
+})
+
+describe('checkFalsePositives', () => {
+  const known = new Set(['a'])
+  it('要有规则或要排除的元素，排除的选择器不能为空', () => {
+    expect(checkFalsePositives({ a: { rules: ['color-contrast'], reason: 'r', checkedAt: '2026-11-24' } }, known)).toEqual([])
+    expect(checkFalsePositives({ a: { rules: [], exclude: ['span.opacity-55'], reason: 'r', checkedAt: '2026-11-24' } }, known)).toEqual([])
+    expect(checkFalsePositives({ a: { rules: [], reason: 'r', checkedAt: '2026-11-24' } }, known)).toEqual(['a11y 误报清单里的 a 没有列出规则或要排除的元素'])
+    expect(checkFalsePositives({ a: { rules: [], exclude: [' '], reason: 'r', checkedAt: '2026-11-24' } }, known)).toEqual(['a11y 误报清单里的 a 的 exclude 要是非空的选择器'])
   })
 })
 

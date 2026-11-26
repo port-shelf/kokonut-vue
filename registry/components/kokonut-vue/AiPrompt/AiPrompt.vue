@@ -575,7 +575,7 @@ const inUse = computed(() => selectedModel.value === props.promotedModel)
             :class="cn(
               'flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-full ring-1 ring-black/10 dark:ring-white/15',
               'text-black/60 hover:bg-black/5 hover:text-black dark:text-white/60 dark:hover:bg-white/10 dark:hover:text-white',
-              'has-focus-visible:ring-2 has-focus-visible:ring-blue-500/60',
+              'has-focus-visible:ring-2 has-focus-visible:ring-blue-500 dark:has-focus-visible:ring-blue-500',
               'transition-[background-color,color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)]',
             )"
             title="Attach files, or drop or paste them"

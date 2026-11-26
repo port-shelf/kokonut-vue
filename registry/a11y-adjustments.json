@@ -535,17 +535,32 @@
       "checkedAt": "2026-11-21"
     },
     {
-      "where": "上一页/下一页图标按钮的聚焦环，页面底色",
+      "where": "上一页/下一页图标按钮的聚焦环（2 个按钮），页面底色",
       "file": "components/kokonut-vue/PageFlip/NavButton.vue",
       "upstream": "focus-visible:ring-emerald-700/50",
-      "ours": "focus-visible:ring-emerald-700",
+      "ours": "focus-visible:ring-emerald-700 dark:focus-visible:ring-emerald-700",
       "contrast": {
-        "light": { "background": "white", "before": 2.16, "after": 5.37 },
-        "dark": { "background": "zinc-950", "before": 1.72, "after": 3.71 }
+        "light": { "background": "white", "before": 2.16, "after": 5.36 },
+        "dark": { "background": "black", "before": 1.39, "after": 3.91 }
       },
       "nonText": true,
-      "reason": "聚焦环是图标按钮唯一的聚焦指示（outline-hidden）。上游 emerald-700/50 合成后在白色上 2.16:1、在 zinc-950 上 1.72:1，都不到 3:1；去掉 /50 之后亮色 5.37:1、暗色 3.71:1，两边同时达标，不需要再加 dark 类。",
-      "checkedAt": "2026-11-22"
+      "reason": "图形：outline-hidden，聚焦环是这两个按钮唯一的键盘聚焦线索（按钮静止时无填充，贴着页面底色）。上游 emerald-700/50：亮色环像素 #80bcaa，白底 2.16:1；暗色下 dark:ring-white/15 与 focus-visible 同权重又排在后面，聚焦时仍是 white/15，从 dark-23-focus-next、dark-24-focus-prev 截图读到 #262626，黑底 1.39:1。去掉 /50 并给暗色也写上 emerald-700：亮色像素 #007a55 白底 5.36:1，暗色黑底 3.91:1。（2026-11-22 的旧记录以为去掉 /50 暗色就达标，已合并进本条。）",
+      "checkedAt": "2026-11-24"
+    }
+  ],
+  "ai-prompt": [
+    {
+      "where": "输入框下方“Attach files”附件圆钮的聚焦环（has-focus-visible），卡片底",
+      "file": "components/kokonut-vue/AiPrompt/AiPrompt.vue",
+      "upstream": "has-focus-visible:ring-blue-500/60",
+      "ours": "has-focus-visible:ring-blue-500 dark:has-focus-visible:ring-blue-500",
+      "contrast": {
+        "light": { "background": "white", "before": 2.16, "after": 3.76 },
+        "dark": { "background": "zinc-900", "before": 1.58, "after": 4.71 }
+      },
+      "nonText": true,
+      "reason": "图形：真实输入框是 sr-only，圆钮上的 2px 环是 Tab 到“Attach files”时唯一的视觉线索。从 focus-attach 步骤截图的环像素读到：亮色 #80b2ff（blue-500/60 在白底 2.16:1，不达标），暗色 #3b3b3d（dark:ring-white/15 盖过 has-focus-visible 的蓝色，zinc-900 上 1.58:1，上游一样）。去掉 /60 用实色 blue-500：亮色 3.76:1、暗色 4.71:1；暗色另加 dark:has-focus-visible 才压得过 dark:ring-white/15。",
+      "checkedAt": "2026-11-24"
     }
   ],
   "metric-card": [
@@ -3716,6 +3731,2410 @@
       },
       "reason": "文字：14px 不是大字。链接直接落在雨滴和照片上，雨滴是粗图案：隐藏文字后取静止、空闲漂移、擦拭后、悬停的约 25 秒各帧里笔画外扩 2px 内的底色像素，亮色里最暗 #4a958a（zinc-700 文字 2.97:1，湖面的深青色加深色雨滴；另一次采样的静止帧是 4.89:1，随雨滴位置变化），暗色里最亮 #91e9da（zinc-300 文字 1.05:1）。没有任何文字颜色能同时过极值和照片。加同样的根元素底色光晕（亮色 zinc-200、暗色 zinc-900，各 12 层 5px 加 8 层 12px），笔画周围最坏像素亮色升到 #c3d3d4（6.77:1），暗色升到 #1d3635（8.71:1）。取样时统一用 zinc-700 / zinc-300 算，悬停时暗色实际文字色是更亮的 zinc-50，亮色是更深的 zinc-900，比表里的数值更高。文字颜色不变。画布本身是 aria-hidden 的装饰，不算非文字对比度。",
       "checkedAt": "2026-11-23"
+    }
+  ],
+  "ai-input-search": [
+    {
+      "where": "工具说明条里的 “N left”（12px，Investigate 选中时出现，灰色边框底 black/4 叠白色）",
+      "file": "components/kokonut-vue/AiInputSearch/ToolHeader.vue",
+      "upstream": "text-black/40 tabular-nums dark:text-white/40",
+      "ours": "text-black/60 tabular-nums dark:text-white/60",
+      "contrast": {
+        "light": { "background": "black/4 over white", "before": 2.82, "after": 5.59 },
+        "dark": { "background": "white/4 over zinc-950", "before": 3.83, "after": 7.16 }
+      },
+      "reason": "文字：12px 不是大字。black/55 在这个底上 4.66:1，余量太小；取 60。",
+      "checkedAt": "2026-11-24"
+    },
+    {
+      "where": "说明条 “Change /” 键里的 “/” 小键帽（10px，白色键底上的 black/5 键帽）",
+      "file": "components/kokonut-vue/AiInputSearch/ToolHeader.vue",
+      "upstream": "text-black/50 dark:bg-white/10 dark:text-white/50",
+      "ours": "text-black/60 dark:bg-white/10 dark:text-white/60",
+      "contrast": {
+        "light": { "background": "black/5 over white", "before": 3.89, "after": 5.55 },
+        "dark": { "background": "white/10 over zinc-800", "before": 4.06, "after": 5.1 }
+      },
+      "reason": "文字：10px 不是大字。亮色 black/50 在键帽底上 3.89:1，暗色 white/50 在 zinc-800 上的 white/10 键帽上 4.06:1，都不到 4.5:1。",
+      "checkedAt": "2026-11-24"
+    },
+    {
+      "where": "进行中的 trace 文字（Searching the web、Reading sources 等，12px，亮色；暗色 white/45 已经 4.53:1，不改）",
+      "file": "components/kokonut-vue/AiInputSearch/Trace.vue",
+      "upstream": "text-black/45 dark:text-white/45",
+      "ours": "text-black/55 dark:text-white/45",
+      "contrast": {
+        "light": { "background": "black/4 over white", "before": 3.31, "after": 4.66 },
+        "dark": { "background": "white/4 over zinc-950", "before": 4.53, "after": 4.53 }
+      },
+      "reason": "文字：12px 不是大字。进行中的文字要比完成后的 black/60 淡一档，保留这层区别，所以只提到刚好过线的 55。",
+      "checkedAt": "2026-11-24"
+    },
+    {
+      "where": "进行中 trace 文字后面的来源数 “· 3”（12px）",
+      "file": "components/kokonut-vue/AiInputSearch/Trace.vue",
+      "upstream": "class=\"text-black/35 tabular-nums dark:text-white/35\"",
+      "ours": "class=\"text-black/55 tabular-nums dark:text-white/50\"",
+      "contrast": {
+        "light": { "background": "black/4 over white", "before": 2.42, "after": 4.66 },
+        "dark": { "background": "white/4 over zinc-950", "before": 3.22, "after": 5.31 }
+      },
+      "reason": "文字：12px 不是大字。和它前面的文字同档（亮色 55；暗色那段文字是 45，数量取 50，比它略亮一点）。",
+      "checkedAt": "2026-11-24"
+    },
+    {
+      "where": "trace 右边的用时 “2.5s”（12px）",
+      "file": "components/kokonut-vue/AiInputSearch/Trace.vue",
+      "upstream": "shrink-0 text-black/35 tabular-nums dark:text-white/35",
+      "ours": "shrink-0 text-black/60 tabular-nums dark:text-white/60",
+      "contrast": {
+        "light": { "background": "black/4 over white", "before": 2.42, "after": 5.59 },
+        "dark": { "background": "white/4 over zinc-950", "before": 3.22, "after": 7.16 }
+      },
+      "reason": "文字：12px 不是大字。",
+      "checkedAt": "2026-11-24"
+    },
+    {
+      "where": "来源列表每行右侧的域名（12px，白色 / zinc-900 卡片，悬停 black/3 或 white/4）",
+      "file": "components/kokonut-vue/AiInputSearch/SourceList.vue",
+      "upstream": "text-black/40 sm:block dark:text-white/40",
+      "ours": "text-black/60 sm:block dark:text-white/60",
+      "contrast": {
+        "light": { "background": "white", "before": 2.85, "after": 5.74 },
+        "dark": { "background": "zinc-900", "before": 3.82, "after": 7 }
+      },
+      "reason": "文字：12px 不是大字。悬停底色上亮色 black/60 在 black/3 上仍有 5.6。",
+      "checkedAt": "2026-11-24"
+    },
+    {
+      "where": "来源列表每行最右的序号（11px）",
+      "file": "components/kokonut-vue/AiInputSearch/SourceList.vue",
+      "upstream": "text-black/30 tabular-nums dark:text-white/30",
+      "ours": "text-black/60 tabular-nums dark:text-white/60",
+      "contrast": {
+        "light": { "background": "white", "before": 2.11, "after": 5.74 },
+        "dark": { "background": "zinc-900", "before": 2.71, "after": 7 }
+      },
+      "reason": "文字：11px 不是大字。",
+      "checkedAt": "2026-11-24"
+    },
+    {
+      "where": "Tools 菜单的标题行（Tools、Press 1–5）和每一项下面的说明（11px，popover 白色 / zinc-900，聚焦项 black/4）",
+      "file": "components/kokonut-vue/AiInputSearch/ToolPill.vue",
+      "upstream": "text-[11px] text-black/40 dark:text-white/40",
+      "ours": "text-[11px] text-black/60 dark:text-white/60",
+      "contrast": {
+        "light": { "background": "white", "before": 2.85, "after": 5.74 },
+        "dark": { "background": "zinc-900", "before": 3.82, "after": 7 }
+      },
+      "reason": "文字：11px 不是大字。两处同一个类，一条记录。聚焦项 black/4 底上亮色 black/60 为 5.59。",
+      "checkedAt": "2026-11-24"
+    },
+    {
+      "where": "Tools 菜单每项右侧的数字键提示 1–5（11px）",
+      "file": "components/kokonut-vue/AiInputSearch/ToolPill.vue",
+      "upstream": "text-black/30 tabular-nums dark:text-white/30",
+      "ours": "text-black/60 tabular-nums dark:text-white/60",
+      "contrast": {
+        "light": { "background": "white", "before": 2.11, "after": 5.74 },
+        "dark": { "background": "zinc-900", "before": 2.71, "after": 7 }
+      },
+      "reason": "文字：11px 不是大字。按键提示是数字键的唯一说明，所以按文字算。",
+      "checkedAt": "2026-11-24"
+    },
+    {
+      "where": "输入框占位文字（15px，白色 / zinc-900；placeholder 伪元素，axe 看不到）",
+      "file": "components/kokonut-vue/AiInputSearch/AiInputSearch.vue",
+      "upstream": "placeholder:text-black/35 focus-visible:ring-0 focus-visible:ring-offset-0 md:text-[15px] dark:bg-transparent dark:text-white dark:caret-sky-400 dark:placeholder:text-white/35",
+      "ours": "placeholder:text-black/55 focus-visible:ring-0 focus-visible:ring-offset-0 md:text-[15px] dark:bg-transparent dark:text-white dark:caret-sky-400 dark:placeholder:text-white/50",
+      "contrast": {
+        "light": { "background": "white", "before": 2.44, "after": 4.76 },
+        "dark": { "background": "zinc-900", "before": 3.23, "after": 5.24 }
+      },
+      "reason": "文字：15px 不是大字。占位文字就是每个工具的提示（Look something up 等），和本仓库其他输入框的占位文字一样按 4.5:1 算。",
+      "checkedAt": "2026-11-24"
+    },
+    {
+      "where": "已选工具药丸右边的移除 x（亮色；暗色 white/45 在 zinc-900 上 4.49:1，图形要 3:1，不改）",
+      "file": "components/kokonut-vue/AiInputSearch/ToolPill.vue",
+      "upstream": "rounded-full text-black/40 outline-hidden dark:text-white/45",
+      "ours": "rounded-full text-black/50 outline-hidden dark:text-white/45",
+      "contrast": {
+        "light": { "background": "white", "before": 2.85, "after": 3.98 },
+        "dark": { "background": "zinc-900", "before": 4.49, "after": 4.49 }
+      },
+      "nonText": true,
+      "reason": "图形：只有 x 图标的按钮，图标是它唯一的视觉线索（名字 Remove … 只给读屏），WCAG 1.4.11 要 3:1。black/40 只有 2.85:1，提到 50（3.98:1）。",
+      "checkedAt": "2026-11-24"
+    },
+    {
+      "where": "附件 chip 里的移除 x（亮色；chip 底 black/4 叠白色卡片）和它的聚焦环",
+      "file": "components/kokonut-vue/AiInputSearch/FileChip.vue",
+      "upstream": "text-black/40 outline-hidden transition-colors duration-150 hover:bg-black/[0.06] hover:text-black focus-visible:ring-2 focus-visible:ring-black/15 dark:text-white/40 dark:hover:bg-white/10 dark:hover:text-white dark:focus-visible:ring-white/20",
+      "ours": "text-black/50 outline-hidden transition-colors duration-150 hover:bg-black/[0.06] hover:text-black focus-visible:ring-2 focus-visible:ring-black/50 dark:text-white/40 dark:hover:bg-white/10 dark:hover:text-white dark:focus-visible:ring-white/40",
+      "contrast": {
+        "light": { "background": "black/4 over white", "before": 1.41, "after": 3.91 },
+        "dark": { "background": "zinc-900", "before": 1.89, "after": 3.82 }
+      },
+      "nonText": true,
+      "reason": "图形：x 图标按钮的聚焦环（outline 已去掉，环是唯一的键盘聚焦指示）：亮色 ring-black/15 在白色上 1.41:1，暗色 white/20 在 zinc-900 上 1.89:1，改 black/50（3.98:1，在 chip 底上 3.91:1）和 white/40（3.82:1）。图标本身：亮色 text-black/40 在 chip 底上 2.82:1，改 50（3.91:1）；暗色 white/40 在 white/7 的 chip 上 3.63:1，已够，不改。",
+      "checkedAt": "2026-11-24"
+    },
+    {
+      "where": "说明条 Change / Pick a tool 键和 trace 的 Sources / Hide 键的聚焦环（白色键面，灰色边框底 black/4）",
+      "file": "components/kokonut-vue/AiInputSearch/utils.ts",
+      "upstream": "hover:bg-zinc-50 focus-visible:ring-2 focus-visible:ring-black/20",
+      "ours": "hover:bg-zinc-50 focus-visible:ring-2 focus-visible:ring-black/50",
+      "contrast": {
+        "light": { "background": "black/4 over white", "before": 1.6, "after": 3.91 },
+        "dark": { "background": "white/4 over zinc-950", "before": 2.69, "after": 5.31 }
+      },
+      "nonText": true,
+      "reason": "图形：键盘聚焦环是这两个文字小键（outline 已去掉）唯一的聚焦指示。亮色 black/20 在边框底上 1.60:1，改 black/50（边框底 3.91:1，贴着的白色键面 3.95:1）；暗色 dark:focus-visible:ring-white/30 在页面底上 2.69:1，改 white/50（5.31:1）。暗色环贴着 zinc-800 键面，white/40 的环对键面只有 2.93:1，white/45 为 3.48:1，取 50（3.78:1）留余量。",
+      "checkedAt": "2026-11-24"
+    },
+    {
+      "where": "模型按钮的聚焦环（ghost 按钮，白色 / zinc-900 卡片）",
+      "file": "components/kokonut-vue/AiInputSearch/utils.ts",
+      "upstream": "focus-visible:ring-2 focus-visible:ring-black/15 dark:focus-visible:ring-white/20",
+      "ours": "focus-visible:ring-2 focus-visible:ring-black/50 dark:focus-visible:ring-white/40",
+      "contrast": {
+        "light": { "background": "white", "before": 1.41, "after": 3.98 },
+        "dark": { "background": "zinc-900", "before": 1.89, "after": 3.82 }
+      },
+      "nonText": true,
+      "reason": "图形：outline 已去掉，聚焦环是唯一的键盘聚焦指示。亮色 black/15 只有 1.41:1，暗色 white/20 只有 1.89:1，改 black/50 和 white/40。",
+      "checkedAt": "2026-11-24"
+    },
+    {
+      "where": "Tools 药丸触发按钮和它的移除 x 的聚焦环（两处同一个类，白色 / zinc-900 卡片）",
+      "file": "components/kokonut-vue/AiInputSearch/ToolPill.vue",
+      "upstream": "focus-visible:ring-2 focus-visible:ring-black/15 dark:focus-visible:ring-white/20",
+      "ours": "focus-visible:ring-2 focus-visible:ring-black/50 dark:focus-visible:ring-white/40",
+      "contrast": {
+        "light": { "background": "white", "before": 1.41, "after": 3.98 },
+        "dark": { "background": "zinc-900", "before": 1.89, "after": 3.82 }
+      },
+      "nonText": true,
+      "reason": "图形：outline 已去掉，聚焦环是唯一的键盘聚焦指示。亮色 black/15 只有 1.41:1，暗色 white/20 只有 1.89:1，改 black/50 和 white/40。",
+      "checkedAt": "2026-11-24"
+    },
+    {
+      "where": "Attach files 圆形按钮的聚焦环（白色 / zinc-900 卡片）",
+      "file": "components/kokonut-vue/AiInputSearch/AiInputSearch.vue",
+      "upstream": "focus-visible:ring-2 focus-visible:ring-black/20 dark:focus-visible:ring-white/25",
+      "ours": "focus-visible:ring-2 focus-visible:ring-black/50 dark:focus-visible:ring-white/40",
+      "contrast": {
+        "light": { "background": "white", "before": 1.61, "after": 3.98 },
+        "dark": { "background": "zinc-900", "before": 2.26, "after": 3.82 }
+      },
+      "nonText": true,
+      "reason": "图形：outline 已去掉，聚焦环是唯一的键盘聚焦指示（静止时的 ring-1 边框不改）。亮色 black/20 1.61:1，暗色 white/25 2.26:1，改 black/50 和 white/40。",
+      "checkedAt": "2026-11-24"
+    },
+    {
+      "where": "输入框聚焦时整张卡片的边框（has-[textarea:focus-visible]，卡片在灰色边框底上）",
+      "file": "components/kokonut-vue/AiInputSearch/AiInputSearch.vue",
+      "upstream": "has-[textarea:focus-visible]:ring-black/20 dark:has-[textarea:focus-visible]:ring-white/25",
+      "ours": "has-[textarea:focus-visible]:ring-black/50 dark:has-[textarea:focus-visible]:ring-white/40",
+      "contrast": {
+        "light": { "background": "black/4 over white", "before": 1.6, "after": 3.91 },
+        "dark": { "background": "white/4 over zinc-950", "before": 2.23, "after": 3.83 }
+      },
+      "nonText": true,
+      "reason": "图形：文本框本身去掉了 ring，聚焦时卡片边框变深是它唯一的聚焦边框（光标不算，见规则里输入框的约定：只修已有的聚焦边框，静止的浅边框不改）。亮色 black/20 1.60:1，暗色 white/25 2.23:1，改 black/50 和 white/40。",
+      "checkedAt": "2026-11-24"
+    },
+    {
+      "where": "Ask / Stop 按钮的聚焦环（亮色 zinc-900 填充、暗色白色填充，外面是白色 / zinc-900 卡片）",
+      "file": "components/kokonut-vue/AiInputSearch/SendStopButton.vue",
+      "upstream": "focus-visible:ring-black/20 dark:focus-visible:ring-white/30",
+      "ours": "focus-visible:ring-black/50 dark:focus-visible:ring-white/40",
+      "contrast": {
+        "light": { "background": "white", "before": 1.61, "after": 3.98 },
+        "dark": { "background": "zinc-900", "before": 2.71, "after": 3.82 }
+      },
+      "nonText": true,
+      "reason": "图形：outline 已去掉，聚焦环是唯一的键盘聚焦指示。亮色 black/20 1.61:1，暗色 white/30 2.71:1，改 black/50 和 white/40。环贴着填充色：亮色环 #808080 对 zinc-900 填充 4.5:1，暗色环对白色填充 4.3:1，都够 3:1。",
+      "checkedAt": "2026-11-24"
+    }
+  ],
+  "ai-loading": [
+    {
+      "where": "标题右边的用时（“3s”，14px）",
+      "file": "components/kokonut-vue/AiLoading/AiLoading.vue",
+      "upstream": "text-zinc-400 tabular-nums dark:text-zinc-500",
+      "ours": "text-zinc-500 tabular-nums dark:text-zinc-400",
+      "contrast": {
+        "light": { "background": "white", "before": 2.63, "after": 4.83 },
+        "dark": { "background": "zinc-950", "before": 4.12, "after": 7.56 }
+      },
+      "reason": "文字：14px 不是大字。亮色 zinc-400 2.63:1，暗色 zinc-500 4.12:1。",
+      "checkedAt": "2026-11-24"
+    },
+    {
+      "where": "完成后标题里的 “· 4 steps”（14px）",
+      "file": "components/kokonut-vue/AiLoading/AiLoading.vue",
+      "upstream": "text-zinc-400 dark:text-zinc-500",
+      "ours": "class=\"text-zinc-500 dark:text-zinc-400\"",
+      "contrast": {
+        "light": { "background": "white", "before": 2.63, "after": 4.83 },
+        "dark": { "background": "zinc-950", "before": 4.12, "after": 7.56 }
+      },
+      "reason": "文字：14px 不是大字。亮色 zinc-400 2.63:1，暗色 zinc-500 4.12:1。",
+      "checkedAt": "2026-11-24"
+    },
+    {
+      "where": "还没开始的步骤名（“Reading 4 sources” 等，14px）",
+      "file": "components/kokonut-vue/AiLoading/utils.ts",
+      "upstream": "pending: text-zinc-400 dark:text-zinc-500",
+      "ours": "pending: 'text-zinc-500 dark:text-zinc-400'",
+      "contrast": {
+        "light": { "background": "white", "before": 2.63, "after": 4.83 },
+        "dark": { "background": "zinc-950", "before": 4.12, "after": 7.56 }
+      },
+      "reason": "文字：14px 不是大字。改完和已完成的步骤名同色，两者靠左边的圆点和对勾区分。",
+      "checkedAt": "2026-11-24"
+    },
+    {
+      "where": "每个步骤完成后右边的用时（“3.8s”，12px）",
+      "file": "components/kokonut-vue/AiLoading/StepRow.vue",
+      "upstream": "text-zinc-400 tabular-nums dark:text-zinc-500",
+      "ours": "text-zinc-500 tabular-nums dark:text-zinc-400",
+      "contrast": {
+        "light": { "background": "white", "before": 2.63, "after": 4.83 },
+        "dark": { "background": "zinc-950", "before": 4.12, "after": 7.56 }
+      },
+      "reason": "文字：12px 不是大字。亮色 zinc-400 2.63:1，暗色 zinc-500 4.12:1。",
+      "checkedAt": "2026-11-24"
+    },
+    {
+      "where": "日志左边的行号（12px 等宽，aria-hidden 但可见）",
+      "file": "components/kokonut-vue/AiLoading/StepLog.vue",
+      "upstream": "text-zinc-300 tabular-nums dark:text-zinc-600",
+      "ours": "text-zinc-500 tabular-nums dark:text-zinc-400",
+      "contrast": {
+        "light": { "background": "white", "before": 1.48, "after": 4.83 },
+        "dark": { "background": "zinc-950", "before": 2.57, "after": 7.56 }
+      },
+      "reason": "文字：12px 不是大字，axe 看不到 aria-hidden 的文字，按可见文字手算。亮色 zinc-300 1.48:1，暗色 zinc-600 2.57:1；暗色 zinc-500 只有 4.12:1，所以取 zinc-400。",
+      "checkedAt": "2026-11-24"
+    },
+    {
+      "where": "标题按钮（折叠 / 展开）的聚焦环，页面底色上",
+      "file": "components/kokonut-vue/AiLoading/AiLoading.vue",
+      "upstream": "focus-visible:ring-zinc-400/40",
+      "ours": "focus-visible:ring-zinc-500 dark:text-zinc-300 dark:focus-visible:ring-zinc-400",
+      "contrast": {
+        "light": { "background": "white", "before": 1.41, "after": 4.83 },
+        "dark": { "background": "zinc-950", "before": 2.09, "after": 7.56 }
+      },
+      "nonText": true,
+      "reason": "图形：outline 已去掉，聚焦环是这个按钮唯一的键盘聚焦指示。亮色 zinc-400/40 1.41:1，改 zinc-500；暗色改 zinc-400。",
+      "checkedAt": "2026-11-24"
+    }
+  ],
+  "ai-text-loading": [
+    {
+      "where": "showElapsed 打开时单词右边的用时（“3s”，16px medium，aria-hidden 但可见；演示默认不显示，属性打开后可达）",
+      "file": "components/kokonut-vue/AiTextLoading/AiTextLoading.vue",
+      "upstream": "text-neutral-400 tabular-nums dark:text-neutral-500",
+      "ours": "text-neutral-500 tabular-nums dark:text-neutral-400",
+      "contrast": {
+        "light": { "background": "white", "before": 2.59, "after": 4.73 },
+        "dark": { "background": "zinc-950", "before": 4.2, "after": 7.67 }
+      },
+      "reason": "文字：16px medium 不是大字。亮色 neutral-400 2.59:1，暗色 neutral-500 4.20:1。",
+      "checkedAt": "2026-11-24"
+    }
+  ],
+  "ai-voice": [
+    {
+      "where": "空闲时的计时 “00:00”（14px 等宽）",
+      "file": "components/kokonut-vue/AiVoice/AiVoice.vue",
+      "upstream": "text-black/30 dark:text-white/30",
+      "ours": "text-black/60 dark:text-white/50",
+      "contrast": {
+        "light": { "background": "white", "before": 2.11, "after": 5.74 },
+        "dark": { "background": "zinc-950", "before": 2.58, "after": 5.32 }
+      },
+      "reason": "文字：14px 不是大字。亮色 black/30 2.11:1，暗色 white/30 2.58:1。改完仍比录音和回看时的 black/70、white/70 淡一档。",
+      "checkedAt": "2026-11-24"
+    },
+    {
+      "where": "主按钮的聚焦环",
+      "file": "components/kokonut-vue/AiVoice/AiVoice.vue",
+      "upstream": "focus-visible:ring-black/20 dark:focus-visible:ring-white/30",
+      "ours": "focus-visible:ring-black/50 dark:focus-visible:ring-white/40",
+      "contrast": {
+        "light": { "background": "white", "before": 1.61, "after": 3.98 },
+        "dark": { "background": "zinc-950", "before": 2.58, "after": 3.76 }
+      },
+      "nonText": true,
+      "reason": "图形：outline 已去掉，聚焦环是键盘聚焦的唯一视觉线索。亮色 black/20 1.61:1，暗色 white/30 2.58:1，改 black/50 和 white/40（和 ai-input-search 的发送按钮一致）。",
+      "checkedAt": "2026-11-24"
+    },
+    {
+      "where": "Discard 和 Send 的聚焦环",
+      "file": "components/kokonut-vue/AiVoice/ReviewActions.vue",
+      "upstream": "focus-visible:ring-black/20 dark:focus-visible:ring-white/30",
+      "ours": "focus-visible:ring-black/50 dark:focus-visible:ring-white/40",
+      "contrast": {
+        "light": { "background": "white", "before": 1.61, "after": 3.98 },
+        "dark": { "background": "zinc-950", "before": 2.58, "after": 3.76 }
+      },
+      "nonText": true,
+      "reason": "图形：outline 已去掉，聚焦环是键盘聚焦的唯一视觉线索。同主按钮。环贴着 Send 的填充色：亮色环对黑色填充、暗色环对白色填充都在 3:1 以上。",
+      "checkedAt": "2026-11-24"
+    }
+  ],
+  "ai-tool-approval": [
+    {
+      "kind": "aria",
+      "where": "破坏性调用的按住确认按钮（“Hold to allow”）的 aria-label",
+      "file": "components/kokonut-vue/AiToolApproval/HoldToAllow.vue",
+      "upstream": "aria-label=\"Allow. Press and hold to confirm\"",
+      "ours": "aria-label=\"Hold to allow. Press and hold to confirm\"",
+      "rule": "label-content-name-mismatch",
+      "reason": "可见文字是 “Hold to allow”，名字却以 “Allow.” 开头，读屏和语音控制说可见文字时对不上（axe serious）。名字先写可见文字再写操作说明，读出来的话和屏幕一致。上游同一位置也报。",
+      "checkedAt": "2026-11-24"
+    },
+    {
+      "where": "Hold to allow 按钮的聚焦环（暗色）",
+      "file": "components/kokonut-vue/AiToolApproval/HoldToAllow.vue",
+      "upstream": "focus-visible:ring-red-500 dark:bg-red-500/10 dark:text-red-300 dark:ring-red-400/20",
+      "ours": "focus-visible:ring-red-500 dark:bg-red-500/10 dark:text-red-300 dark:ring-red-400/20 dark:focus-visible:ring-red-500",
+      "contrast": {
+        "light": { "background": "white", "before": 3.81, "after": 3.81 },
+        "dark": { "background": "zinc-900", "before": 1.34, "after": 4.64 }
+      },
+      "nonText": true,
+      "reason": "图形：outline 已去掉，聚焦环是键盘聚焦的唯一视觉线索。暗色下 dark:ring-red-400/20 盖过 focus-visible:ring-red-500，渲染出的 2px 环是 #46272a，在卡片 zinc-900 上 1.34:1（读的是截图像素）。加 dark:focus-visible:ring-red-500：zinc-900 上 4.64:1，贴着按钮填充 #2f1a1e 是 4.27:1。亮色渲染出的是 red-500（#fb2c36，白底 3.81:1），不改。",
+      "checkedAt": "2026-11-24"
+    },
+    {
+      "where": "卡片标题旁的工具名（“bash”，12px 等宽）",
+      "file": "components/kokonut-vue/AiToolApproval/ApprovalCard.vue",
+      "upstream": "font-mono text-xs text-zinc-400 dark:text-zinc-500",
+      "ours": "font-mono text-xs text-zinc-500 dark:text-zinc-400",
+      "contrast": {
+        "light": { "background": "white", "before": 2.63, "after": 4.83 },
+        "dark": { "background": "zinc-900", "before": 3.67, "after": 6.74 }
+      },
+      "reason": "文字：12px 不是大字。亮色 zinc-400 2.63:1，暗色 zinc-500 在卡片的 zinc-900 上 3.67:1。",
+      "checkedAt": "2026-11-24"
+    },
+    {
+      "where": "破坏性调用的 “Asks every time”（12px）",
+      "file": "components/kokonut-vue/AiToolApproval/ApprovalCard.vue",
+      "upstream": "text-xs text-zinc-400 dark:text-zinc-500",
+      "ours": "class=\"text-xs text-zinc-500 dark:text-zinc-400\"",
+      "contrast": {
+        "light": { "background": "white", "before": 2.63, "after": 4.83 },
+        "dark": { "background": "zinc-900", "before": 3.67, "after": 6.74 }
+      },
+      "reason": "文字：12px 不是大字。同工具名。",
+      "checkedAt": "2026-11-24"
+    },
+    {
+      "where": "“Destructive” 徽章（11px）",
+      "file": "components/kokonut-vue/AiToolApproval/ApprovalCard.vue",
+      "upstream": "text-[11px] text-red-600 dark:bg-red-500/10 dark:text-red-400",
+      "ours": "text-[11px] text-red-700 dark:bg-red-500/10 dark:text-red-400",
+      "contrast": {
+        "light": { "background": "red-50", "before": 4.36, "after": 5.88 },
+        "dark": { "background": "red-500/10 on zinc-900", "before": 5.65, "after": 5.65 }
+      },
+      "reason": "文字：11px 不是大字。亮色 red-600 在 red-50 上 4.36:1，改 red-700；暗色已达标，不改。",
+      "checkedAt": "2026-11-24"
+    },
+    {
+      "where": "命令框里的 “$” 提示符（13px 等宽，aria-hidden）",
+      "file": "components/kokonut-vue/AiToolApproval/ToolInput.vue",
+      "upstream": "select-none text-zinc-400\"",
+      "ours": "select-none text-zinc-500 dark:text-zinc-400\"",
+      "contrast": {
+        "light": { "background": "zinc-50 on white", "before": 2.52, "after": 4.62 },
+        "dark": { "background": "white/5 on zinc-900", "before": 5.93, "after": 5.93 }
+      },
+      "reason": "文字：13px 不是大字，aria-hidden 的可见文字 axe 看不到，手算。上游亮暗都是 zinc-400，暗色已达标（5.93:1），只改亮色。",
+      "checkedAt": "2026-11-24"
+    },
+    {
+      "where": "已拒绝的调用，行首的 “Denied”（13px）",
+      "file": "components/kokonut-vue/AiToolApproval/TraceLine.vue",
+      "upstream": "? \"text-zinc-400 dark:text-zinc-500\"",
+      "ours": "? 'text-zinc-600 dark:text-zinc-400'",
+      "contrast": {
+        "light": { "background": "black/5 on white", "before": 2.35, "after": 6.92 },
+        "dark": { "background": "white/5 on zinc-950", "before": 3.77, "after": 6.91 }
+      },
+      "reason": "文字：13px 不是大字。叠在托盘的 black/5 上，亮色 zinc-500 只有 4.32:1，所以用 zinc-600。拒绝的行仍用删除线和叉号区分，没有靠颜色。",
+      "checkedAt": "2026-11-24"
+    },
+    {
+      "where": "已拒绝的调用里被划掉的命令（12.5px 等宽）",
+      "file": "components/kokonut-vue/AiToolApproval/TraceLine.vue",
+      "upstream": "text-zinc-400 line-through decoration-zinc-300 dark:text-zinc-500 dark:decoration-zinc-600",
+      "ours": "text-zinc-600 line-through decoration-zinc-300 dark:text-zinc-400 dark:decoration-zinc-600",
+      "contrast": {
+        "light": { "background": "black/5 on white", "before": 2.35, "after": 6.92 },
+        "dark": { "background": "white/5 on zinc-950", "before": 3.77, "after": 6.91 }
+      },
+      "reason": "文字：12.5px 不是大字。同 “Denied”，划线颜色不变。",
+      "checkedAt": "2026-11-24"
+    },
+    {
+      "where": "调用行右边表示可展开的箭头（图标）",
+      "file": "components/kokonut-vue/AiToolApproval/TraceLine.vue",
+      "upstream": "shrink-0 text-zinc-400 transition-transform",
+      "ours": "shrink-0 text-zinc-500 dark:text-zinc-400 transition-transform",
+      "contrast": {
+        "light": { "background": "black/5 on white", "before": 2.35, "after": 4.32 },
+        "dark": { "background": "white/5 on zinc-950", "before": 6.91, "after": 6.91 }
+      },
+      "nonText": true,
+      "reason": "图形：箭头是这一行能展开的唯一视觉线索（和展开时的旋转）。亮色 zinc-400 在托盘上 2.35:1，改 zinc-500；暗色已达标。悬停色 zinc-600 不变。",
+      "checkedAt": "2026-11-24"
+    },
+    {
+      "where": "调用行按钮的聚焦环",
+      "file": "components/kokonut-vue/AiToolApproval/TraceLine.vue",
+      "upstream": "focus-visible:ring-zinc-400/40",
+      "ours": "focus-visible:ring-zinc-500 disabled:cursor-default dark:focus-visible:ring-zinc-400",
+      "contrast": {
+        "light": { "background": "black/5 on white", "before": 1.36, "after": 4.32 },
+        "dark": { "background": "white/5 on zinc-950", "before": 2.14, "after": 6.91 }
+      },
+      "nonText": true,
+      "reason": "图形：outline 已去掉，聚焦环是键盘聚焦的唯一视觉线索。同 ai-loading 的标题按钮，亮色 zinc-500、暗色 zinc-400，不透明。",
+      "checkedAt": "2026-11-24"
+    },
+    {
+      "where": "“Replay” 按钮文字（12px）",
+      "file": "components/kokonut-vue/AiToolApproval/AiToolApproval.vue",
+      "upstream": "py-1 text-xs text-zinc-500 outline-hidden",
+      "ours": "py-1 text-xs text-zinc-600 outline-hidden",
+      "contrast": {
+        "light": { "background": "black/5 on white", "before": 4.32, "after": 6.92 },
+        "dark": { "background": "white/5 on zinc-950", "before": 6.91, "after": 6.91 }
+      },
+      "reason": "文字：12px 不是大字。叠在托盘的 black/5 上，zinc-500 只有 4.32:1；暗色已达标。悬停色 zinc-900 不变。",
+      "checkedAt": "2026-11-24"
+    },
+    {
+      "where": "“Replay” 按钮的聚焦环",
+      "file": "components/kokonut-vue/AiToolApproval/AiToolApproval.vue",
+      "upstream": "focus-visible:ring-zinc-400/40",
+      "ours": "focus-visible:ring-zinc-500 dark:text-zinc-400 dark:focus-visible:ring-zinc-400",
+      "contrast": {
+        "light": { "background": "black/5 on white", "before": 1.36, "after": 4.32 },
+        "dark": { "background": "white/5 on zinc-950", "before": 2.14, "after": 6.91 }
+      },
+      "nonText": true,
+      "reason": "图形：outline 已去掉，聚焦环是键盘聚焦的唯一视觉线索。同调用行按钮。",
+      "checkedAt": "2026-11-24"
+    },
+    {
+      "where": "“1 of N waiting” 提示（12px，传入多个待批调用时才出现）",
+      "file": "components/kokonut-vue/AiToolApproval/AiToolApproval.vue",
+      "upstream": "pb-1.5 text-xs text-zinc-500 tabular-nums dark:text-zinc-400",
+      "ours": "pb-1.5 text-xs text-zinc-600 tabular-nums dark:text-zinc-400",
+      "contrast": {
+        "light": { "background": "black/5 on white", "before": 4.32, "after": 6.92 },
+        "dark": { "background": "white/5 on zinc-950", "before": 6.91, "after": 6.91 }
+      },
+      "reason": "文字：12px 不是大字。在托盘上，同 Replay。演示里看不到，要传 calls 才出现。",
+      "checkedAt": "2026-11-24"
+    },
+    {
+      "where": "Deny 按钮的聚焦环",
+      "file": "components/kokonut-vue/AiToolApproval/ApprovalCard.vue",
+      "upstream": "focus-visible:ring-zinc-400/50",
+      "ours": "focus-visible:ring-zinc-500 active:bg-zinc-200 dark:text-zinc-300 dark:focus-visible:ring-zinc-400",
+      "contrast": {
+        "light": { "background": "white", "before": 1.55, "after": 4.83 },
+        "dark": { "background": "zinc-900", "before": 2.65, "after": 6.74 }
+      },
+      "nonText": true,
+      "reason": "图形：outline 已去掉，聚焦环是键盘聚焦的唯一视觉线索。",
+      "checkedAt": "2026-11-24"
+    },
+    {
+      "where": "Allow 按钮的聚焦环（亮色）",
+      "file": "components/kokonut-vue/AiToolApproval/ApprovalCard.vue",
+      "upstream": "focus-visible:ring-zinc-400/60 focus-visible:ring-offset-1",
+      "ours": "focus-visible:ring-zinc-500 focus-visible:ring-offset-1 dark:focus-visible:ring-zinc-400/60",
+      "contrast": {
+        "light": { "background": "white", "before": 1.71, "after": 4.83 },
+        "dark": { "background": "zinc-900", "before": 3.25, "after": 3.25 }
+      },
+      "nonText": true,
+      "reason": "图形：outline 已去掉，聚焦环是键盘聚焦的唯一视觉线索。亮色 zinc-400/60 只有 1.71:1，改 zinc-500；暗色 zinc-400/60 在 zinc-900 上 3.25:1 已达标，写回原值。",
+      "checkedAt": "2026-11-24"
+    },
+    {
+      "where": "“Don't ask again” 复选框的聚焦轮廓（亮色）",
+      "file": "components/kokonut-vue/AiToolApproval/ApprovalCard.vue",
+      "upstream": "peer-focus-visible:outline-zinc-400 peer-focus-visible:outline-offset-2",
+      "ours": "peer-focus-visible:outline-zinc-500 peer-focus-visible:outline-offset-2 dark:peer-focus-visible:outline-zinc-400",
+      "contrast": {
+        "light": { "background": "white", "before": 2.63, "after": 4.83 },
+        "dark": { "background": "zinc-900", "before": 6.74, "after": 6.74 }
+      },
+      "nonText": true,
+      "reason": "图形：真实的复选框是 sr-only，轮廓是键盘聚焦的唯一视觉线索。亮色 zinc-400 2.63:1，改 zinc-500；暗色已达标。",
+      "checkedAt": "2026-11-24"
+    }
+  ],
+  "ai-tool-calls": [
+    {
+      "where": "展开列表里每行的详情（11.5px 等宽，如 quiet hotels Alfama Lisbon）",
+      "file": "components/kokonut-vue/AiToolCalls/CallRow.vue",
+      "upstream": "min-w-0 truncate font-mono text-[11.5px] text-zinc-400 dark:text-zinc-500",
+      "ours": "min-w-0 truncate font-mono text-[11.5px] text-zinc-500 dark:text-zinc-400",
+      "contrast": {
+        "light": { "background": "white", "before": 2.63, "after": 4.83 },
+        "dark": { "background": "black", "before": 4.35, "after": 7.99 }
+      },
+      "reason": "文字：11.5px 不是大字。亮色 zinc-400 2.63:1；暗色演示底是纯黑（截图像素 #000000），zinc-500 只有 4.35:1。",
+      "checkedAt": "2026-11-24"
+    },
+    {
+      "where": "调用还在跑时行右边的计时（0.3s，11.5px 等宽）",
+      "file": "components/kokonut-vue/AiToolCalls/CallRow.vue",
+      "upstream": "running && \"font-mono text-[11.5px] text-zinc-400 dark:text-zinc-500\"",
+      "ours": "running && 'font-mono text-[11.5px] text-zinc-500 dark:text-zinc-400'",
+      "contrast": {
+        "light": { "background": "white", "before": 2.63, "after": 4.83 },
+        "dark": { "background": "black", "before": 4.35, "after": 7.99 }
+      },
+      "reason": "文字：同详情。只在调用进行中出现，静止扫描看不到，按颜色手算。",
+      "checkedAt": "2026-11-24"
+    },
+    {
+      "where": "摘要按钮里的总用时（3.4s，11.5px 等宽）",
+      "file": "components/kokonut-vue/AiToolCalls/AiToolCalls.vue",
+      "upstream": "font-mono text-[11.5px] text-zinc-400 tabular-nums dark:text-zinc-500",
+      "ours": "font-mono text-[11.5px] text-zinc-500 tabular-nums dark:text-zinc-400",
+      "contrast": {
+        "light": { "background": "white", "before": 2.63, "after": 4.83 },
+        "dark": { "background": "black", "before": 4.35, "after": 7.99 }
+      },
+      "reason": "文字：同详情。",
+      "checkedAt": "2026-11-24"
+    },
+    {
+      "where": "摘要按钮的展开箭头（亮色）",
+      "file": "components/kokonut-vue/AiToolCalls/AiToolCalls.vue",
+      "upstream": "size-3.5 text-zinc-400 transition-transform",
+      "ours": "size-3.5 text-zinc-500 transition-transform",
+      "contrast": {
+        "light": { "background": "white", "before": 2.63, "after": 4.83 },
+        "dark": { "background": "black", "before": 4.35, "after": 4.35 }
+      },
+      "nonText": true,
+      "reason": "图形：箭头是展开和收起的唯一视觉线索（旋转 90°）。亮色 zinc-400 2.63:1，改 zinc-500；暗色 zinc-500 在黑底上 4.35:1 已达标。",
+      "checkedAt": "2026-11-24"
+    },
+    {
+      "where": "摘要按钮的聚焦环",
+      "file": "components/kokonut-vue/AiToolCalls/AiToolCalls.vue",
+      "upstream": "focus-visible:ring-2 focus-visible:ring-zinc-400/50",
+      "ours": "focus-visible:ring-2 focus-visible:ring-zinc-500 dark:focus-visible:ring-zinc-400",
+      "contrast": {
+        "light": { "background": "white", "before": 1.55, "after": 4.83 },
+        "dark": { "background": "black", "before": 2.58, "after": 7.99 }
+      },
+      "nonText": true,
+      "reason": "图形：outline 已去掉，聚焦环是键盘聚焦的唯一视觉线索。读聚焦步骤截图的像素：2px 环亮色 #cfcfd4 在白底 1.55:1，暗色 #4f4f55 在黑底 2.58:1。按钮没有 dark:ring 基础色，所以聚焦色直接按模式给。",
+      "checkedAt": "2026-11-24"
+    }
+  ],
+  "ai-checkout": [
+    {
+      "where": "订单卡上方一行的 “Secure checkout”（12px）",
+      "file": "components/kokonut-vue/AiCheckout/AiCheckout.vue",
+      "upstream": "px-3 text-[12px] text-zinc-500 dark:text-zinc-400",
+      "ours": "px-3 text-[12px] text-zinc-600 dark:text-zinc-400",
+      "contrast": {
+        "light": { "background": "#f5f5f5", "before": 4.42, "after": 7.08 },
+        "dark": { "background": "#0f0f0f", "before": 7.27, "after": 7.27 }
+      },
+      "reason": "文字：12px 不是大字。外框底色是 black/4 叠在白底上（#f5f5f5），zinc-500 只有 4.42:1（axe 没报，按颜色手算）；暗色 zinc-400 在 white/6 叠黑底上 7.27:1 已达标。",
+      "checkedAt": "2026-11-24"
+    },
+    {
+      "where": "卡号旁的送达说明 “· Arrives in 2 days”（12.5px）",
+      "file": "components/kokonut-vue/AiCheckout/AiCheckout.vue",
+      "upstream": "hidden truncate text-zinc-400 sm:inline dark:text-zinc-500",
+      "ours": "hidden truncate text-zinc-600 sm:inline dark:text-zinc-400",
+      "contrast": {
+        "light": { "background": "#f5f5f5", "before": 2.41, "after": 7.08 },
+        "dark": { "background": "#0f0f0f", "before": 3.96, "after": 7.27 }
+      },
+      "reason": "文字：12.5px 不是大字。底色是外框的 #f5f5f5 / #0f0f0f。亮色 zinc-500 也只有 4.42:1，所以直接改 zinc-600，和同一行的卡号文字一致。",
+      "checkedAt": "2026-11-24"
+    },
+    {
+      "where": "付款出错时订单卡下方的错误文字（12.5px）",
+      "file": "components/kokonut-vue/AiCheckout/AiCheckout.vue",
+      "upstream": "text-[12.5px] text-rose-600 dark:text-rose-400",
+      "ours": "text-[12.5px] text-rose-700 dark:text-rose-400",
+      "contrast": {
+        "light": { "background": "#f5f5f5", "before": 4.13, "after": 5.54 },
+        "dark": { "background": "#0f0f0f", "before": 6.69, "after": 6.69 }
+      },
+      "reason": "文字：只在 onPay 抛错时出现（上游线上演示走不到，静止扫描也看不到），按颜色手算。亮色 rose-600 在外框 #f5f5f5 上 4.13:1。",
+      "checkedAt": "2026-11-24"
+    },
+    {
+      "where": "数量加减按钮的聚焦环",
+      "file": "components/kokonut-vue/AiCheckout/Stepper.vue",
+      "upstream": "focus-visible:ring-2 focus-visible:ring-zinc-400/50",
+      "ours": "focus-visible:ring-2 focus-visible:ring-zinc-500 dark:focus-visible:ring-zinc-400",
+      "contrast": {
+        "light": { "background": "white", "before": 1.55, "after": 4.83 },
+        "dark": { "background": "zinc-900", "before": 2.63, "after": 6.74 }
+      },
+      "nonText": true,
+      "reason": "图形：outline 已去掉，聚焦环是键盘聚焦的唯一视觉线索。读聚焦步骤截图的像素：2px 环亮色 #cfcfd4 在白色卡片上 1.55:1，暗色 #5b5b62 在 zinc-900 卡片上 2.63:1。按钮没有 dark:ring 基础色，聚焦色直接按模式给。",
+      "checkedAt": "2026-11-24"
+    },
+    {
+      "where": "Pay 按钮的聚焦环（亮色）",
+      "file": "components/kokonut-vue/AiCheckout/PayButton.vue",
+      "upstream": "focus-visible:ring-2 focus-visible:ring-zinc-400/60 focus-visible:ring-offset-2",
+      "ours": "focus-visible:ring-2 focus-visible:ring-zinc-500 dark:focus-visible:ring-zinc-400/60 focus-visible:ring-offset-2",
+      "contrast": {
+        "light": { "background": "white", "before": 1.79, "after": 4.83 },
+        "dark": { "background": "zinc-900", "before": 3.06, "after": 3.06 }
+      },
+      "nonText": true,
+      "reason": "图形：outline 已去掉，聚焦环是键盘聚焦的唯一视觉线索（环外隔着 2px 白色 offset）。读聚焦步骤截图的像素：亮色 #c1c1c8 在白色 offset 上 1.79:1；暗色 #65656c 在 zinc-900 offset 上 3.06:1 已达标，保持上游的 zinc-400/60。",
+      "checkedAt": "2026-11-24"
+    },
+    {
+      "where": "付款完成后 Pay 按钮变绿的底色（暗色，白色对勾）",
+      "file": "components/kokonut-vue/AiCheckout/PayButton.vue",
+      "upstream": "'bg-emerald-600 text-white dark:bg-emerald-500'",
+      "ours": "'bg-emerald-600 text-white'",
+      "contrast": {
+        "light": { "background": "emerald-600", "before": 3.67, "after": 3.67 },
+        "dark": { "background": "emerald-600", "before": 2.46, "after": 3.67 }
+      },
+      "nonText": true,
+      "reason": "图形：按钮已变成只有对勾的圆，对勾是“已付款”的唯一视觉线索（读屏有 aria-label 和朗读区）。暗色白色对勾在 emerald-500 上 2.46:1，改成和亮色一样的 emerald-600；亮色 3.67:1 已达标。",
+      "checkedAt": "2026-11-24"
+    }
+  ],
+  "ai-connect": [
+    {
+      "where": "调用行里的目标（kokonut/web，11.5px 等宽）",
+      "file": "components/kokonut-vue/AiConnect/CallBand.vue",
+      "upstream": "font-mono text-[11.5px] text-zinc-400 dark:text-zinc-500",
+      "ours": "font-mono text-[11.5px] text-zinc-600 dark:text-zinc-400",
+      "contrast": {
+        "light": { "background": "#f5f5f5", "before": 2.41, "after": 7.08 },
+        "dark": { "background": "#0f0f0f", "before": 3.96, "after": 7.27 }
+      },
+      "reason": "文字：11.5px 不是大字。外框底色是 black/4 叠在白底上（#f5f5f5）、white/6 叠在黑底上（#0f0f0f）。亮色 zinc-500 只有 4.42:1，所以直接改 zinc-600；暗色 zinc-400 7.27:1。",
+      "checkedAt": "2026-11-24"
+    },
+    {
+      "where": "调用行右边的 “Needs GitHub”（12px）",
+      "file": "components/kokonut-vue/AiConnect/CallBand.vue",
+      "upstream": "text-[12px] text-zinc-500 dark:text-zinc-400",
+      "ours": "text-[12px] text-zinc-600 dark:text-zinc-400",
+      "contrast": {
+        "light": { "background": "#f5f5f5", "before": 4.42, "after": 7.08 },
+        "dark": { "background": "#0f0f0f", "before": 7.27, "after": 7.27 }
+      },
+      "reason": "文字：12px 不是大字。外框底色 #f5f5f5 上 zinc-500 只有 4.42:1（axe 没报，按层手算）；暗色 zinc-400 已达标，不改。",
+      "checkedAt": "2026-11-24"
+    },
+    {
+      "where": "调用失败时调用行里的错误文字（13px）",
+      "file": "components/kokonut-vue/AiConnect/CallBand.vue",
+      "upstream": "min-w-0 truncate text-rose-600 dark:text-rose-400",
+      "ours": "min-w-0 truncate text-rose-700 dark:text-rose-400",
+      "contrast": {
+        "light": { "background": "#f5f5f5", "before": 4.13, "after": 5.54 },
+        "dark": { "background": "#0f0f0f", "before": 6.69, "after": 6.69 }
+      },
+      "reason": "文字：只在传入 status=error 时出现（演示走不到，静止扫描也看不到），按颜色手算。亮色 rose-600 在外框 #f5f5f5 上 4.13:1。",
+      "checkedAt": "2026-11-24"
+    },
+    {
+      "where": "被拒绝的范围（Push to main or change settings 和 “Not asked”，12.5px、11px）",
+      "file": "components/kokonut-vue/AiConnect/AccessCard.vue",
+      "upstream": "text-zinc-400 dark:text-zinc-500",
+      "ours": "text-zinc-500 dark:text-zinc-400",
+      "contrast": {
+        "light": { "background": "zinc-50", "before": 2.52, "after": 4.62 },
+        "dark": { "background": "#18181b", "before": 3.41, "after": 6.26 }
+      },
+      "reason": "文字：不是大字。范围列表底色亮色是 zinc-50（白色卡片上），暗色是 white/3 叠在 zinc-900 上。划掉的灰字仍然要读得清，所以只提到 zinc-500 / zinc-400，仍然比可用范围的 zinc-700 / zinc-300 淡。",
+      "checkedAt": "2026-11-24"
+    },
+    {
+      "where": "连接成功后按钮的底色（“Connected”，14px 白字）",
+      "file": "components/kokonut-vue/AiConnect/AccessCard.vue",
+      "upstream": "linked ? '#059669' : appColor",
+      "ours": "linked ? '#047857' : appColor",
+      "contrast": {
+        "light": { "background": "#059669", "before": 3.77, "after": 5.48 },
+        "dark": { "background": "#059669", "before": 3.77, "after": 5.48 }
+      },
+      "reason": "文字：14px medium 不是大字，白字在 #059669 上 3.77:1。改成 emerald-700（#047857）。",
+      "checkedAt": "2026-11-24"
+    },
+    {
+      "where": "Continue 按钮的聚焦环",
+      "file": "components/kokonut-vue/AiConnect/AccessCard.vue",
+      "upstream": "focus-visible:ring-2 focus-visible:ring-zinc-400/60 focus-visible:ring-offset-2 dark:ring-1 dark:ring-white/15",
+      "ours": "focus-visible:ring-2 focus-visible:ring-zinc-500 focus-visible:ring-offset-2 active:brightness-110 disabled:pointer-events-none dark:ring-1 dark:ring-white/15 dark:focus-visible:ring-2 dark:focus-visible:ring-zinc-400",
+      "contrast": {
+        "light": { "background": "white", "before": 1.72, "after": 4.84 },
+        "dark": { "background": "zinc-900", "before": 1.59, "after": 6.76 }
+      },
+      "nonText": true,
+      "reason": "图形：outline 已去掉，聚焦环是键盘聚焦的唯一视觉线索（环外隔着 2px 的 offset）。读聚焦步骤截图的像素：亮色 #c5c5cc 在白色 offset 上 1.72:1；暗色里 dark:ring-1 ring-white/15 盖过 focus-visible 的环，聚焦时只剩 1px 的 #3b3b3d（和静止一样，1.59:1）。亮色改 zinc-500（读到 #717179，4.84:1），暗色另写 dark:focus-visible 的 2px zinc-400（读到 #9f9fa9，6.76:1）。",
+      "checkedAt": "2026-11-24"
+    },
+    {
+      "where": "Not now 按钮的聚焦环",
+      "file": "components/kokonut-vue/AiConnect/AccessCard.vue",
+      "upstream": "focus-visible:ring-2 focus-visible:ring-zinc-400/50",
+      "ours": "focus-visible:ring-2 focus-visible:ring-zinc-500 disabled:opacity-0 dark:focus-visible:ring-zinc-400",
+      "contrast": {
+        "light": { "background": "white", "before": 1.55, "after": 4.84 },
+        "dark": { "background": "zinc-900", "before": 2.63, "after": 6.76 }
+      },
+      "nonText": true,
+      "reason": "图形：outline 已去掉，聚焦环是键盘聚焦的唯一视觉线索。读聚焦步骤截图的像素：亮色 #cfcfd4 在白色卡片上 1.55:1，暗色 #5b5b62 在 zinc-900 上 2.63:1；改后读到 #717179 和 #9f9fa9。按钮没有 dark:ring 基础色，聚焦色直接按模式给。",
+      "checkedAt": "2026-11-24"
+    }
+  ],
+  "ai-send": [
+    {
+      "where": "收件人的邮箱（To 一行，13px）",
+      "file": "components/kokonut-vue/AiSend/AiSend.vue",
+      "upstream": "text-zinc-400 dark:text-zinc-500",
+      "ours": "text-zinc-500 dark:text-zinc-400",
+      "contrast": {
+        "light": { "background": "white", "before": 2.63, "after": 4.83 },
+        "dark": { "background": "zinc-900", "before": 3.67, "after": 6.74 }
+      },
+      "reason": "文字：13px 不是大字。亮色 zinc-400 在白底上 2.63:1，暗色 zinc-500 在 zinc-900 上 3.67:1，对调成 zinc-500 / zinc-400（和同一行的 To 标签一致）。",
+      "checkedAt": "2026-11-24"
+    },
+    {
+      "where": "暗色 Send 按钮的底色（13px 白字）",
+      "file": "components/kokonut-vue/AiSend/SendButton.vue",
+      "upstream": "dark:bg-blue-500 dark:active:bg-blue-700 dark:hover:bg-blue-600",
+      "ours": "dark:bg-blue-600 dark:active:bg-blue-800 dark:hover:bg-blue-700",
+      "contrast": {
+        "light": { "background": "blue-600", "before": 5.26, "after": 5.26 },
+        "dark": { "background": "blue-500", "before": 3.76, "after": 5.26 }
+      },
+      "reason": "文字：13px medium 不是大字，白字在 blue-500 上 3.76:1。静止改 blue-600（5.26:1），悬停、按下各顺延一档（blue-700 6.82、blue-800）；亮色本来就是 blue-600，不变。",
+      "checkedAt": "2026-11-24"
+    },
+    {
+      "where": "撤销窗口里变淡的正文（只读的文本框）",
+      "file": "components/kokonut-vue/AiSend/AiSend.vue",
+      "upstream": "opacity-50",
+      "ours": "opacity-70",
+      "contrast": {
+        "light": { "background": "white", "before": 3.07, "after": 5.58 },
+        "dark": { "background": "zinc-900", "before": 4.38, "after": 7.37 }
+      },
+      "reason": "文字：14px 正文，点 Send 之后到发出之前（5 秒）一直是半透明。zinc-800/50 在白底上 3.07:1，zinc-200/50 在 zinc-900 上 4.38:1。改 opacity-70 后仍看得出变淡。axe 静止扫描看不到这个状态，按颜色算。",
+      "checkedAt": "2026-11-24"
+    },
+    {
+      "where": "Send 按钮的聚焦环",
+      "file": "components/kokonut-vue/AiSend/SendButton.vue",
+      "upstream": "focus-visible:ring-2 focus-visible:ring-blue-500/50 focus-visible:ring-offset-2",
+      "ours": "focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 dark:focus-visible:ring-blue-500 dark:focus-visible:ring-offset-zinc-900",
+      "contrast": {
+        "light": { "background": "white", "before": 1.88, "after": 5.25 },
+        "dark": { "background": "zinc-900", "before": 2.11, "after": 4.71 }
+      },
+      "nonText": true,
+      "reason": "图形：outline 已去掉，聚焦环是键盘聚焦的唯一视觉线索（环外隔着 2px 的 offset）。读聚焦步骤截图的像素：亮色 #95bfff 在白色 offset 上 1.88:1，暗色 #224c90 在 #18181b 上 2.11:1；改后读到 #155dfc（5.25:1）和 #2b7fff（4.71:1）。",
+      "checkedAt": "2026-11-24"
+    },
+    {
+      "where": "Undo 按钮的聚焦环",
+      "file": "components/kokonut-vue/AiSend/AiSend.vue",
+      "upstream": "focus-visible:ring-2 focus-visible:ring-blue-500/40",
+      "ours": "focus-visible:ring-2 focus-visible:ring-blue-600 dark:focus-visible:ring-blue-500",
+      "contrast": {
+        "light": { "background": "white", "before": 1.64, "after": 5.25 },
+        "dark": { "background": "zinc-900", "before": 1.75, "after": 4.71 }
+      },
+      "nonText": true,
+      "reason": "图形：outline 已去掉，聚焦环是键盘聚焦的唯一视觉线索。blue-500/40 比 Send 的 /50 还淡（按混合色算：亮色 #aaccff 1.64:1、暗色 #204176 1.75:1，没有单独读上游像素）；和 Send 一样改成不透明的 blue-600 / blue-500，改后在聚焦步骤截图里看到的是同样的蓝色环。",
+      "checkedAt": "2026-11-24"
+    }
+  ],
+  "ai-schedule": [
+    {
+      "where": "卡片顶栏的 “30 min with …” 和 “Your time · CET”（12px）",
+      "file": "components/kokonut-vue/AiSchedule/AiSchedule.vue",
+      "upstream": "px-3 text-[12px] text-zinc-500 dark:text-zinc-400",
+      "ours": "px-3 text-[12px] text-zinc-600 dark:text-zinc-400",
+      "contrast": {
+        "light": { "background": "#f5f5f5", "before": 4.42, "after": 7.08 },
+        "dark": { "background": "#0f0f0f", "before": 7.27, "after": 7.27 }
+      },
+      "reason": "文字：12px 不是大字。外框底色是 black/4 叠在白底上（#f5f5f5），zinc-500 只有 4.42:1（axe 没报，按层手算）；暗色 zinc-400 在 white/6 叠黑底上 7.27:1 已达标。",
+      "checkedAt": "2026-11-24"
+    },
+    {
+      "where": "底栏的颜色图例 “Busy / Free for both”（11.5px）",
+      "file": "components/kokonut-vue/AiSchedule/AiSchedule.vue",
+      "upstream": "text-[11.5px] text-zinc-500 dark:text-zinc-400",
+      "ours": "text-[11.5px] text-zinc-600 dark:text-zinc-400",
+      "contrast": {
+        "light": { "background": "#f5f5f5", "before": 4.42, "after": 7.08 },
+        "dark": { "background": "#0f0f0f", "before": 7.27, "after": 7.27 }
+      },
+      "reason": "文字：11.5px 不是大字。同样在 #f5f5f5 的外框上，zinc-500 4.42:1，改成 zinc-600；暗色已达标。",
+      "checkedAt": "2026-11-24"
+    },
+    {
+      "where": "每一行第二行的说明 “Before her 11:00” / “Open for both”（12px）",
+      "file": "components/kokonut-vue/AiSchedule/SlotRow.vue",
+      "upstream": "text-[12px] text-zinc-500 dark:text-zinc-400",
+      "ours": "text-[12px] text-zinc-600 dark:text-zinc-400",
+      "contrast": {
+        "light": { "background": "#f6f6f7", "before": 4.47, "after": 7.16 },
+        "dark": { "background": "#262629", "before": 5.76, "after": 5.76 }
+      },
+      "reason": "文字：12px 不是大字。选中行的底色是 zinc-100/80 叠在白底上（#f6f6f7），zinc-500 只有 4.47:1（axe 报了）；暗色 zinc-400 在选中行底色（white/6 叠在 zinc-900 上）5.76:1 已达标。",
+      "checkedAt": "2026-11-24"
+    },
+    {
+      "where": "没选中的日期牌上的月份 “NOV”（8.5px 粗体）",
+      "file": "components/kokonut-vue/AiSchedule/SlotRow.vue",
+      "upstream": "bg-zinc-100 text-zinc-500 dark:bg-zinc-700 dark:text-zinc-300",
+      "ours": "bg-zinc-100 text-zinc-600 dark:bg-zinc-700 dark:text-zinc-300",
+      "contrast": {
+        "light": { "background": "zinc-100", "before": 4.39, "after": 7.02 },
+        "dark": { "background": "zinc-700", "before": 7.07, "after": 7.07 }
+      },
+      "reason": "文字：8.5px 不是大字。zinc-500 在 zinc-100 上 4.39:1，改成 zinc-600；暗色 zinc-300 在 zinc-700 上 7.07:1 已达标。",
+      "checkedAt": "2026-11-24"
+    },
+    {
+      "where": "选中的日期牌上的月份 “NOV”（8.5px 粗体白字）",
+      "file": "components/kokonut-vue/AiSchedule/SlotRow.vue",
+      "upstream": "bg-red-500 text-white",
+      "ours": "bg-red-600 text-white",
+      "contrast": {
+        "light": { "background": "red-600", "before": 3.82, "after": 4.76 },
+        "dark": { "background": "red-600", "before": 3.82, "after": 4.76 }
+      },
+      "reason": "文字：8.5px 不是大字，白字在 red-500 上 3.82:1（axe 报了），底色改成 red-600（4.76:1）。亮暗两种模式用同一个填充色。",
+      "checkedAt": "2026-11-24"
+    },
+    {
+      "where": "展开的日历条里的车道标签 “You / Priya”（10.5px）",
+      "file": "components/kokonut-vue/AiSchedule/DayLanes.vue",
+      "upstream": "text-[10.5px] text-zinc-400 dark:text-zinc-500",
+      "ours": "text-[10.5px] text-zinc-600 dark:text-zinc-400",
+      "contrast": {
+        "light": { "background": "#f6f6f7", "before": 2.44, "after": 7.16 },
+        "dark": { "background": "#262629", "before": 3.13, "after": 5.76 }
+      },
+      "reason": "文字：10.5px 不是大字。只在选中行里出现，底色是选中行的 #f6f6f7 / #262629：亮色 zinc-400 2.44:1、暗色 zinc-500 3.13:1，改成 zinc-600 / zinc-400。",
+      "checkedAt": "2026-11-24"
+    },
+    {
+      "where": "日历条下面的刻度 “9:00 / 12:00 / 15:00”（10px）",
+      "file": "components/kokonut-vue/AiSchedule/DayLanes.vue",
+      "upstream": "text-zinc-400 tabular-nums leading-3 dark:text-zinc-500",
+      "ours": "text-zinc-600 tabular-nums leading-3 dark:text-zinc-400",
+      "contrast": {
+        "light": { "background": "#f6f6f7", "before": 2.44, "after": 7.16 },
+        "dark": { "background": "#262629", "before": 3.13, "after": 5.76 }
+      },
+      "reason": "文字：10px 不是大字。和车道标签一样，在选中行的底色上亮色 2.44:1、暗色 3.13:1（aria-hidden 之外的可见文字，axe 报了亮色）。",
+      "checkedAt": "2026-11-24"
+    },
+    {
+      "where": "预订失败时底栏的错误文字（12px，演示里碰不到，按颜色手算）",
+      "file": "components/kokonut-vue/AiSchedule/AiSchedule.vue",
+      "upstream": "text-[12px] text-rose-600 dark:text-rose-400",
+      "ours": "text-[12px] text-rose-700 dark:text-rose-400",
+      "contrast": {
+        "light": { "background": "#f5f5f5", "before": 4.13, "after": 5.54 },
+        "dark": { "background": "#0f0f0f", "before": 6.69, "after": 6.69 }
+      },
+      "reason": "文字：12px 不是大字。rose-600 在 #f5f5f5 的外框上 4.13:1，改成 rose-700；暗色 rose-400 已达标。演示的 onBook 不会抛错，这个状态只在传入会失败的 onBook 时出现。",
+      "checkedAt": "2026-11-24"
+    },
+    {
+      "where": "Book 按钮的聚焦环",
+      "file": "components/kokonut-vue/AiSchedule/BookButton.vue",
+      "upstream": "focus-visible:ring-2 focus-visible:ring-blue-500/50 focus-visible:ring-offset-2",
+      "ours": "focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2",
+      "contrast": {
+        "light": { "background": "white", "before": 1.88, "after": 5.25 },
+        "dark": { "background": "zinc-900", "before": 2.11, "after": 4.71 }
+      },
+      "nonText": true,
+      "reason": "图形：outline 已去掉，聚焦环是键盘聚焦的唯一视觉线索（环外隔着 2px 的 offset）。blue-500/50 和 ai-send 的 Send 按钮同一写法同一背景，数值沿用（亮色 #95bfff 在白色 offset 上 1.88:1，暗色 #224c90 在 #18181b 上 2.11:1）；改成不透明的 blue-600，暗色另写 dark:focus-visible:ring-blue-500。聚焦步骤截图里读到 #155dfc（5.25:1）和 #2b7fff（4.71:1）。",
+      "checkedAt": "2026-11-24"
+    },
+    {
+      "where": "选项行（单选）的聚焦环",
+      "file": "components/kokonut-vue/AiSchedule/SlotRow.vue",
+      "upstream": "has-[input:focus-visible]:ring-2 has-[input:focus-visible]:ring-blue-500/40",
+      "ours": "has-[input:focus-visible]:ring-2 has-[input:focus-visible]:ring-blue-600 dark:has-[input:focus-visible]:ring-blue-500",
+      "contrast": {
+        "light": { "background": "white", "before": 1.64, "after": 5.25 },
+        "dark": { "background": "zinc-900", "before": 1.75, "after": 4.71 }
+      },
+      "nonText": true,
+      "reason": "图形：单选框是 sr-only，行上的 ring 是键盘聚焦的唯一视觉线索。blue-500/40 按混合色算亮色 #aaccff 1.64:1、暗色 #204176 1.75:1（和 ai-send 的 Undo 同色同底，没有单独读上游像素）；改成不透明 blue-600 / blue-500。聚焦步骤截图里读到 #155dfc、#2b7fff：贴着选中行底色（#f6f6f7、#262629）也有 4.86:1 和 4.01:1。环被外层 overflow-hidden 的包装裁掉，只剩四个圆角处可见，上游一样。",
+      "checkedAt": "2026-11-24"
+    }
+  ],
+  "ai-attachment": [
+    {
+      "where": "文件图标上的 “PDF” 字样（7.5px 粗体）",
+      "file": "components/kokonut-vue/AiAttachment/FileChip.vue",
+      "upstream": "text-red-600 tracking-wide dark:text-red-400",
+      "ours": "text-red-700 tracking-wide dark:text-red-400",
+      "contrast": {
+        "light": { "background": "red-50", "before": 4.36, "after": 5.88 },
+        "dark": { "background": "red-500/10 on zinc-900", "before": 5.65, "after": 5.65 }
+      },
+      "checkedAt": "2026-11-24"
+    },
+    {
+      "where": "条右边的读数（“2 / 12”、“3.1s”，11px 等宽）",
+      "file": "components/kokonut-vue/AiAttachment/AiAttachment.vue",
+      "upstream": "text-zinc-400 tabular-nums dark:text-zinc-500",
+      "ours": "text-zinc-600 tabular-nums dark:text-zinc-400",
+      "contrast": {
+        "light": { "background": "black/4 on white", "before": 2.41, "after": 7.08 },
+        "dark": { "background": "white/6 on black", "before": 3.96, "after": 7.27 }
+      },
+      "reason": "底是半透明的 black/4（亮色，截图里读到 #f5f5f5）、white/6（暗色，页面纯黑）。zinc-500 在亮色上只有 4.42:1，所以亮色直接到 zinc-600；暗色 zinc-500 3.96:1，改 zinc-400。axe 没报，按层手算。",
+      "checkedAt": "2026-11-24"
+    },
+    {
+      "where": "读取失败时条里的文字（只在传 status=error 的用法里出现，演示里看不到）",
+      "file": "components/kokonut-vue/AiAttachment/AiAttachment.vue",
+      "upstream": "text-rose-600 dark:text-rose-400",
+      "ours": "text-rose-700 dark:text-rose-400",
+      "contrast": {
+        "light": { "background": "black/4 on white", "before": 4.13, "after": 5.54 },
+        "dark": { "background": "white/6 on black", "before": 6.69, "after": 6.69 }
+      },
+      "checkedAt": "2026-11-24"
+    },
+    {
+      "where": "答案里页码引用按钮（p.3）的聚焦环",
+      "file": "components/kokonut-vue/AiAttachment/Cite.vue",
+      "upstream": "focus-visible:ring-orange-500/40",
+      "ours": "focus-visible:ring-orange-700 dark:focus-visible:ring-orange-400",
+      "contrast": {
+        "light": { "background": "white", "before": 1.55, "after": 5.23 },
+        "dark": { "background": "black", "before": 1.92, "after": 8.83 }
+      },
+      "nonText": true,
+      "reason": "图形：outline 已去掉，聚焦环是键盘聚焦引用按钮的线索之一（同时页面会变橙，但那是另一处）。聚焦步骤截图里读到上游环的像素亮色 #ffc399 在白色上 1.55:1、暗色 #682a00 在黑色上 1.92:1。亮色 orange-600 贴着聚焦时的 orange-100 底只有 3.13:1，所以用 orange-700（贴 orange-100 底 4.56:1，在白色上 5.23:1）；暗色 orange-400。聚焦步骤截图里读到我们的环 #ca3500（白色上 5.22:1）和 #ff8904（黑色上 8.83:1）。",
+      "checkedAt": "2026-11-24"
+    }
+  ],
+  "ai-code-run": [
+    {
+      "where": "行号（未选中的行）",
+      "file": "components/kokonut-vue/AiCodeRun/utils.ts",
+      "upstream": "text-zinc-300 dark:text-zinc-600",
+      "ours": "text-zinc-500 dark:text-zinc-400",
+      "contrast": {
+        "light": { "background": "white", "before": 1.48, "after": 4.83 },
+        "dark": { "background": "zinc-900", "before": 2.29, "after": 6.74 }
+      },
+      "checkedAt": "2026-11-24"
+    },
+    {
+      "where": "出错时被标记的行的行号（只在传 status=error 的用法里出现）",
+      "file": "components/kokonut-vue/AiCodeRun/utils.ts",
+      "upstream": "text-rose-600 dark:text-rose-400",
+      "ours": "text-rose-700 dark:text-rose-400",
+      "contrast": {
+        "light": { "background": "rose-500/7 on white", "before": 4.07, "after": 5.46 },
+        "dark": { "background": "rose-400/10 on zinc-900", "before": 5.45, "after": 5.45 }
+      },
+      "reason": "标记条的底色是 rose-500/[0.07]，rose-600 落在它上面只有 4.07:1；白底上是 4.51:1，所以 axe 不会报。",
+      "checkedAt": "2026-11-24"
+    },
+    {
+      "where": "输出前的 “›”",
+      "file": "components/kokonut-vue/AiCodeRun/AiCodeRun.vue",
+      "upstream": "select-none text-zinc-300 dark:text-zinc-600",
+      "ours": "select-none text-zinc-500 dark:text-zinc-400",
+      "contrast": {
+        "light": { "background": "white", "before": 1.48, "after": 4.83 },
+        "dark": { "background": "zinc-900", "before": 2.29, "after": 6.74 }
+      },
+      "checkedAt": "2026-11-24"
+    },
+    {
+      "where": "代码里的注释（演示代码没有注释，传自己的代码时出现）",
+      "file": "components/kokonut-vue/AiCodeRun/Highlight.ts",
+      "upstream": "text-zinc-400 dark:text-zinc-500",
+      "ours": "text-zinc-500 dark:text-zinc-400",
+      "contrast": {
+        "light": { "background": "white", "before": 2.63, "after": 4.83 },
+        "dark": { "background": "zinc-900", "before": 3.67, "after": 6.74 }
+      },
+      "checkedAt": "2026-11-24"
+    },
+    {
+      "where": "图表下方的日期标签（10px）",
+      "file": "components/kokonut-vue/AiCodeRun/Chart.vue",
+      "upstream": "text-zinc-400 tabular-nums dark:text-zinc-500",
+      "ours": "text-zinc-500 tabular-nums dark:text-zinc-400",
+      "contrast": {
+        "light": { "background": "white", "before": 2.63, "after": 4.83 },
+        "dark": { "background": "zinc-900", "before": 3.67, "after": 6.74 }
+      },
+      "checkedAt": "2026-11-24"
+    },
+    {
+      "where": "文件条里的状态文字（“Ran in 1.9s”、“Running”）",
+      "file": "components/kokonut-vue/AiCodeRun/AiCodeRun.vue",
+      "upstream": "text-[12px] text-zinc-500 dark:text-zinc-400",
+      "ours": "text-[12px] text-zinc-600 dark:text-zinc-400",
+      "contrast": {
+        "light": { "background": "black/4 on white", "before": 4.42, "after": 7.08 },
+        "dark": { "background": "white/6 on black", "before": 7.27, "after": 7.27 }
+      },
+      "reason": "底是半透明的 black/4（亮色，截图里读到 #f5f5f5），zinc-500 只有 4.42:1；axe 没报，按层手算。",
+      "checkedAt": "2026-11-24"
+    },
+    {
+      "where": "Run again 按钮的聚焦环",
+      "file": "components/kokonut-vue/AiCodeRun/AiCodeRun.vue",
+      "upstream": "focus-visible:ring-blue-500/40",
+      "ours": "focus-visible:ring-blue-600",
+      "contrast": {
+        "light": { "background": "#f5f5f5", "before": 1.6, "after": 4.81 },
+        "dark": { "background": "#0f0f0f", "before": 1.76, "after": 7.26 }
+      },
+      "nonText": true,
+      "reason": "图形：按钮没有 outline，聚焦环是键盘聚焦这个只有图标的按钮的唯一线索。聚焦步骤截图里读到上游环的像素亮色 #a4c6fb 在文件条底 #f5f5f5 上 1.60:1、暗色 #1a3c71 在 #0f0f0f 上 1.76:1。亮色改 blue-600，暗色另写 dark:focus-visible:ring-blue-400（暗色没有 dark:ring 基础色，这里是为了换色）。聚焦步骤截图里读到我们的环最深的像素亮色 #155dfc（4.81:1）和暗色 #50a2ff（7.26:1）。",
+      "checkedAt": "2026-11-24"
+    }
+  ],
+  "ai-order-status": [
+    {
+      "where": "订单卡上方一行的商家、订单号和 “Live” / “Delivered”（12px）",
+      "file": "components/kokonut-vue/AiOrderStatus/AiOrderStatus.vue",
+      "upstream": "px-3 text-[12px] text-zinc-500 dark:text-zinc-400",
+      "ours": "px-3 text-[12px] text-zinc-600 dark:text-zinc-400",
+      "contrast": {
+        "light": { "background": "black/4 on white", "before": 4.42, "after": 7.08 },
+        "dark": { "background": "white/6 on black", "before": 7.27, "after": 7.27 }
+      },
+      "reason": "文字：12px 不是大字。底是半透明的 black/4（亮色，截图里读到 #f5f5f5），zinc-500 只有 4.42:1；axe 没报，按层手算。暗色 zinc-400 已达标。",
+      "checkedAt": "2026-11-24"
+    },
+    {
+      "where": "Message 按钮的聚焦环",
+      "file": "components/kokonut-vue/AiOrderStatus/CourierRow.vue",
+      "upstream": "focus-visible:ring-blue-500/50 active:bg-zinc-100 dark:text-zinc-200 dark:ring-white/10",
+      "ours": "focus-visible:ring-blue-600 active:bg-zinc-100 dark:text-zinc-200 dark:ring-white/10 dark:focus-visible:ring-blue-400",
+      "contrast": {
+        "light": { "background": "#ffffff", "before": 1.88, "after": 5.25 },
+        "dark": { "background": "#18181b", "before": 1.33, "after": 6.71 }
+      },
+      "nonText": true,
+      "reason": "图形：按钮没有 outline，悬停底色只有 zinc-50，聚焦环是键盘聚焦 Message 的唯一线索。聚焦步骤截图里读到上游环的像素亮色 #95bfff 在白色卡片上 1.88:1；暗色被 dark:ring-white/10 盖住，环就是静止时的边框颜色 #2f2f32，在 #18181b 上 1.33:1。亮色改 blue-600，暗色另写 dark:focus-visible:ring-blue-400。聚焦步骤截图里读到我们的环亮色 #155dfc（5.25:1）、暗色 #50a2ff（6.71:1）。",
+      "checkedAt": "2026-11-24"
+    }
+  ],
+  "ai-handoff": [
+    {
+      "where": "卡片上方一行的 “Handing over to Billing” 和 “2nd in line”（12px）",
+      "file": "components/kokonut-vue/AiHandoff/AiHandoff.vue",
+      "upstream": "px-3 text-[12px] text-zinc-500 dark:text-zinc-400",
+      "ours": "px-3 text-[12px] text-zinc-600 dark:text-zinc-400",
+      "contrast": {
+        "light": { "background": "black/4 on white", "before": 4.42, "after": 7.08 },
+        "dark": { "background": "white/6 on black", "before": 7.27, "after": 7.27 }
+      },
+      "reason": "文字：12px 不是大字。底是半透明的 black/4（亮色，截图里读到 #f5f5f5），zinc-500 只有 4.42:1；axe 没报，按层手算。暗色 zinc-400 已达标，不改。",
+      "checkedAt": "2026-11-24"
+    },
+    {
+      "where": "折叠后的一行 “Handed over to Billing with 3 details” / “Handoff cancelled”（12.5px）",
+      "file": "components/kokonut-vue/AiHandoff/AiHandoff.vue",
+      "upstream": "px-3 text-[12.5px] text-zinc-500 dark:text-zinc-400",
+      "ours": "px-3 text-[12.5px] text-zinc-600 dark:text-zinc-400",
+      "contrast": {
+        "light": { "background": "black/4 on white", "before": 4.42, "after": 7.08 },
+        "dark": { "background": "white/6 on black", "before": 7.27, "after": 7.27 }
+      },
+      "reason": "文字：12.5px 不是大字。底同上一条（#f5f5f5），zinc-500 只有 4.42:1；暗色 zinc-400 已达标，不改。",
+      "checkedAt": "2026-11-24"
+    },
+    {
+      "where": "白色卡片里的提示 “They’ll see this, so you won’t repeat yourself”（11.5px）",
+      "file": "components/kokonut-vue/AiHandoff/AiHandoff.vue",
+      "upstream": "text-[11.5px] text-zinc-400 dark:text-zinc-500",
+      "ours": "text-[11.5px] text-zinc-500 dark:text-zinc-400",
+      "contrast": {
+        "light": { "background": "#ffffff", "before": 2.63, "after": 4.83 },
+        "dark": { "background": "#18181b", "before": 3.67, "after": 6.74 }
+      },
+      "reason": "文字：11.5px 不是大字。亮色 zinc-400 在白底上 2.63:1，改 zinc-500；暗色 zinc-500 在 zinc-900 上 3.67:1，改 zinc-400。",
+      "checkedAt": "2026-11-24"
+    },
+    {
+      "where": "Keep chatting with AI 按钮的聚焦环",
+      "file": "components/kokonut-vue/AiHandoff/AiHandoff.vue",
+      "upstream": "focus-visible:ring-blue-500/40 active:bg-black/[0.07]",
+      "ours": "focus-visible:ring-blue-600 active:bg-black/[0.07] disabled:opacity-50 dark:text-zinc-400 dark:active:bg-white/[0.1] dark:hover:bg-white/[0.06] dark:hover:text-zinc-100 dark:focus-visible:ring-blue-400",
+      "contrast": {
+        "light": { "background": "#f5f5f5", "before": 1.6, "after": 4.81 },
+        "dark": { "background": "#0f0f0f", "before": 1.76, "after": 7.26 }
+      },
+      "nonText": true,
+      "reason": "图形：按钮没有 outline，悬停底色只有 black/4，聚焦环是键盘聚焦它的唯一线索。聚焦步骤截图里读到上游环的像素亮色 #a4c6fb 在卡片底 #f5f5f5 上 1.60:1、暗色 #1a3c71 在 #0f0f0f 上 1.76:1。亮色改 blue-600，暗色另写 dark:focus-visible:ring-blue-400（暗色没有 dark:ring-*，但换了颜色要分开写）。聚焦步骤截图里读到我们的环亮色 #155dfc（4.81:1）、暗色 #50a2ff（7.26:1）。",
+      "checkedAt": "2026-11-24"
+    }
+  ],
+  "ai-context-meter": [
+    {
+      "where": "面板里 “Compacts at 80%”（11px）",
+      "file": "components/kokonut-vue/AiContextMeter/Breakdown.vue",
+      "upstream": "text-right text-[11px] text-zinc-400 dark:text-zinc-500",
+      "ours": "text-right text-[11px] text-zinc-500 dark:text-zinc-400",
+      "contrast": {
+        "light": { "background": "#ffffff", "before": 2.63, "after": 4.83 },
+        "dark": { "background": "#18181b", "before": 3.67, "after": 6.74 }
+      },
+      "reason": "文字：11px 不是大字。亮色 zinc-400 在白色面板上 2.63:1，改 zinc-500；暗色 zinc-500 在 zinc-900 上 3.67:1，改 zinc-400。axe 报了（.mt-1.5）。",
+      "checkedAt": "2026-11-24"
+    },
+    {
+      "where": "列表每一行的 token 数量（如 3.1k，12px）",
+      "file": "components/kokonut-vue/AiContextMeter/Breakdown.vue",
+      "upstream": "ml-auto text-zinc-500 tabular-nums dark:text-zinc-400",
+      "ours": "ml-auto text-zinc-600 tabular-nums dark:text-zinc-400",
+      "contrast": {
+        "light": { "background": "zinc-100 on white（悬停行）", "before": 4.39, "after": 7.02 },
+        "dark": { "background": "white/5 on zinc-900（悬停行）", "before": 5.93, "after": 5.93 }
+      },
+      "reason": "文字：12px 不是大字。悬停或从条上指到某一段时这一行的底是 zinc-100，zinc-500 只有 4.39:1（静止的白底上 4.83:1，axe 没报）。亮色改 zinc-600；暗色 zinc-400 已达标，不改。Free 一行没有悬停底色，保持 zinc-500。",
+      "checkedAt": "2026-11-24"
+    },
+    {
+      "where": "列表每一行的占比（如 1.6%，12px）",
+      "file": "components/kokonut-vue/AiContextMeter/Breakdown.vue",
+      "upstream": "w-9 text-right text-zinc-400 tabular-nums dark:text-zinc-500",
+      "ours": "w-9 text-right text-zinc-600 tabular-nums dark:text-zinc-400",
+      "contrast": {
+        "light": { "background": "zinc-100 on white（悬停行）", "before": 2.39, "after": 7.02 },
+        "dark": { "background": "white/5 on zinc-900（悬停行）", "before": 3.23, "after": 5.93 }
+      },
+      "reason": "文字：12px 不是大字。亮色 zinc-400 在白底上 2.63:1、悬停行 zinc-100 上 2.39:1，改成和数量一样的 zinc-600（悬停行上 zinc-500 只有 4.39:1）；暗色 zinc-500 在 zinc-900 上 3.67:1、悬停行上 3.23:1，改 zinc-400。axe 报了。",
+      "checkedAt": "2026-11-24"
+    },
+    {
+      "where": "Free 一行的占比（12px）",
+      "file": "components/kokonut-vue/AiContextMeter/Breakdown.vue",
+      "upstream": "w-9 text-right text-zinc-400 tabular-nums dark:text-zinc-500",
+      "ours": "w-9 text-right text-zinc-500 tabular-nums dark:text-zinc-400",
+      "contrast": {
+        "light": { "background": "#ffffff", "before": 2.63, "after": 4.83 },
+        "dark": { "background": "#18181b", "before": 3.67, "after": 6.74 }
+      },
+      "reason": "文字：12px 不是大字。这一行没有悬停底色，白底上 zinc-500 够了（4.83:1）；暗色 zinc-500 在 zinc-900 上 3.67:1，改 zinc-400。",
+      "checkedAt": "2026-11-24"
+    },
+    {
+      "where": "触发按钮的百分比（橙色，12px，70% 起）",
+      "file": "components/kokonut-vue/AiContextMeter/utils.ts",
+      "upstream": "text-orange-700 dark:text-orange-400",
+      "ours": "text-orange-800 dark:text-orange-400",
+      "contrast": {
+        "light": { "background": "black/5 on black/5 on white（面板展开时按钮自己的底）", "before": 4.2, "after": 5.9 },
+        "dark": { "background": "white/10 on white/5 on black", "before": 6.45, "after": 6.45 }
+      },
+      "reason": "文字：12px 不是大字。静止时 orange-700 在药丸底 black/5 上 4.68:1，但面板展开（演示默认展开）或悬停时按钮再叠一层 black/5，只有 4.20:1；axe 没报（橙色要到 70% 才出现）。改 orange-800；暗色已达标，不改。",
+      "checkedAt": "2026-11-24"
+    },
+    {
+      "where": "触发按钮的百分比（红色，12px，90% 起）",
+      "file": "components/kokonut-vue/AiContextMeter/utils.ts",
+      "upstream": "text-red-600 dark:text-red-400",
+      "ours": "text-red-700 dark:text-red-400",
+      "contrast": {
+        "light": { "background": "black/5 on black/5 on white（面板展开时按钮自己的底）", "before": 3.82, "after": 5.15 },
+        "dark": { "background": "white/10 on white/5 on black", "before": 5.3, "after": 5.3 }
+      },
+      "reason": "文字：12px 不是大字。红色在药丸底 black/5 上就只有 4.27:1（上游注释说 amber-500 是 2:1，改成 red-600 仍不够），展开或悬停时 3.82:1。演示的 160k 就压缩，到不了 90%，axe 和截图都看不到，按层手算。改 red-700；暗色已达标，不改。",
+      "checkedAt": "2026-11-24"
+    },
+    {
+      "where": "触发按钮的聚焦环",
+      "file": "components/kokonut-vue/AiContextMeter/AiContextMeter.vue",
+      "upstream": "focus-visible:ring-2 focus-visible:ring-zinc-400/50",
+      "ours": "focus-visible:ring-2 focus-visible:ring-zinc-500",
+      "contrast": {
+        "light": { "background": "#f2f2f2", "before": 1.49, "after": 4.31 },
+        "dark": { "background": "#0d0d0d", "before": 2.66, "after": 4.03 }
+      },
+      "nonText": true,
+      "reason": "图形：按钮没有 outline，悬停底色很淡，聚焦环是键盘聚焦它的唯一线索。聚焦步骤截图里读到上游环的像素亮色 #c8c8ce 在药丸底 #f2f2f2 上 1.49:1、暗色 #56565b 在 #0d0d0d 上 2.66:1。改成不透明的 zinc-500，亮暗共用（暗色没有 dark:ring-*，不用另写）。",
+      "checkedAt": "2026-11-24"
+    },
+    {
+      "where": "Compact now 按钮的聚焦环（亮色）",
+      "file": "components/kokonut-vue/AiContextMeter/Breakdown.vue",
+      "upstream": "focus-visible:ring-2 focus-visible:ring-zinc-400/60",
+      "ours": "focus-visible:ring-2 focus-visible:ring-zinc-500 dark:focus-visible:ring-zinc-400/60",
+      "contrast": {
+        "light": { "background": "#ffffff", "before": 1.73, "after": 4.83 },
+        "dark": { "background": "#18181b", "before": 3.25, "after": 3.25 }
+      },
+      "nonText": true,
+      "reason": "图形：按钮没有 outline，聚焦环是键盘聚焦它的唯一线索。聚焦步骤截图里读到上游环的像素亮色 #c4c4cb 在白色面板上 1.73:1；暗色 #696970 在 #18181b 上 3.25:1 已达标，不改，所以暗色的写法单独保留（zinc-400/60）。亮色改 zinc-500；ring 在深色填充（zinc-900）外，和填充的对比也够。",
+      "checkedAt": "2026-11-24"
+    }
+  ],
+  "ai-citations": [
+    {
+      "where": "多来源引用上的 “+1”（11px，灰色引用底 zinc-100，悬停 zinc-200；暗色悬停 white/15 叠 zinc-950）",
+      "file": "components/kokonut-vue/AiCitations/AiCitations.vue",
+      "upstream": "opacity-60",
+      "ours": "opacity-90",
+      "contrast": {
+        "light": { "background": "zinc-200 (hover) on white", "before": 2.62, "after": 4.87 },
+        "dark": { "background": "white/15 over zinc-950 (hover)", "before": 4.35, "after": 7.75 }
+      },
+      "reason": "文字：11px 不是大字。axe 报了亮色静止的 zinc-100 底（zinc-600/60，2.79:1，改后 5.48:1）；悬停底更深，记最差的。暗色静止 white/10 底 4.80:1 已达标，悬停 white/15 才不到，所以两种模式共用 90（opacity-75 在亮色悬停只有 3.53:1，80 是 3.92:1）。选中（黑底白字或白底黑字）的 90 也都在 13:1 以上。",
+      "checkedAt": "2026-11-24"
+    },
+    {
+      "where": "来源列表里的序号（12px，悬停行底 zinc-100；暗色不用改）",
+      "file": "components/kokonut-vue/AiCitations/AiCitations.vue",
+      "upstream": "text-zinc-400 tabular-nums",
+      "ours": "text-zinc-600 tabular-nums dark:text-zinc-400",
+      "contrast": {
+        "light": { "background": "zinc-100 (hover row) on white", "before": 2.39, "after": 7.02 },
+        "dark": { "background": "white/5 over zinc-950 (hover row)", "before": 6.91, "after": 6.91 }
+      },
+      "reason": "文字：12px 不是大字。上游亮暗共用 zinc-400，暗色已经 6.91:1 所以写成 dark:text-zinc-400 保持不变；亮色白底 2.63:1、悬停行 2.39:1，改 zinc-600（zinc-500 在 zinc-100 上只有 4.40:1）。axe 看不到（列表要展开才出现），按层手算。",
+      "checkedAt": "2026-11-24"
+    },
+    {
+      "where": "来源列表里每行的域名（12px，宽屏才显示，悬停行底 zinc-100 / white/5）",
+      "file": "components/kokonut-vue/AiCitations/AiCitations.vue",
+      "upstream": "text-zinc-400 sm:inline dark:text-zinc-500",
+      "ours": "text-zinc-600 sm:inline dark:text-zinc-400",
+      "contrast": {
+        "light": { "background": "zinc-100 (hover row) on white", "before": 2.39, "after": 7.02 },
+        "dark": { "background": "white/5 over zinc-950 (hover row)", "before": 3.77, "after": 6.91 }
+      },
+      "reason": "文字：12px 不是大字。亮色 zinc-400 白底 2.63:1、悬停行 2.39:1；暗色 zinc-500 在悬停行 3.77:1。同序号的做法，axe 看不到，手算。",
+      "checkedAt": "2026-11-24"
+    },
+    {
+      "where": "引用按钮、“N sources” 按钮和来源行的聚焦环",
+      "file": "components/kokonut-vue/AiCitations/AiCitations.vue",
+      "upstream": "focus-visible:ring-2 focus-visible:ring-sky-500/50",
+      "ours": "focus-visible:ring-2 focus-visible:ring-sky-600",
+      "contrast": {
+        "light": { "background": "#ffffff", "before": 1.68, "after": 4.02 },
+        "dark": { "background": "#000000", "before": 2.52, "after": 5.22 }
+      },
+      "nonText": true,
+      "reason": "图形：三处都去掉了 outline，聚焦环是键盘聚焦的唯一视觉线索。聚焦步骤截图里读到上游环的像素亮色 #80d2fa 在白底上 1.68:1、暗色 #00537a 在黑底上 2.52:1；改成不透明的 sky-600（像素 #0084d1），亮暗共用（没有 dark:ring-*，不用另写）。环贴着选中的引用填充时：亮色 #18181b 上 4.40:1、悬停淡蓝句子底上 3.61:1，暗色白色填充上 4.02:1，都在 3:1 以上。来源行的环被列表的 overflow-hidden 裁掉左右两边，上下两条可见，上游一样。",
+      "checkedAt": "2026-11-24"
+    }
+  ],
+  "ai-diff-review": [
+    {
+      "where": "文件行里的目录、被划掉的文件名、“Reverted”（13px / 12px，白色列表底 / zinc-900）",
+      "file": "components/kokonut-vue/AiDiffReview/FileRow.vue",
+      "upstream": "text-zinc-400 dark:text-zinc-500",
+      "ours": "text-zinc-500 dark:text-zinc-400",
+      "contrast": {
+        "light": { "background": "white", "before": 2.63, "after": 4.83 },
+        "dark": { "background": "zinc-900", "before": 3.67, "after": 6.74 }
+      },
+      "reason": "文字：不是大字。亮暗两种模式都不到 4.5:1，实测 pnpm contrast。",
+      "checkedAt": "2026-11-24"
+    },
+    {
+      "where": "文件行里的 +N 和 “Accepted”（11px / 12px，白色列表底；暗色不用改）",
+      "file": "components/kokonut-vue/AiDiffReview/FileRow.vue",
+      "upstream": "text-emerald-600 dark:text-emerald-400",
+      "ours": "text-emerald-700 dark:text-emerald-400",
+      "contrast": {
+        "light": { "background": "white", "before": 3.67, "after": 5.37 },
+        "dark": { "background": "zinc-900", "before": 9.17, "after": 9.17 }
+      },
+      "reason": "文字：不是大字。亮色 emerald-600 白底 3.67:1，改 700；暗色 emerald-400 已经 9.17:1，保持。红色的 −N（red-600）在白底 4.76:1 已达标，不改。",
+      "checkedAt": "2026-11-24"
+    },
+    {
+      "where": "Reject / Accept / Undo 三个图标按钮和展开箭头（图标 14px，白色列表底；暗色 zinc-400 已达标，不改）",
+      "file": "components/kokonut-vue/AiDiffReview/FileRow.vue",
+      "upstream": "text-zinc-400",
+      "ours": "text-zinc-500 dark:text-zinc-400",
+      "contrast": {
+        "light": { "background": "white", "before": 2.63, "after": 4.83 },
+        "dark": { "background": "zinc-900", "before": 6.74, "after": 6.74 }
+      },
+      "nonText": true,
+      "reason": "图形：三个按钮只有图标没有文字，图标是认出它们的唯一线索；箭头的朝向是展开状态的线索。亮色 zinc-400 在白底 2.63:1，改 zinc-500；暗色保持 zinc-400，所以写成 dark:text-zinc-400。悬停色（red-600 / emerald-600 / zinc-700 在各自的浅底上）都在 3:1 以上，不改。",
+      "checkedAt": "2026-11-24"
+    },
+    {
+      "where": "文件行按钮、Reject / Accept / Undo 按钮的聚焦环",
+      "file": "components/kokonut-vue/AiDiffReview/FileRow.vue",
+      "upstream": "focus-visible:ring-2 focus-visible:ring-zinc-400/50",
+      "ours": "focus-visible:ring-zinc-500 dark:focus-visible:ring-zinc-400",
+      "contrast": {
+        "light": { "background": "#ffffff", "before": 1.41, "after": 4.83 },
+        "dark": { "background": "#18181b", "before": 2.14, "after": 6.74 }
+      },
+      "nonText": true,
+      "reason": "图形：按钮没有 outline，聚焦环是键盘聚焦的唯一视觉线索。聚焦步骤截图里读到上游环的像素：亮色 #ceced4（/50，白底 1.57:1）和 #d8d9dd（文件行按钮 /40，1.41:1），暗色 #5b5b62（/50，#18181b 上 2.63:1）和 #4e4e54（/40，2.14:1）。改成不透明的 zinc-500（亮）/ zinc-400（暗）。",
+      "checkedAt": "2026-11-24"
+    },
+    {
+      "where": "标题栏的 +N（11px，bg-black/5 叠在白底上；暗色不用改）",
+      "file": "components/kokonut-vue/AiDiffReview/AiDiffReview.vue",
+      "upstream": "text-emerald-600 dark:text-emerald-400",
+      "ours": "text-emerald-700 dark:text-emerald-400",
+      "contrast": {
+        "light": { "background": "black/5 over white", "before": 3.28, "after": 4.81 },
+        "dark": { "background": "white/5 over zinc-950", "before": 9.41, "after": 9.41 }
+      },
+      "reason": "文字：不是大字。标题栏的底比列表深，emerald-600 只有 3.28:1。",
+      "checkedAt": "2026-11-24"
+    },
+    {
+      "where": "标题栏的 −N（11px，bg-black/5 叠在白底上；暗色不用改）",
+      "file": "components/kokonut-vue/AiDiffReview/AiDiffReview.vue",
+      "upstream": "text-red-600 dark:text-red-400",
+      "ours": "text-red-700 dark:text-red-400",
+      "contrast": {
+        "light": { "background": "black/5 over white", "before": 4.27, "after": 5.75 },
+        "dark": { "background": "white/5 over zinc-950", "before": 6.29, "after": 6.29 }
+      },
+      "reason": "文字：不是大字。文件行里同样的 red-600 在白底 4.76:1 已达标，只有标题栏的灰底不够。",
+      "checkedAt": "2026-11-24"
+    },
+    {
+      "where": "Replay 按钮（12px，bg-black/5 叠在白底上；暗色不用改）",
+      "file": "components/kokonut-vue/AiDiffReview/AiDiffReview.vue",
+      "upstream": "text-zinc-500 outline-hidden",
+      "ours": "text-xs text-zinc-600 outline-hidden",
+      "contrast": {
+        "light": { "background": "black/5 over white", "before": 4.32, "after": 6.92 },
+        "dark": { "background": "white/5 over zinc-950", "before": 6.91, "after": 6.91 }
+      },
+      "reason": "文字：不是大字。zinc-500 在灰色标题栏上 4.32:1。",
+      "checkedAt": "2026-11-24"
+    },
+    {
+      "where": "“Waiting for edits…”（14px，白色列表底 / zinc-900）",
+      "file": "components/kokonut-vue/AiDiffReview/AiDiffReview.vue",
+      "upstream": "text-zinc-400",
+      "ours": "text-zinc-500 dark:text-zinc-400",
+      "contrast": {
+        "light": { "background": "white", "before": 2.63, "after": 4.83 },
+        "dark": { "background": "zinc-900", "before": 6.74, "after": 6.74 }
+      },
+      "reason": "文字：不是大字。上游亮暗共用 zinc-400，暗色 6.74:1 已达标，写成 dark:text-zinc-400 保持不变。演示一开始和 Replay 之后都会出现，axe 静止扫描可能扫不到，按计算改。",
+      "checkedAt": "2026-11-24"
+    },
+    {
+      "where": "Reject all、Replay、Accept all 的聚焦环（标题栏灰底；Accept all 贴着 zinc-900 / 白色填充）",
+      "file": "components/kokonut-vue/AiDiffReview/AiDiffReview.vue",
+      "upstream": "focus-visible:ring-2 focus-visible:ring-zinc-400/50",
+      "ours": "focus-visible:ring-zinc-500 dark:focus-visible:ring-zinc-400/60",
+      "contrast": {
+        "light": { "background": "#f2f2f2", "before": 1.49, "after": 4.32 },
+        "dark": { "background": "#0d0d0d", "before": 2.63, "after": 6.91 }
+      },
+      "nonText": true,
+      "reason": "图形：按钮没有 outline，聚焦环是键盘聚焦的唯一视觉线索。聚焦步骤截图里读到上游环的像素：亮色 #c8c8ce（Reject all /50，在标题栏 #f2f2f2 上 1.49:1）、#bfbfc5（Accept all /60，1.63:1），暗色 #55555b（/50，#0d0d0d 上 2.63:1）、#64646a（Accept all /60，3.31:1 已达标，不改，所以暗色单独保留 zinc-400/60）。亮色全部改 zinc-500；Reject all 和 Replay 暗色改不透明 zinc-400。Accept all 的环贴着填充：亮色 zinc-500 对 zinc-900 填充 3.67:1，暗色 #64646a 对白色填充 5.7:1，都在 3:1 以上。",
+      "checkedAt": "2026-11-24"
+    },
+    {
+      "where": "代码行的行号（12px，zinc-50 底，加、删行叠 emerald / red-500/10；暗色 white/3 叠 zinc-900）",
+      "file": "components/kokonut-vue/AiDiffReview/Hunk.vue",
+      "upstream": "text-zinc-400 tabular-nums dark:text-zinc-600",
+      "ours": "text-zinc-600 tabular-nums dark:text-zinc-400",
+      "contrast": {
+        "light": { "background": "red-500/10 over zinc-50 over white (worst)", "before": 2.19, "after": 6.43 },
+        "dark": { "background": "white/3 over zinc-900", "before": 2.13, "after": 6.26 }
+      },
+      "reason": "文字：不是大字。亮色 zinc-400 在 zinc-50 上 2.52:1、红色删除行上 2.19:1，zinc-500 在删除行上只有 4.01:1，所以用 zinc-600；暗色 zinc-600 只有 2.13:1，改 zinc-400（加、删行上 5.38 / 5.77）。axe 只在展开后才看得到，按层手算。",
+      "checkedAt": "2026-11-24"
+    },
+    {
+      "where": "代码行的 + / − 记号（12px，加、删行的底；暗色不用改）",
+      "file": "components/kokonut-vue/AiDiffReview/Hunk.vue",
+      "upstream": "opacity-60",
+      "ours": "opacity-80 dark:opacity-60",
+      "contrast": {
+        "light": { "background": "emerald-500/10 over zinc-50 over white (worst)", "before": 3.17, "after": 5.13 },
+        "dark": { "background": "red-500/10 over white/3 over zinc-900 (worst)", "before": 4.73, "after": 4.73 }
+      },
+      "reason": "文字：不是大字，记号是行类型的非颜色线索。亮色 emerald-900/60 在加行上 3.17:1、red-900/60 在删行上 3.38:1，80 后 5.13 / 5.45；暗色 60 已有 5.00 / 4.73，保持。",
+      "checkedAt": "2026-11-24"
+    }
+  ],
+  "ai-model-selector": [
+    {
+      "where": "面板里的 “← → to adjust” 提示（11px，白色面板 / 暗色 zinc-900）",
+      "file": "components/kokonut-vue/AiModelSelector/AiModelSelector.vue",
+      "upstream": "text-[11px] text-zinc-400 dark:text-zinc-500",
+      "ours": "text-[11px] text-zinc-500 dark:text-zinc-400",
+      "contrast": {
+        "light": { "background": "white", "before": 2.63, "after": 4.83 },
+        "dark": { "background": "zinc-900", "before": 3.67, "after": 6.74 }
+      },
+      "checkedAt": "2026-11-24"
+    },
+    {
+      "where": "菜单项下面的说明文字（12px，悬停、键盘聚焦时的 zinc-100 底；暗色不用改）",
+      "file": "components/kokonut-vue/AiModelSelector/AiModelSelector.vue",
+      "upstream": "block truncate text-xs text-zinc-500 dark:text-zinc-400",
+      "ours": "block truncate text-xs text-zinc-600 dark:text-zinc-400",
+      "contrast": {
+        "light": { "background": "zinc-100", "before": 4.39, "after": 7.02 },
+        "dark": { "background": "white/5 over zinc-900", "before": 5.93, "after": 5.93 }
+      },
+      "reason": "文字：静止的白底上 zinc-500 有 4.83:1，但悬停和键盘聚焦的 zinc-100 底上只有 4.39:1，所以改成 zinc-600（7.02:1）。",
+      "checkedAt": "2026-11-24"
+    },
+    {
+      "where": "效果滑轨上没选中的档位标签（12px，zinc-100 的轨道底；暗色不用改）",
+      "file": "components/kokonut-vue/AiModelSelector/EffortTrack.vue",
+      "upstream": "text-zinc-500 dark:text-zinc-400",
+      "ours": "text-zinc-600 dark:text-zinc-400",
+      "contrast": {
+        "light": { "background": "zinc-100", "before": 4.39, "after": 7.02 },
+        "dark": { "background": "white/5 over zinc-900", "before": 5.93, "after": 5.93 }
+      },
+      "reason": "文字：aria-hidden 的可见文字，axe 看不到的部分也按层手算。zinc-500 在 zinc-100 轨道上 4.39:1。",
+      "checkedAt": "2026-11-24"
+    },
+    {
+      "where": "触发条里的效果名（High 等，12px，黑 5% 的条上叠悬停 / 打开态的黑 5%；暗色不用改）",
+      "file": "components/kokonut-vue/AiModelSelector/AiModelSelector.vue",
+      "upstream": "gap-1.5 text-zinc-500 dark:text-zinc-400",
+      "ours": "gap-1.5 text-zinc-600 dark:text-zinc-400",
+      "contrast": {
+        "light": { "background": "black/5 over black/5 over white", "before": 3.87, "after": 6.2 },
+        "dark": { "background": "white/10 over white/5 over zinc-950", "before": 5.25, "after": 5.25 }
+      },
+      "reason": "文字：半透明底上 axe 常常漏报，按层算。静止（black/5 over white）4.32:1，悬停或打开时 3.87:1，zinc-600 后 6.92 / 6.20。",
+      "checkedAt": "2026-11-24"
+    },
+    {
+      "where": "触发条的聚焦环（条的底色 #f2f2f2 / 暗色 #0d0d0d）",
+      "file": "components/kokonut-vue/AiModelSelector/AiModelSelector.vue",
+      "upstream": "focus-visible:ring-2 focus-visible:ring-zinc-400/50",
+      "ours": "focus-visible:ring-2 focus-visible:ring-zinc-500 dark:focus-visible:ring-zinc-400",
+      "contrast": {
+        "light": { "background": "#f2f2f2", "before": 1.49, "after": 4.31 },
+        "dark": { "background": "#0d0d0d", "before": 2.66, "after": 7.39 }
+      },
+      "nonText": true,
+      "reason": "图形：按钮没有 outline，聚焦环是键盘聚焦的唯一视觉线索。聚焦步骤截图里读到上游环的像素：亮色 #c8c8ce（1.49:1），暗色 #56565b（2.66:1）。改成不透明的 zinc-500（亮色）/ zinc-400（暗色）。",
+      "checkedAt": "2026-11-24"
+    },
+    {
+      "where": "效果滑轨的聚焦环（白色 / 暗色 #18181b 的面板底）",
+      "file": "components/kokonut-vue/AiModelSelector/EffortTrack.vue",
+      "upstream": "focus-visible:ring-2 focus-visible:ring-zinc-400/50",
+      "ours": "focus-visible:ring-2 focus-visible:ring-zinc-500 dark:focus-visible:ring-zinc-400",
+      "contrast": {
+        "light": { "background": "white", "before": 1.55, "after": 4.83 },
+        "dark": { "background": "#18181b", "before": 2.63, "after": 6.74 }
+      },
+      "nonText": true,
+      "reason": "图形：滑轨没有 outline，聚焦环是键盘聚焦的唯一视觉线索。聚焦步骤截图里读到上游环的像素：亮色 #cfcfd4（1.55:1），暗色 #5b5b62（2.63:1）。",
+      "checkedAt": "2026-11-24"
+    },
+    {
+      "where": "菜单项的键盘聚焦（上游只有底色，亮色 zinc-100 在白色面板上 1.10:1，暗色 white/5 在 zinc-900 上 1.14:1）",
+      "file": "components/kokonut-vue/AiModelSelector/AiModelSelector.vue",
+      "upstream": "focus-visible:bg-zinc-100 dark:focus-visible:bg-white/5",
+      "ours": "focus-visible:ring-2 focus-visible:ring-zinc-500 dark:focus-visible:ring-zinc-400",
+      "contrast": {
+        "light": { "background": "white", "before": 1.1, "after": 4.83 },
+        "dark": { "background": "#18181b", "before": 1.14, "after": 6.74 }
+      },
+      "nonText": true,
+      "reason": "图形：菜单项没有 outline，键盘聚焦时只有底色变化，是唯一的视觉线索，加一圈 2px 的 zinc-500（亮色）/ zinc-400（暗色）环，保留上游的聚焦底色。像素取自 focus-option 步骤截图：亮色 #f4f4f5，暗色 #242426。",
+      "checkedAt": "2026-11-24"
+    }
+  ],
+  "ai-token-alternatives": [
+    {
+      "where": "带替代词的词按钮的聚焦环（白色 / 暗色 zinc-900 的卡片底；开了 Confidence 时环贴着橙色底，最坏 orange-600/32）",
+      "file": "components/kokonut-vue/AiTokenAlternatives/TokenView.vue",
+      "upstream": "focus-visible:ring-2 focus-visible:ring-orange-600/40",
+      "ours": "focus-visible:ring-2 focus-visible:ring-orange-700 dark:focus-visible:ring-orange-400",
+      "contrast": {
+        "light": { "background": "orange-600/32 over white", "before": 1.71, "after": 3.5 },
+        "dark": { "background": "orange-600/32 over zinc-900", "before": 1.72, "after": 4.84 }
+      },
+      "nonText": true,
+      "reason": "图形：词按钮没有 outline，聚焦环是键盘聚焦的唯一视觉线索。聚焦步骤截图里读到上游环的像素：亮色 #fbb699（对白色 1.71:1），暗色 #702b10（对 zinc-900 1.72:1）。改成不透明的 orange-700（亮色，对白色 5.23:1）/ orange-400（暗色，对 zinc-900 7.45:1），表里的 after 是贴着 Confidence 最深的橙色底时的值。",
+      "checkedAt": "2026-11-25"
+    },
+    {
+      "where": "Confidence 开关的聚焦环（白色 / 暗色 zinc-900 的卡片底）",
+      "file": "components/kokonut-vue/AiTokenAlternatives/HeatSwitch.vue",
+      "upstream": "focus-visible:ring-2 focus-visible:ring-orange-600/40",
+      "ours": "focus-visible:ring-2 focus-visible:ring-orange-700 dark:focus-visible:ring-orange-400",
+      "contrast": {
+        "light": { "background": "white", "before": 1.71, "after": 5.23 },
+        "dark": { "background": "zinc-900", "before": 1.72, "after": 7.45 }
+      },
+      "nonText": true,
+      "reason": "图形：开关按钮没有 outline，聚焦环是键盘聚焦的唯一视觉线索，和词按钮的环一样（#fbb699 / #702b10）。",
+      "checkedAt": "2026-11-25"
+    },
+    {
+      "where": "Confidence 开关关闭时的轨道（白色 / 暗色 zinc-900 的卡片底）",
+      "file": "components/kokonut-vue/AiTokenAlternatives/HeatSwitch.vue",
+      "upstream": "bg-zinc-300 dark:bg-zinc-600",
+      "ours": "'bg-zinc-500',",
+      "contrast": {
+        "light": { "background": "white", "before": 1.48, "after": 4.83 },
+        "dark": { "background": "zinc-900", "before": 2.29, "after": 3.67 }
+      },
+      "nonText": true,
+      "reason": "图形：开关的开 / 关只靠轨道的颜色表示（开是 orange-600 / orange-500），关着的轨道要和卡片底有 3:1。白色滑块在 zinc-500 上 4.83:1。",
+      "checkedAt": "2026-11-25"
+    },
+    {
+      "where": "备选词列表里的概率数字（11px，悬停或键盘聚焦的行底 zinc-100；暗色 white/7 over zinc-800 已有 4.57，不改）",
+      "file": "components/kokonut-vue/AiTokenAlternatives/Alternatives.vue",
+      "upstream": "font-mono text-[11px] text-zinc-500 tabular-nums",
+      "ours": "font-mono text-[11px] text-zinc-600 tabular-nums",
+      "contrast": {
+        "light": { "background": "zinc-100", "before": 4.39, "after": 7.02 },
+        "dark": { "background": "white/7 over zinc-800", "before": 4.57, "after": 4.57 }
+      },
+      "reason": "文字：静止的白底上 zinc-500 有 4.83:1，行悬停和键盘聚焦时的 zinc-100 底上只有 4.39:1。",
+      "checkedAt": "2026-11-25"
+    },
+    {
+      "where": "备选词列表里选项的键盘聚焦（上游只有底色：亮色 zinc-100 在白色面板上 1.10:1，暗色 white/7 在 zinc-800 上 1.24:1）",
+      "file": "components/kokonut-vue/AiTokenAlternatives/Alternatives.vue",
+      "upstream": "focus-visible:bg-zinc-100 dark:focus-visible:bg-white/[0.07]",
+      "ours": "focus-visible:ring-2 focus-visible:ring-zinc-500 dark:focus-visible:ring-zinc-400",
+      "contrast": {
+        "light": { "background": "zinc-100", "before": 1.1, "after": 4.39 },
+        "dark": { "background": "zinc-800", "before": 1.24, "after": 5.66 }
+      },
+      "nonText": true,
+      "reason": "图形：选项没有 outline，键盘聚焦时只有底色变化，是唯一的视觉线索，加一圈 2px 的 zinc-500（亮色）/ zinc-400（暗色）环（面板有 6px 内边距，不会被裁），保留上游的聚焦底色。",
+      "checkedAt": "2026-11-25"
+    },
+    {
+      "where": "页脚芯片里被划掉的原词（11px，芯片底 zinc-100 / zinc-800）",
+      "file": "components/kokonut-vue/AiTokenAlternatives/EditChips.vue",
+      "upstream": "text-zinc-400 line-through decoration-zinc-400/70 dark:text-zinc-500",
+      "ours": "text-zinc-600 line-through decoration-zinc-400/70 dark:text-zinc-400",
+      "contrast": {
+        "light": { "background": "zinc-100", "before": 2.39, "after": 7.02 },
+        "dark": { "background": "zinc-800", "before": 3.08, "after": 5.66 }
+      },
+      "reason": "文字：只有选了别的词之后才出现的芯片，axe 静止扫描看不到，按芯片底色手算。亮色 zinc-500 在 zinc-100 上只有 4.39，所以直接用 zinc-600；划线保留。",
+      "checkedAt": "2026-11-25"
+    },
+    {
+      "where": "芯片里 Back to … 按钮的 × 图标（芯片底 zinc-100；暗色 zinc-400 在 zinc-800 上已有 5.66，不变）",
+      "file": "components/kokonut-vue/AiTokenAlternatives/EditChips.vue",
+      "upstream": "rounded-full text-zinc-400 transition-colors",
+      "ours": "rounded-full text-zinc-500 outline-hidden transition-colors",
+      "contrast": {
+        "light": { "background": "zinc-100", "before": 2.39, "after": 4.39 },
+        "dark": { "background": "zinc-800", "before": 5.66, "after": 5.66 }
+      },
+      "nonText": true,
+      "reason": "图形：只有图标的按钮，× 是唯一的视觉线索（名称 Back to Thursday 不显示）。",
+      "checkedAt": "2026-11-25"
+    },
+    {
+      "where": "芯片里 Back to … 按钮的聚焦环（上游没有任何聚焦指示，聚焦步骤截图里看不到）",
+      "file": "components/kokonut-vue/AiTokenAlternatives/EditChips.vue",
+      "upstream": "rounded-full text-zinc-400 transition-colors",
+      "ours": "focus-visible:ring-2 focus-visible:ring-zinc-500 dark:focus-visible:ring-zinc-400 dark:text-zinc-400",
+      "contrast": {
+        "light": { "background": "zinc-100", "before": 1, "after": 4.39 },
+        "dark": { "background": "zinc-800", "before": 1, "after": 5.66 }
+      },
+      "nonText": true,
+      "reason": "图形：按钮聚焦时（focus-chip-x 步骤，两边都是）没有任何可见的聚焦指示，加 2px 的 zinc-500（亮色）/ zinc-400（暗色）环，芯片高 24px，容得下。",
+      "checkedAt": "2026-11-25"
+    },
+    {
+      "where": "页脚 Reset 按钮的聚焦环（上游没有任何聚焦指示）",
+      "file": "components/kokonut-vue/AiTokenAlternatives/EditChips.vue",
+      "upstream": "px-2 text-[11px] text-zinc-500 transition-colors",
+      "ours": "text-[11px] text-zinc-500 outline-hidden transition-colors duration-100 focus-visible:ring-2 focus-visible:ring-zinc-500 dark:focus-visible:ring-zinc-400",
+      "contrast": {
+        "light": { "background": "white", "before": 1, "after": 4.83 },
+        "dark": { "background": "zinc-900", "before": 1, "after": 6.74 }
+      },
+      "nonText": true,
+      "reason": "图形：按钮聚焦时（focus-reset 步骤，两边都是）没有任何可见的聚焦指示，加 2px 的 zinc-500（亮色）/ zinc-400（暗色）环。",
+      "checkedAt": "2026-11-25"
+    }
+  ],
+  "ai-branches": [
+    {
+      "where": "用户消息下面的版本计数 “1/2”（11px 文字，白色 / 暗色 zinc-900 的卡片底）；同一个容器的颜色也是编辑、上一版、下一版三个图标按钮的图标色",
+      "file": "components/kokonut-vue/AiBranches/MessageView.vue",
+      "upstream": "text-zinc-400 dark:text-zinc-500",
+      "ours": "text-zinc-500 dark:text-zinc-400",
+      "contrast": {
+        "light": { "background": "white", "before": 2.63, "after": 4.83 },
+        "dark": { "background": "zinc-900", "before": 3.67, "after": 6.74 }
+      },
+      "reason": "计数文字（axe 报 color-contrast）按文字 4.5:1 算；三个图标按钮没有文字标签，图标是唯一的视觉线索，同样用这个颜色（3:1 以上）。禁用的箭头（第一个版本的 Previous、最后一个的 Next）保持上游的 opacity-40，按 WCAG 禁用的控件不要求对比度（zinc-500 的 40% 在白色上 1.70:1，暗色 zinc-400 的 40% 在 zinc-900 上 2.14:1；上游 1.41 / 1.61）。",
+      "checkedAt": "2026-11-25"
+    },
+    {
+      "where": "编辑框里的 “Sending starts a new branch”（11px，亮色在 zinc-100 的编辑框上；暗色 zinc-400 on zinc-800 已有 5.66，不改）",
+      "file": "components/kokonut-vue/AiBranches/EditBox.vue",
+      "upstream": "pl-1.5 text-[11px] text-zinc-500 dark:text-zinc-400",
+      "ours": "pl-1.5 text-[11px] text-zinc-600 dark:text-zinc-400",
+      "contrast": {
+        "light": { "background": "zinc-100", "before": 4.39, "after": 7.02 },
+        "dark": { "background": "zinc-800", "before": 5.66, "after": 5.66 }
+      },
+      "reason": "axe 在编辑框打开时没有扫到；按 zinc-100 的底色算，zinc-500 只有 4.39:1。",
+      "checkedAt": "2026-11-25"
+    },
+    {
+      "where": "编辑、上一版、下一版三个图标按钮的聚焦（白色 / 暗色 zinc-900 的卡片底）",
+      "file": "components/kokonut-vue/AiBranches/MessageView.vue",
+      "upstream": "（没有聚焦样式）",
+      "ours": "outline-hidden focus-visible:ring-2 focus-visible:ring-zinc-500 dark:focus-visible:ring-zinc-400",
+      "contrast": {
+        "light": { "background": "white", "before": 1, "after": 4.83 },
+        "dark": { "background": "zinc-900", "before": 1, "after": 6.74 }
+      },
+      "nonText": true,
+      "reason": "图形：这三个按钮聚焦时（focus-edit、focus-next 步骤，两边的截图和静止截图逐像素相同）没有任何可见变化，加 2px 的 zinc-500（亮色）/ zinc-400（暗色）环。像素取自 focus-next 步骤截图：亮色 #71717b，暗色 #9f9fa9。",
+      "checkedAt": "2026-11-25"
+    },
+    {
+      "where": "编辑框里 Cancel 的聚焦（zinc-100 / 暗色 zinc-800 的编辑框底）",
+      "file": "components/kokonut-vue/AiBranches/EditBox.vue",
+      "upstream": "（没有聚焦样式）",
+      "ours": "text-zinc-600 outline-hidden focus-visible:ring-2 focus-visible:ring-zinc-500 dark:focus-visible:ring-zinc-400",
+      "contrast": {
+        "light": { "background": "zinc-100", "before": 1, "after": 4.39 },
+        "dark": { "background": "zinc-800", "before": 1, "after": 5.66 }
+      },
+      "nonText": true,
+      "reason": "图形：Cancel 聚焦时（edit-focus-cancel 步骤，和上一步逐像素相同）没有任何可见变化，加 2px 环。像素：亮色 #71717b，暗色 #9f9fa9。",
+      "checkedAt": "2026-11-25"
+    },
+    {
+      "where": "编辑框里 Send 的聚焦（贴着 zinc-900 / 暗色白色的填充，外面是 zinc-100 / 暗色 zinc-800 的编辑框底）",
+      "file": "components/kokonut-vue/AiBranches/EditBox.vue",
+      "upstream": "（没有聚焦样式）",
+      "ours": "px-2.5 outline-hidden focus-visible:ring-2 focus-visible:ring-zinc-500 font-medium",
+      "contrast": {
+        "light": { "background": "zinc-900 fill / zinc-100 box", "before": 1, "after": 3.67 },
+        "dark": { "background": "zinc-800 box (white fill 4.83)", "before": 1, "after": 3.08 }
+      },
+      "nonText": true,
+      "reason": "图形：Send 聚焦时（edit-focus-send 步骤，和上一步逐像素相同）没有任何可见变化，加 2px 的 zinc-500 环，两种模式都用 zinc-500：它要同时贴着填充色（亮色 zinc-900 3.67、暗色白色 4.83）和编辑框底（zinc-100 4.39、zinc-800 3.08）。像素：亮色、暗色都是 #71717b。",
+      "checkedAt": "2026-11-25"
+    },
+    {
+      "where": "右侧分支树上每个点的聚焦环（亮色 zinc-50/60 的树底，暗色 white/2% 叠在 zinc-900 上）",
+      "file": "components/kokonut-vue/AiBranches/Rail.vue",
+      "upstream": "focus-visible:ring-zinc-900/30 dark:focus-visible:ring-white/30",
+      "ours": "focus-visible:ring-zinc-500 dark:focus-visible:ring-zinc-400",
+      "contrast": {
+        "light": { "background": "#fafafa", "before": 1.9, "after": 4.62 },
+        "dark": { "background": "#1d1d20", "before": 2.72, "after": 6.39 }
+      },
+      "nonText": true,
+      "reason": "图形：点上的透明按钮聚焦时，环是唯一的聚焦指示（旁边的提示文字只是更多信息）。聚焦步骤截图里读到上游环的像素：亮色 #b8b8b8（1.90:1），暗色 #616163（2.72:1）；改后亮色 #71717b，暗色 #9f9fa9。",
+      "checkedAt": "2026-11-25"
+    }
+  ],
+  "ai-agent-lanes": [
+    {
+      "where": "进度条上的刻度（0s、2s、4s……，10px）",
+      "file": "components/kokonut-vue/AiAgentLanes/Scrubber.vue",
+      "upstream": "text-zinc-400 tabular-nums dark:text-zinc-500",
+      "ours": "text-zinc-500 tabular-nums dark:text-zinc-400",
+      "contrast": {
+        "light": { "background": "white", "before": 2.63, "after": 4.83 },
+        "dark": { "background": "zinc-900", "before": 3.67, "after": 6.74 }
+      },
+      "checkedAt": "2026-11-25"
+    },
+    {
+      "where": "记录里的 “Not started yet”",
+      "file": "components/kokonut-vue/AiAgentLanes/Transcript.vue",
+      "upstream": "text-zinc-400 dark:text-zinc-500",
+      "ours": "text-[12px] text-zinc-500 dark:text-zinc-400",
+      "contrast": {
+        "light": { "background": "white", "before": 2.63, "after": 4.83 },
+        "dark": { "background": "zinc-900", "before": 3.67, "after": 6.74 }
+      },
+      "checkedAt": "2026-11-25"
+    },
+    {
+      "where": "记录里每一步的工具名（Search、Read、Thinking、Write）",
+      "file": "components/kokonut-vue/AiAgentLanes/Transcript.vue",
+      "upstream": "w-14 shrink-0 text-zinc-400 dark:text-zinc-500",
+      "ours": "w-14 shrink-0 text-zinc-500 dark:text-zinc-400",
+      "contrast": {
+        "light": { "background": "white", "before": 2.63, "after": 4.83 },
+        "dark": { "background": "zinc-900", "before": 3.67, "after": 6.74 }
+      },
+      "checkedAt": "2026-11-25"
+    },
+    {
+      "where": "记录里步骤跑完后的 “→ 结果”",
+      "file": "components/kokonut-vue/AiAgentLanes/Transcript.vue",
+      "upstream": "text-zinc-400 dark:text-zinc-500",
+      "ours": "text-zinc-500 dark:text-zinc-400\">{{ ` → ",
+      "contrast": {
+        "light": { "background": "white", "before": 2.63, "after": 4.83 },
+        "dark": { "background": "zinc-900", "before": 3.67, "after": 6.74 }
+      },
+      "checkedAt": "2026-11-25"
+    },
+    {
+      "where": "播放 / 暂停 / 重放键的聚焦环（只有图标的按钮，环是唯一的聚焦指示）",
+      "file": "components/kokonut-vue/AiAgentLanes/AiAgentLanes.vue",
+      "upstream": "focus-visible:ring-zinc-900/30（暗色被 dark:ring-white/15 盖过）",
+      "ours": "focus-visible:ring-zinc-500 dark:text-zinc-300 dark:ring-white/15 dark:focus-visible:ring-zinc-400",
+      "contrast": {
+        "light": { "background": "#ffffff", "before": 1.94, "after": 4.83 },
+        "dark": { "background": "#18181b", "before": 1.59, "after": 6.74 }
+      },
+      "nonText": true,
+      "reason": "图形：按钮只有图标，聚焦环是唯一的聚焦指示。聚焦步骤截图里读到上游环的像素：亮色 #bababb（1.94:1），暗色 #3b3b3d（1.59:1，基础的 dark:ring-white/15 盖过了聚焦色）；改后亮色 #71717b（4.83:1），暗色 #9f9fa9（6.75:1）。",
+      "checkedAt": "2026-11-25"
+    },
+    {
+      "where": "泳道标签（Lead、Flights……）的聚焦环",
+      "file": "components/kokonut-vue/AiAgentLanes/LaneLabel.vue",
+      "upstream": "focus-visible:ring-zinc-900/30 dark:focus-visible:ring-white/30",
+      "ours": "focus-visible:ring-zinc-500 dark:focus-visible:ring-zinc-400",
+      "contrast": {
+        "light": { "background": "#ffffff", "before": 1.94, "after": 4.83 },
+        "dark": { "background": "#18181b", "before": 2.7, "after": 6.74 }
+      },
+      "nonText": true,
+      "reason": "图形：标签的聚焦环是键盘焦点的唯一指示（选中的标签只有浅底色）。聚焦步骤截图里读到上游环的像素：亮色 #bababb（1.94:1），暗色 #5d5d5f（2.70:1）；改后亮色 #71717b（4.83:1），暗色 #9f9fa9（6.75:1）。",
+      "checkedAt": "2026-11-25"
+    },
+    {
+      "where": "条（每个工具调用）的聚焦环，亮色",
+      "file": "components/kokonut-vue/AiAgentLanes/StepBar.vue",
+      "upstream": "focus-visible:ring-zinc-900/40 dark:focus-visible:ring-white/40",
+      "ours": "focus-visible:ring-zinc-500 dark:focus-visible:ring-white/40",
+      "contrast": {
+        "light": { "background": "#ffffff", "before": 2.5, "after": 4.83 },
+        "dark": { "background": "#18181b", "before": 3.8, "after": 3.8 }
+      },
+      "nonText": true,
+      "reason": "图形：条是只有颜色的按钮，聚焦环是唯一的聚焦指示（环里没有文字）。亮色环 zinc-900/40 叠在白底上约 2.5:1，改成 zinc-500，聚焦步骤截图里读到 #71717b（4.83:1）；暗色 white/40 读到 #747476，3.80:1，已经够，不改。",
+      "checkedAt": "2026-11-25"
+    },
+    {
+      "where": "进度条旋钮（隐藏的滑块把焦点环画在旋钮上），亮色",
+      "file": "components/kokonut-vue/AiAgentLanes/Scrubber.vue",
+      "upstream": "peer-focus-visible:ring-zinc-900/30 ... dark:peer-focus-visible:ring-white/40",
+      "ours": "peer-focus-visible:ring-zinc-500",
+      "contrast": {
+        "light": { "background": "#ffffff", "before": 1.94, "after": 4.83 },
+        "dark": { "background": "#18181b", "before": 3.8, "after": 3.8 }
+      },
+      "nonText": true,
+      "reason": "图形：滑块本身透明，旋钮外的环是键盘焦点的唯一指示。亮色环 zinc-900/30 叠在白色的 offset 上 1.94:1，改成 zinc-500，聚焦步骤截图里读到 #71717b（4.83:1）；暗色 white/40 读到 #747476，3.80:1，已经够，不改。",
+      "checkedAt": "2026-11-25"
+    }
+  ],
+  "ai-inline-edit": [
+    {
+      "where": "标题栏右边的 “Draft”（12px，白色 / 暗色 zinc-900 的卡片底）",
+      "file": "components/kokonut-vue/AiInlineEdit/AiInlineEdit.vue",
+      "upstream": "text-[12px] text-zinc-400 dark:text-zinc-500",
+      "ours": "text-[12px] text-zinc-500 dark:text-zinc-400",
+      "contrast": {
+        "light": { "background": "white", "before": 2.63, "after": 4.83 },
+        "dark": { "background": "zinc-900", "before": 3.67, "after": 6.74 }
+      },
+      "reason": "axe 报 color-contrast（亮色）；暗色 zinc-500 在 zinc-900 上只有 3.67:1，同样不到 4.5，一并改。",
+      "checkedAt": "2026-11-25"
+    },
+    {
+      "where": "流式写入条里 “Rewriting · 指令” 的指令部分（编辑条底色：白色 / 暗色 zinc-800）",
+      "file": "components/kokonut-vue/AiInlineEdit/AiInlineEdit.vue",
+      "upstream": "text-zinc-400 dark:text-zinc-500",
+      "ours": "text-zinc-500 dark:text-zinc-400",
+      "contrast": {
+        "light": { "background": "white", "before": 2.63, "after": 4.83 },
+        "dark": { "background": "zinc-800", "before": 3.08, "after": 5.66 }
+      },
+      "reason": "只在流式写入时出现，axe 的静止扫描看不到，按颜色手算。",
+      "checkedAt": "2026-11-25"
+    },
+    {
+      "where": "编辑条输入框的占位文字 “Ask AI to edit…”（白色 / 暗色 zinc-800）",
+      "file": "components/kokonut-vue/AiInlineEdit/PromptBar.vue",
+      "upstream": "placeholder:text-zinc-400 dark:placeholder:text-zinc-500",
+      "ours": "placeholder:text-zinc-500",
+      "contrast": {
+        "light": { "background": "white", "before": 2.63, "after": 4.83 },
+        "dark": { "background": "zinc-800", "before": 3.08, "after": 5.66 }
+      },
+      "reason": "占位文字是输入框唯一的提示（没有别的可见标签），按文字 4.5:1 算。",
+      "checkedAt": "2026-11-25"
+    },
+    {
+      "where": "流式写入和审阅时被划掉的原文（15px，白色 / 暗色 zinc-900 的卡片底）",
+      "file": "components/kokonut-vue/AiInlineEdit/DiffRun.ts",
+      "upstream": "text-zinc-400 decoration-red-500/60 dark:text-zinc-500 dark:decoration-red-400/60",
+      "ours": "text-zinc-500 decoration-red-500/60 dark:text-zinc-400 dark:decoration-red-400/60",
+      "contrast": {
+        "light": { "background": "white", "before": 2.63, "after": 4.83 },
+        "dark": { "background": "zinc-900", "before": 3.67, "after": 6.74 }
+      },
+      "reason": "只在写入和审阅时出现，axe 的静止扫描看不到，按颜色手算。划线颜色（red decoration）是装饰，不改。",
+      "checkedAt": "2026-11-25"
+    },
+    {
+      "where": "审阅条里 Discard、Try again、上一版、下一版四个按钮的聚焦环（编辑条底色：白色 / 暗色 zinc-800）",
+      "file": "components/kokonut-vue/AiInlineEdit/ReviewBar.vue",
+      "upstream": "focus-visible:ring-zinc-900/15 dark:focus-visible:ring-white/20",
+      "ours": "focus-visible:ring-zinc-500",
+      "contrast": {
+        "light": { "background": "white", "before": 1.37, "after": 4.83 },
+        "dark": { "background": "zinc-800", "before": 1.92, "after": 5.66 }
+      },
+      "nonText": true,
+      "reason": "图形：聚焦环是这些按钮唯一的键盘聚焦指示（悬停的底色不算）。聚焦步骤截图里读到亮色 #71717b（4.83:1），暗色 #9f9fa9（5.66:1）。",
+      "checkedAt": "2026-11-25"
+    },
+    {
+      "where": "Accept 按钮的聚焦环（白色 offset 上；暗色已经 3.64:1，不改）",
+      "file": "components/kokonut-vue/AiInlineEdit/ReviewBar.vue",
+      "upstream": "focus-visible:ring-zinc-900/30 dark:focus-visible:ring-white/40",
+      "ours": "focus-visible:ring-zinc-500 focus-visible:ring-offset-1",
+      "contrast": {
+        "light": { "background": "white", "before": 1.95, "after": 4.83 },
+        "dark": { "background": "zinc-800", "before": 3.64, "after": 3.64 }
+      },
+      "nonText": true,
+      "reason": "图形：环是 Accept 唯一的键盘聚焦指示。亮色 zinc-900/30 叠在白色 offset 上只有 1.95:1，改成 zinc-500，聚焦步骤截图里读到 #71717b；暗色 white/40 读到 #7d7d7f，3.64:1，已经够。",
+      "checkedAt": "2026-11-25"
+    },
+    {
+      "where": "编辑条里 Rewrite 圆形按钮的聚焦（上游没有任何聚焦指示：全局 button { outline: none }，按钮上也没有 ring）",
+      "file": "components/kokonut-vue/AiInlineEdit/PromptBar.vue",
+      "upstream": "（没有聚焦样式）",
+      "ours": "outline-hidden focus-visible:ring-2 focus-visible:ring-zinc-500 focus-visible:ring-offset-1 dark:focus-visible:ring-zinc-400 dark:focus-visible:ring-offset-zinc-800",
+      "contrast": {
+        "light": { "background": "white", "before": 1, "after": 4.83 },
+        "dark": { "background": "zinc-800", "before": 1, "after": 5.66 }
+      },
+      "nonText": true,
+      "reason": "图形：聚焦步骤的截图逐像素和上一步比，上游 0 个不同，没有环。补 2px 环加 1px 间隔，截图里读到亮色 #71717b，暗色 #9f9fa9。",
+      "checkedAt": "2026-11-25"
+    },
+    {
+      "where": "编辑条里 Shorter、Clearer、Friendlier、Fix grammar 四个快捷动作的聚焦（上游只有底色变浅）",
+      "file": "components/kokonut-vue/AiInlineEdit/PromptBar.vue",
+      "upstream": "focus-visible:bg-zinc-100 dark:focus-visible:bg-white/[0.07]（没有环）",
+      "ours": "focus-visible:ring-2 focus-visible:ring-zinc-500 active:bg-zinc-200",
+      "contrast": {
+        "light": { "background": "white", "before": 1.1, "after": 4.83 },
+        "dark": { "background": "zinc-800", "before": 1.24, "after": 5.66 }
+      },
+      "nonText": true,
+      "reason": "图形：底色变化 zinc-100 / white/7 只有 1.10 / 1.24:1，是聚焦的唯一线索，补 2px 内描边。聚焦步骤截图里读到亮色 #71717b，暗色 #9f9fa9。暗色的 ring-white/10 底色环盖过聚焦色，所以另写 dark:focus-visible。",
+      "checkedAt": "2026-11-25"
+    },
+    {
+      "where": "流式写入条里 Skip / Stop 按钮的聚焦（上游没有任何聚焦指示）",
+      "file": "components/kokonut-vue/AiInlineEdit/AiInlineEdit.vue",
+      "upstream": "（没有聚焦样式）",
+      "ours": "outline-hidden focus-visible:ring-2 focus-visible:ring-zinc-500 dark:focus-visible:ring-zinc-400",
+      "contrast": {
+        "light": { "background": "white", "before": 1, "after": 4.83 },
+        "dark": { "background": "zinc-800", "before": 1, "after": 5.66 }
+      },
+      "nonText": true,
+      "reason": "图形：流式写入时焦点自动落在 Skip 上，没有环就看不出焦点（聚焦步骤截图逐像素比，上游 0 个不同）。补 2px 环，截图里读到亮色 #71717b，暗色 #9f9fa9。",
+      "checkedAt": "2026-11-25"
+    }
+  ],
+  "ai-redact": [
+    {
+      "where": "空对话区的说明文字（卡片底色：白色 / 暗色 zinc-900）",
+      "file": "components/kokonut-vue/AiRedact/AiRedact.vue",
+      "upstream": "text-[12px] text-zinc-400 leading-relaxed dark:text-zinc-500",
+      "ours": "text-[12px] text-zinc-500 leading-relaxed dark:text-zinc-400",
+      "contrast": {
+        "light": { "background": "white", "before": 2.63, "after": 4.83 },
+        "dark": { "background": "zinc-900", "before": 3.67, "after": 6.74 }
+      },
+      "reason": "axe 报 color-contrast（亮色）；暗色 zinc-500 在 zinc-900 上只有 3.67:1，一并改。",
+      "checkedAt": "2026-11-25"
+    },
+    {
+      "where": "输入区下面的页脚提示（“5 items will be masked…” / “Sent exactly as written”，卡片底色：白色 / 暗色 zinc-900）",
+      "file": "components/kokonut-vue/AiRedact/AiRedact.vue",
+      "upstream": "flex h-7 items-center px-2 text-[11px] text-zinc-400 dark:text-zinc-500",
+      "ours": "flex h-7 items-center px-2 text-[11px] text-zinc-500 dark:text-zinc-400",
+      "contrast": {
+        "light": { "background": "white", "before": 2.63, "after": 4.83 },
+        "dark": { "background": "zinc-900", "before": 3.67, "after": 6.74 }
+      },
+      "reason": "axe 报 color-contrast（亮色）；暗色同样不到 4.5，一并改。",
+      "checkedAt": "2026-11-25"
+    },
+    {
+      "where": "没有可遮盖内容时的 “Nothing to mask”（输入区底色：zinc-50 / 暗色 zinc-800/60 叠在 zinc-900 上）",
+      "file": "components/kokonut-vue/AiRedact/AiRedact.vue",
+      "upstream": "px-1 text-[11px] text-zinc-400 dark:text-zinc-500",
+      "ours": "px-1 text-[11px] text-zinc-500 dark:text-zinc-400",
+      "contrast": {
+        "light": { "background": "zinc-50", "before": 2.52, "after": 4.62 },
+        "dark": { "background": "zinc-800/60 over zinc-900", "before": 3.33, "after": 6.11 }
+      },
+      "reason": "输入区的半透明底上 axe 常常漏报，按层手算：亮色 2.52:1、暗色 3.33:1 都不到 4.5。",
+      "checkedAt": "2026-11-25"
+    },
+    {
+      "where": "输入框的占位文字 “Paste a customer message…”（输入区底色：zinc-50 / 暗色 zinc-800/60 叠在 zinc-900 上）",
+      "file": "components/kokonut-vue/AiRedact/AiRedact.vue",
+      "upstream": "placeholder:text-zinc-400 dark:text-zinc-100 dark:caret-orange-400 dark:placeholder:text-zinc-500",
+      "ours": "placeholder:text-zinc-500 dark:text-zinc-100 dark:caret-orange-400 dark:placeholder:text-zinc-400",
+      "contrast": {
+        "light": { "background": "zinc-50", "before": 2.52, "after": 4.62 },
+        "dark": { "background": "zinc-800/60 over zinc-900", "before": 3.33, "after": 6.11 }
+      },
+      "reason": "占位文字也是要读的提示，按文字 4.5:1 算。",
+      "checkedAt": "2026-11-25"
+    },
+    {
+      "where": "Send 按钮的聚焦（上游没有任何聚焦指示）",
+      "file": "components/kokonut-vue/AiRedact/AiRedact.vue",
+      "upstream": "（没有聚焦样式）",
+      "ours": "focus-visible:ring-2 focus-visible:ring-zinc-500 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-50",
+      "contrast": {
+        "light": { "background": "zinc-50", "before": 1, "after": 4.62 },
+        "dark": { "background": "zinc-900", "before": 1, "after": 6.74 }
+      },
+      "nonText": true,
+      "reason": "图形：全局的 button { outline: none } 去掉了焦点框，Send 又是图标按钮，环是键盘聚焦的唯一线索（聚焦步骤截图逐像素比，上游多出 0 个环像素）。补 2px 环加 2px 间隔（暗色按钮是白色填充，环贴着填充只有 2.6:1，所以要间隔），截图里读到环亮色 #71717b，暗色 #9f9fa9，间隔亮色 #fafafa，暗色 #18181b。",
+      "checkedAt": "2026-11-25"
+    },
+    {
+      "where": "占位符芯片里照原样发送的（划掉的）一种：文字颜色（输入区底色 zinc-50 / 暗色 zinc-800/60 叠在 zinc-900 上；按下时再叠 zinc-900/5）",
+      "file": "components/kokonut-vue/AiRedact/TokenChip.vue",
+      "upstream": "text-zinc-400 ring-black/[0.06] hover:text-zinc-600 active:bg-zinc-900/[0.05] dark:text-zinc-500",
+      "ours": "text-zinc-500 ring-black/[0.06] hover:text-zinc-600 active:bg-zinc-900/[0.05] active:text-zinc-600 dark:text-zinc-400",
+      "contrast": {
+        "light": { "background": "zinc-50", "before": 2.52, "after": 4.62 },
+        "dark": { "background": "zinc-800/60 over zinc-900", "before": 3.33, "after": 6.11 }
+      },
+      "reason": "芯片没有填充，文字直接在输入区底色上，axe 只在这种状态出现时才看得到。亮色按下时 zinc-500 在 zinc-900/5 上只有 4.19:1，所以按下时用 zinc-600（6.70:1）；暗色按下时 5.13:1 已够。",
+      "checkedAt": "2026-11-25"
+    },
+    {
+      "where": "占位符芯片的聚焦（上游没有任何聚焦指示；芯片自带 1px 的 ring）",
+      "file": "components/kokonut-vue/AiRedact/TokenChip.vue",
+      "upstream": "（没有聚焦样式）",
+      "ours": "focus-visible:ring-2 focus-visible:ring-zinc-500 dark:focus-visible:ring-zinc-400",
+      "contrast": {
+        "light": { "background": "zinc-50", "before": 1, "after": 4.62 },
+        "dark": { "background": "zinc-800/60 over zinc-900", "before": 1, "after": 6.11 }
+      },
+      "nonText": true,
+      "reason": "图形：全局的 button { outline: none } 去掉了焦点框，悬停 / 聚焦时只有文字里的高亮变化，环是键盘聚焦的唯一线索（聚焦步骤截图逐像素比，上游多出 0 个环像素）。芯片有 dark:ring-white/10 的基础颜色，所以另写 dark:focus-visible。截图里读到亮色 #71717b，暗色 #9f9fa9。",
+      "checkedAt": "2026-11-25"
+    },
+    {
+      "where": "页头 “You see / Model sees” 里没选中的一项的文字（轨道底色 zinc-100 / 暗色 zinc-800）",
+      "file": "components/kokonut-vue/AiRedact/ViewSwitch.vue",
+      "upstream": "text-zinc-500 hover:text-zinc-800 dark:text-zinc-400",
+      "ours": "text-zinc-600 hover:text-zinc-800 dark:text-zinc-400",
+      "contrast": {
+        "light": { "background": "zinc-100", "before": 4.39, "after": 7.02 },
+        "dark": { "background": "zinc-800", "before": 5.66, "after": 5.66 }
+      },
+      "reason": "axe 报 color-contrast（亮色）；zinc-500 在 zinc-100 上 4.39:1，改一级到 zinc-600。暗色本来就够，不改。",
+      "checkedAt": "2026-11-25"
+    },
+    {
+      "where": "页头 “You see / Model sees” 两个按钮的聚焦（上游没有任何聚焦指示）",
+      "file": "components/kokonut-vue/AiRedact/ViewSwitch.vue",
+      "upstream": "（没有聚焦样式）",
+      "ours": "focus-visible:ring-2 focus-visible:ring-zinc-500 dark:focus-visible:ring-zinc-400",
+      "contrast": {
+        "light": { "background": "zinc-100", "before": 1, "after": 4.39 },
+        "dark": { "background": "zinc-800", "before": 1, "after": 5.66 }
+      },
+      "nonText": true,
+      "reason": "图形：全局的 button { outline: none } 去掉了焦点框，环是键盘聚焦的唯一线索（聚焦步骤截图逐像素比，上游多出 0 个环像素）。截图里读到亮色 #71717b，暗色 #9f9fa9。",
+      "checkedAt": "2026-11-25"
+    }
+  ],
+  "ai-message-queue": [
+    {
+      "where": "状态行右边的步骤计数 “2/4 · 1s”（12px，白色 / 暗色 zinc-900 的卡片底）",
+      "file": "components/kokonut-vue/AiMessageQueue/AgentBlock.vue",
+      "upstream": "text-zinc-400 tabular-nums dark:text-zinc-500",
+      "ours": "text-zinc-500 tabular-nums dark:text-zinc-400",
+      "contrast": {
+        "light": { "background": "white", "before": 2.63, "after": 4.83 },
+        "dark": { "background": "zinc-900", "before": 3.67, "after": 6.74 }
+      },
+      "reason": "axe 报 color-contrast（亮色）；暗色 zinc-500 在 zinc-900 上只有 3.67:1，同样不到 4.5，一并改。",
+      "checkedAt": "2026-11-25"
+    },
+    {
+      "where": "队列每一行的序号（11px，白色 / 暗色 zinc-900 的行底）",
+      "file": "components/kokonut-vue/AiMessageQueue/QueueRow.vue",
+      "upstream": "text-[11px] text-zinc-400 tabular-nums dark:text-zinc-500",
+      "ours": "text-[11px] text-zinc-500 tabular-nums dark:text-zinc-400",
+      "contrast": {
+        "light": { "background": "white", "before": 2.63, "after": 4.83 },
+        "dark": { "background": "zinc-900", "before": 3.67, "after": 6.74 }
+      },
+      "reason": "axe 的静止扫描没报（行里的序号是 aria 可读的文字，但扫描时队列行的文字没被选中），按颜色手算：亮色 2.63:1、暗色 3.67:1 都不到 4.5。",
+      "checkedAt": "2026-11-25"
+    },
+    {
+      "where": "标题栏右边空闲时的 “Idle”（12px，白色 / 暗色 zinc-900 的卡片底）",
+      "file": "components/kokonut-vue/AiMessageQueue/AiMessageQueue.vue",
+      "upstream": ": \"text-zinc-400 dark:text-zinc-500\"",
+      "ours": ": 'text-zinc-500 dark:text-zinc-400',",
+      "contrast": {
+        "light": { "background": "white", "before": 2.63, "after": 4.83 },
+        "dark": { "background": "zinc-900", "before": 3.67, "after": 6.74 }
+      },
+      "reason": "运行时是 blue-600 / blue-400（5.26 / 6.72:1），只有空闲时的 zinc 色不到 4.5。",
+      "checkedAt": "2026-11-25"
+    },
+    {
+      "where": "卡片底部的提示 “The agent picks up queued messages…” 和 “to queue · ⌘ to send now”（11px，白色 / 暗色 zinc-900）",
+      "file": "components/kokonut-vue/AiMessageQueue/AiMessageQueue.vue",
+      "upstream": "px-2 text-[11px] text-zinc-400 dark:text-zinc-500",
+      "ours": "px-2 text-[11px] text-zinc-500 dark:text-zinc-400",
+      "contrast": {
+        "light": { "background": "white", "before": 2.63, "after": 4.83 },
+        "dark": { "background": "zinc-900", "before": 3.67, "after": 6.74 }
+      },
+      "reason": "axe 报 color-contrast（亮色）；暗色同样不到 4.5，一并改。",
+      "checkedAt": "2026-11-25"
+    },
+    {
+      "where": "输入框的占位文字 “Ask the agent to do something…” / “Queue a follow-up…”（13px，亮色在 zinc-50 的输入区上；暗色 zinc-800/60 叠在 zinc-900 上）",
+      "file": "components/kokonut-vue/AiMessageQueue/AiMessageQueue.vue",
+      "upstream": "placeholder:text-zinc-400 dark:text-zinc-100 dark:caret-blue-400 dark:placeholder:text-zinc-500",
+      "ours": "placeholder:text-zinc-500 dark:text-zinc-100 dark:caret-blue-400 dark:placeholder:text-zinc-400",
+      "contrast": {
+        "light": { "background": "zinc-50", "before": 2.52, "after": 4.62 },
+        "dark": { "background": "zinc-800/60", "before": 3.33, "after": 6.11 }
+      },
+      "reason": "占位文字没有输入时就是唯一的提示，axe 不检查占位文字，按颜色手算：亮色 2.52:1、暗色 3.33:1 都不到 4.5。",
+      "checkedAt": "2026-11-25"
+    },
+    {
+      "where": "队列行里的四个图标按钮：拖动手柄、编辑、Send now、移除（亮色；暗色 zinc-500 在 zinc-900 上已有 3.67:1，不改）",
+      "file": "components/kokonut-vue/AiMessageQueue/QueueRow.vue",
+      "upstream": "rounded-full text-zinc-400 outline-hidden",
+      "ours": "rounded-full text-zinc-500 outline-hidden",
+      "contrast": {
+        "light": { "background": "white", "before": 2.63, "after": 4.83 },
+        "dark": { "background": "zinc-900", "before": 3.67, "after": 3.67 }
+      },
+      "nonText": true,
+      "reason": "图形：这四个按钮没有文字标签，图标是唯一的视觉线索；亮色 zinc-400 在白色行底上只有 2.63:1。",
+      "checkedAt": "2026-11-25"
+    },
+    {
+      "where": "队列行四个图标按钮的聚焦（上游只有 6% 的底色变化）",
+      "file": "components/kokonut-vue/AiMessageQueue/QueueRow.vue",
+      "upstream": "focus-visible:bg-zinc-900/[0.06]（没有环）；暗色 dark:focus-visible:bg-white/10",
+      "ours": "focus-visible:ring-2 focus-visible:ring-zinc-500",
+      "contrast": {
+        "light": { "background": "white", "before": 1.13, "after": 4.83 },
+        "dark": { "background": "zinc-900", "before": 1.33, "after": 6.74 }
+      },
+      "nonText": true,
+      "reason": "图形：底色变化只有 1.13 / 1.33:1，是键盘聚焦的唯一线索，补 2px 环（暗色另写 dark:focus-visible:ring-zinc-400，因为行本身有 dark:ring-white/6）。聚焦步骤截图里读到亮色 #71717b，暗色 #9f9fa9。",
+      "checkedAt": "2026-11-25"
+    },
+    {
+      "where": "“Clear” 和 “Resume” 的聚焦（上游没有任何聚焦指示，只有悬停底色）",
+      "file": "components/kokonut-vue/AiMessageQueue/QueueList.vue",
+      "upstream": "（没有聚焦样式）",
+      "ours": "focus-visible:ring-2 focus-visible:ring-zinc-500",
+      "contrast": {
+        "light": { "background": "zinc-50", "before": 1, "after": 4.62 },
+        "dark": { "background": "zinc-800/60", "before": 1, "after": 6.11 }
+      },
+      "nonText": true,
+      "reason": "图形：全局的 button { outline: none } 去掉了焦点框，环是键盘聚焦的唯一线索（聚焦步骤截图逐像素看，上游没有环）。截图里读到亮色 #71717b，暗色 #9f9fa9。",
+      "checkedAt": "2026-11-25"
+    },
+    {
+      "where": "输入区的 Stop 按钮的聚焦（上游没有任何聚焦指示；环贴着 zinc-200 / zinc-700 的按钮底色）",
+      "file": "components/kokonut-vue/AiMessageQueue/ComposerAction.vue",
+      "upstream": "（没有聚焦样式）",
+      "ours": "focus-visible:ring-2 focus-visible:ring-zinc-500 dark:focus-visible:ring-zinc-400",
+      "contrast": {
+        "light": { "background": "zinc-200", "before": 1, "after": 3.81 },
+        "dark": { "background": "zinc-700", "before": 1, "after": 3.98 }
+      },
+      "nonText": true,
+      "reason": "图形：没有环就看不出焦点。这里按环和按钮填充色的对比算（比和卡片底色的对比低）。截图里读到亮色 #71717b，暗色 #9f9fa9。",
+      "checkedAt": "2026-11-25"
+    },
+    {
+      "where": "输入区的 Send / Queue 按钮的聚焦（上游没有任何聚焦指示；环贴着 zinc-900 / 白色的按钮底色）",
+      "file": "components/kokonut-vue/AiMessageQueue/ComposerAction.vue",
+      "upstream": "（没有聚焦样式）",
+      "ours": "outline-hidden focus-visible:ring-2 focus-visible:ring-zinc-500 font-medium",
+      "contrast": {
+        "light": { "background": "zinc-900", "before": 1, "after": 3.67 },
+        "dark": { "background": "zinc-800/60", "before": 1, "after": 3.33 }
+      },
+      "nonText": true,
+      "reason": "图形：没有环就看不出焦点。两种模式都用 zinc-500：亮色环贴 zinc-900 的填充 3.67:1；暗色按钮是白色填充，环贴着白色 4.83:1、贴着暗色的输入区 3.33:1（取小的）。截图里读到两种模式都是 #71717b。",
+      "checkedAt": "2026-11-25"
+    }
+  ],
+  "ai-memory": [
+    {
+      "where": "右栏的分组名（About you、Food、Work）和记忆条数",
+      "file": "components/kokonut-vue/AiMemory/AiMemory.vue",
+      "upstream": "text-zinc-400 dark:text-zinc-500",
+      "ours": "text-[11px] text-zinc-500 dark:text-zinc-400",
+      "contrast": {
+        "light": { "background": "zinc-50/60", "before": 2.56, "after": 4.71 },
+        "dark": { "background": "zinc-950/30", "before": 3.83, "after": 7.03 }
+      },
+      "checkedAt": "2026-11-25"
+    },
+    {
+      "where": "输入框的占位文字 “Tell it something about you…”",
+      "file": "components/kokonut-vue/AiMemory/AiMemory.vue",
+      "upstream": "placeholder:text-zinc-400 dark:placeholder:text-zinc-500",
+      "ours": "placeholder:text-zinc-500 dark:text-zinc-100 dark:caret-emerald-400 dark:placeholder:text-zinc-400",
+      "contrast": {
+        "light": { "background": "zinc-50", "before": 2.52, "after": 4.62 },
+        "dark": { "background": "zinc-800/60", "before": 3.33, "after": 6.11 }
+      },
+      "checkedAt": "2026-11-25"
+    },
+    {
+      "where": "每条记忆后面的日期（Aug 3、Today、Replaced）；新记忆有绿色底、高亮时有灰色底，500 在这些底色上不够，亮色用 600",
+      "file": "components/kokonut-vue/AiMemory/MemoryRow.vue",
+      "upstream": "text-zinc-400 dark:text-zinc-500",
+      "ours": "text-[11px] text-zinc-600 dark:text-zinc-400",
+      "contrast": {
+        "light": { "background": "emerald-500/10", "before": 2.56, "after": 6.86 },
+        "dark": { "background": "emerald-400/12", "before": 3.13, "after": 5.74 }
+      },
+      "reason": "亮色按最坏的底色（新记忆的 emerald-500/10 叠在右栏底色上）算，500 只有 4.29:1；高亮底 zinc-900/6 上 600 是 6.68:1。暗色同样按新记忆底色算，400 在高亮底 white/8 上 5.72:1。",
+      "checkedAt": "2026-11-25"
+    },
+    {
+      "where": "被替换（划掉）的旧记忆文字",
+      "file": "components/kokonut-vue/AiMemory/MemoryRow.vue",
+      "upstream": "bg-[length:100%_1px] text-zinc-400 dark:text-zinc-500",
+      "ours": "bg-[length:100%_1px] text-zinc-500 dark:text-zinc-400",
+      "contrast": {
+        "light": { "background": "zinc-50/60", "before": 2.56, "after": 4.71 },
+        "dark": { "background": "zinc-950/30", "before": 3.83, "after": 7.03 }
+      },
+      "checkedAt": "2026-11-25"
+    },
+    {
+      "where": "聊天里 “Saved to memory · 内容” 中的内容",
+      "file": "components/kokonut-vue/AiMemory/AiMemory.vue",
+      "upstream": "text-zinc-400 dark:text-zinc-500",
+      "ours": "<span class=\"text-zinc-500 dark:text-zinc-400\">",
+      "contrast": {
+        "light": { "background": "white", "before": 2.56, "after": 4.83 },
+        "dark": { "background": "zinc-900", "before": 3.67, "after": 6.74 }
+      },
+      "checkedAt": "2026-11-25"
+    },
+    {
+      "where": "记忆行的 Edit、Forget 图标（亮色）",
+      "file": "components/kokonut-vue/AiMemory/MemoryRow.vue",
+      "upstream": "text-zinc-400",
+      "ours": "rounded-full text-zinc-500 outline-hidden",
+      "contrast": {
+        "light": { "background": "zinc-50/60", "before": 2.56, "after": 4.71 },
+        "dark": { "background": "zinc-950/30", "before": 3.83, "after": 3.83 }
+      },
+      "nonText": true,
+      "reason": "图形：这两个按钮没有文字标签，图标是唯一的视觉线索；亮色 zinc-400 在右栏底色上只有 2.56:1。暗色 zinc-500 已有 3.83:1（新记忆底色上 3.13:1，高亮底色上 3.11:1，都不低于 3:1），不改。",
+      "checkedAt": "2026-11-25"
+    },
+    {
+      "where": "Edit、Forget 图标按钮的聚焦（上游只有 6% 的底色变化）",
+      "file": "components/kokonut-vue/AiMemory/MemoryRow.vue",
+      "upstream": "focus-visible:bg-zinc-900/[0.06]（没有环）",
+      "ours": "focus-visible:ring-2 focus-visible:ring-zinc-500 focus-visible:text-zinc-800 active:bg-zinc-900/[0.1] dark:focus-visible:ring-zinc-400",
+      "contrast": {
+        "light": { "background": "zinc-50/60", "before": 1.13, "after": 4.71 },
+        "dark": { "background": "zinc-950/30", "before": 1.3, "after": 7.03 }
+      },
+      "nonText": true,
+      "reason": "图形：底色变化只有 1.13:1，是键盘聚焦的唯一线索（全局 button { outline: none } 去掉了焦点框），补 2px 环。聚焦步骤截图里读到亮色 #71717b，暗色 #9f9fa9。",
+      "checkedAt": "2026-11-25"
+    },
+    {
+      "where": "建议芯片的聚焦（上游没有任何聚焦指示）",
+      "file": "components/kokonut-vue/AiMemory/AiMemory.vue",
+      "upstream": "（没有聚焦样式）",
+      "ours": "outline-hidden focus-visible:ring-2 focus-visible:ring-zinc-500 dark:focus-visible:ring-zinc-400",
+      "contrast": {
+        "light": { "background": "white", "before": 1, "after": 4.83 },
+        "dark": { "background": "zinc-900", "before": 1, "after": 6.74 }
+      },
+      "nonText": true,
+      "reason": "图形：没有环就看不出焦点（暗色另写 dark:focus-visible，因为芯片自带 dark:ring-white/10 会盖掉聚焦色）。截图里读到亮色 #71717b，暗色 #9f9fa9。",
+      "checkedAt": "2026-11-25"
+    },
+    {
+      "where": "Use memory 开关的聚焦（上游是 20% 透明的 zinc-900 / 白色环）",
+      "file": "components/kokonut-vue/AiMemory/MemorySwitch.vue",
+      "upstream": "focus-visible:ring-zinc-900/20 dark:focus-visible:ring-white/20",
+      "ours": "focus-visible:ring-zinc-500 dark:text-zinc-400 dark:focus-visible:ring-zinc-400",
+      "contrast": {
+        "light": { "background": "zinc-50/60", "before": 1.53, "after": 4.71 },
+        "dark": { "background": "zinc-950/30", "before": 1.86, "after": 7.03 }
+      },
+      "nonText": true,
+      "reason": "图形：已有的聚焦环，是键盘聚焦的唯一线索；上游亮色 1.53:1（zinc-900/20 在白色上），暗色白色 20% 是 1.86:1。截图里读到亮色 #71717b，暗色 #9f9fa9。",
+      "checkedAt": "2026-11-25"
+    },
+    {
+      "where": "聊天里 “Saved to memory” 一行的聚焦（上游没有任何聚焦指示，悬停只变文字色）",
+      "file": "components/kokonut-vue/AiMemory/AiMemory.vue",
+      "upstream": "（没有聚焦样式）",
+      "ours": "text-zinc-500 outline-hidden focus-visible:ring-2 focus-visible:ring-zinc-500 dark:focus-visible:ring-zinc-400",
+      "contrast": {
+        "light": { "background": "white", "before": 1, "after": 4.83 },
+        "dark": { "background": "zinc-900", "before": 1, "after": 6.74 }
+      },
+      "nonText": true,
+      "reason": "图形：没有环就看不出焦点。截图里读到亮色 #71717b，暗色 #9f9fa9。",
+      "checkedAt": "2026-11-25"
+    },
+    {
+      "where": "Send 按钮的聚焦（上游没有任何聚焦指示；环贴着 zinc-900 / 白色的按钮底色）",
+      "file": "components/kokonut-vue/AiMemory/AiMemory.vue",
+      "upstream": "（没有聚焦样式）",
+      "ours": "outline-hidden focus-visible:ring-2 focus-visible:ring-zinc-500 transition-",
+      "contrast": {
+        "light": { "background": "zinc-900", "before": 1, "after": 3.67 },
+        "dark": { "background": "zinc-800/60", "before": 1, "after": 3.33 }
+      },
+      "nonText": true,
+      "reason": "图形：没有环就看不出焦点。两种模式都用 zinc-500：亮色环贴 zinc-900 的填充 3.67:1（贴输入条 zinc-50 是 4.62:1）；暗色按钮是白色填充，环贴着白色 4.83:1、贴着暗色的输入条 3.33:1（取小的）。截图里读到两种模式都是 #71717b。",
+      "checkedAt": "2026-11-25"
+    },
+    {
+      "where": "Undo 按钮的聚焦（上游没有任何聚焦指示；环画在 zinc-900 / zinc-100 的提示条上）",
+      "file": "components/kokonut-vue/AiMemory/AiMemory.vue",
+      "upstream": "（没有聚焦样式）",
+      "ours": "outline-hidden focus-visible:ring-2 focus-visible:ring-zinc-300 dark:focus-visible:ring-zinc-600",
+      "contrast": {
+        "light": { "background": "zinc-900", "before": 1, "after": 11.99 },
+        "dark": { "background": "zinc-100", "before": 1, "after": 7.02 }
+      },
+      "nonText": true,
+      "reason": "图形：没有环就看不出焦点（按钮透明，悬停才有 15% 的底色）。亮色环 zinc-300 画在深色提示条上，暗色环 zinc-600 画在浅色提示条上。截图里读到亮色 #d4d4d8，暗色 #52525c。",
+      "checkedAt": "2026-11-25"
+    }
+  ],
+  "ai-autocomplete": [
+    {
+      "where": "建议的灰色文字（镜像层 aria-hidden，朗读区另外念一遍，但它是看得见的真实文字；卡片底色：白色 / 暗色 zinc-950）",
+      "file": "components/kokonut-vue/AiAutocomplete/Mirror.ts",
+      "upstream": "text-zinc-400 dark:text-zinc-500",
+      "ours": "text-zinc-500 dark:text-zinc-400",
+      "contrast": {
+        "light": { "background": "white", "before": 2.63, "after": 4.83 },
+        "dark": { "background": "zinc-950", "before": 4.12, "after": 7.56 }
+      },
+      "reason": "axe 因 aria-hidden 不扫这一层，按算法手算：亮色 2.63:1，暗色 zinc-500 在 zinc-950 上 4.12:1，都不到 4.5。",
+      "checkedAt": "2026-11-25"
+    },
+    {
+      "where": "建议末尾的 Tab 提示（10px，卡片底色：白色 / 暗色 zinc-950）",
+      "file": "components/kokonut-vue/AiAutocomplete/Mirror.ts",
+      "upstream": "text-[10px] text-zinc-400 dark:border-zinc-800 dark:text-zinc-500",
+      "ours": "text-[10px] text-zinc-500 dark:border-zinc-800 dark:text-zinc-400",
+      "contrast": {
+        "light": { "background": "white", "before": 2.63, "after": 4.83 },
+        "dark": { "background": "zinc-950", "before": 4.12, "after": 7.56 }
+      },
+      "reason": "同上，aria-hidden 层里的小字，手算。",
+      "checkedAt": "2026-11-25"
+    },
+    {
+      "where": "文本框的占位文字（卡片底色：白色 / 暗色 zinc-950）",
+      "file": "components/kokonut-vue/AiAutocomplete/AiAutocomplete.vue",
+      "upstream": "placeholder:text-zinc-400 dark:text-zinc-100 dark:caret-zinc-100 dark:placeholder:text-zinc-500",
+      "ours": "placeholder:text-zinc-500 dark:text-zinc-100 dark:caret-zinc-100 dark:placeholder:text-zinc-400",
+      "contrast": {
+        "light": { "background": "white", "before": 2.63, "after": 4.83 },
+        "dark": { "background": "zinc-950", "before": 4.12, "after": 7.56 }
+      },
+      "reason": "占位文字只在文本框清空后出现（演示默认带着文字），静止扫描看不到，按颜色手算。",
+      "checkedAt": "2026-11-25"
+    },
+    {
+      "where": "演示里 To / Subject 两个标签（卡片底色：白色 / 暗色 zinc-950）",
+      "file": "components/kokonut-vue/AiAutocomplete/AiAutocompleteDemo.vue",
+      "upstream": "w-14 text-zinc-400 dark:text-zinc-500",
+      "ours": "w-14 text-zinc-500 dark:text-zinc-400",
+      "contrast": {
+        "light": { "background": "white", "before": 2.63, "after": 4.83 },
+        "dark": { "background": "zinc-950", "before": 4.12, "after": 7.56 }
+      },
+      "reason": "axe 报 color-contrast（亮色）；暗色 4.12:1 同样不到 4.5，一并改。",
+      "checkedAt": "2026-11-25"
     }
   ]
 }

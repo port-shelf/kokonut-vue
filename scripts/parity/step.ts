@@ -70,6 +70,11 @@ export interface StepOptions {
     maxMs?: number
     /** 每次推进多少假毫秒，默认 50。 */
     sliceMs?: number
+    /**
+     * 静止截图在挂载后推进多少假毫秒，默认 3000（run.ts 的 STATIC_SYNC_MS）。从挂载算起，不是从 ready 那一刻（静止截图不调用 ready）。只在默认时刻正好落在循环的切换瞬间时改
+     * （例：ai-text-loading 每 1500ms 换词，3000ms 时 Vue 已在微任务里换了词，React 的渲染不走假时钟还没换），取两次切换之间已静止的时刻。
+     */
+    staticMs?: number
   }
   /**
    * 页面加载完后把演示容器隐藏一下再显示，两边都从一次全新的绘制开始（静止截图和交互步骤都生效）。
@@ -139,6 +144,11 @@ export interface Step {
   check?: 'strict' | 'info'
   /** 覆盖默认的 1% 阈值（0 到 1）。用了就要在步骤旁边的注释里写清原因。 */
   limit?: number
+  /**
+   * 先关掉页面、重新打开演示（盒子、upstreamCss、syncStart 都照常），再执行这一步。
+   * 用于互斥的分支：演示走到终点（完成、跳过）后回不去，另一条分支从这里重新开始（例：ai-connect 的 Not now）。
+   */
+  fresh?: boolean
 }
 
 export function defineSteps(steps: Step[]): Step[] {

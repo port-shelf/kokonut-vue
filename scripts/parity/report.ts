@@ -17,7 +17,13 @@ export type ParityExceptions = Record<string, ParityException>
  * 例：axe 不识别 clip-path，会把被完全裁掉的填充层当成文字背景。
  */
 export interface A11yFalsePositive {
+  /** 整个组件跳过的规则；只想跳过个别元素时留空，改写 exclude。 */
   rules: string[]
+  /**
+   * 不参与扫描的元素（演示区里的 CSS 选择器），其他元素的所有规则照常扫。
+   * 比跳过整条规则窄，用于用户决定保留上游的临时状态（例：ai-code-run 播放中变淡的代码行）。
+   */
+  exclude?: string[]
   reason: string
   checkedAt: string
 }
@@ -99,8 +105,10 @@ export function checkFalsePositives(entries: A11yFalsePositives, knownSlugs: Set
   for (const [slug, entry] of Object.entries(entries)) {
     if (!knownSlugs.has(slug))
       errors.push(`a11y 误报清单里的 ${slug} 不是已知组件`)
-    if (!entry.rules?.length)
-      errors.push(`a11y 误报清单里的 ${slug} 没有列出规则`)
+    if (!entry.rules?.length && !entry.exclude?.length)
+      errors.push(`a11y 误报清单里的 ${slug} 没有列出规则或要排除的元素`)
+    if (entry.exclude?.some(selector => typeof selector !== 'string' || !selector.trim()))
+      errors.push(`a11y 误报清单里的 ${slug} 的 exclude 要是非空的选择器`)
     if (!entry.reason?.trim())
       errors.push(`a11y 误报清单里的 ${slug} 没有写原因`)
     if (!/^\d{4}-\d{2}-\d{2}$/.test(entry.checkedAt ?? ''))

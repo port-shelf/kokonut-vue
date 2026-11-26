@@ -66,8 +66,9 @@ describe('预渲染路径', () => {
 })
 
 describe('属性表数据', () => {
-  it('已移植的组件有 API 元数据，没移植的没有', () => {
+  it('116 个组件都已移植，都有 API 元数据；不在注册表里的没有', () => {
     expect(apiOf(findItem('buttons', 'hold-button')!)?.props.map(p => p.name)).toContain('holdDuration')
-    expect(apiOf(allItems.find(item => !registryItemOf(item))!)).toBeUndefined()
+    expect(allItems.filter(item => !registryItemOf(item) || !apiOf(item)).map(item => item.slug)).toEqual([])
+    expect(apiOf({ ...allItems[0]!, slug: 'not-ported' })).toBeUndefined()
   })
 })

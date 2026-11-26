@@ -65,16 +65,21 @@ async function playSide(browser: Browser, steps: Step[], options: StepOptions, u
   const shots: Array<Buffer | string> = []
   try {
     const sync = options.syncStart
-    const page = await openDemo(context, url, SELECTORS[side], scheme, { syncStart: !!sync, repaint: options.repaint, box: stepBox(options), css: side === 'upstream' ? options.upstreamCss : undefined, earlyBox: options.earlyBox, ...randomFor(options, side) })
-    const ctx = createContext(page, page.locator(SELECTORS[side]).first(), side)
-    if (sync) {
-      try {
-        await advanceUntilReady(() => sync.ready(ctx), ms => advanceClock(page, ms), { maxMs: sync.maxMs, sliceMs: sync.sliceMs })
+    // 打开演示并走到同步起点；步骤标了 fresh 时关掉旧页面重新来一遍。
+    const open = async (): Promise<{ page: Page, ctx: ReturnType<typeof createContext> }> => {
+      const page = await openDemo(context, url, SELECTORS[side], scheme, { syncStart: !!sync, repaint: options.repaint, box: stepBox(options), css: side === 'upstream' ? options.upstreamCss : undefined, earlyBox: options.earlyBox, ...randomFor(options, side) })
+      const ctx = createContext(page, page.locator(SELECTORS[side]).first(), side)
+      if (sync) {
+        try {
+          await advanceUntilReady(() => sync.ready(ctx), ms => advanceClock(page, ms), { maxMs: sync.maxMs, sliceMs: sync.sliceMs })
+        }
+        catch (error) {
+          throw new Error(`${side}：${error instanceof Error ? error.message : String(error)}`)
+        }
       }
-      catch (error) {
-        throw new Error(`${side}：${error instanceof Error ? error.message : String(error)}`)
-      }
+      return { page, ctx }
     }
+    let { page, ctx } = await open()
     let broken: string | undefined
     for (const step of steps) {
       if (broken) {
@@ -82,6 +87,10 @@ async function playSide(browser: Browser, steps: Step[], options: StepOptions, u
         continue
       }
       try {
+        if (step.fresh) {
+          await page.close()
+          ;({ page, ctx } = await open())
+        }
         await step.run?.(ctx)
         if (step.advance)
           await advanceClock(page, step.advance)

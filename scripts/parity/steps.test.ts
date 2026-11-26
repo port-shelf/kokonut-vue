@@ -14,7 +14,7 @@ describe('stepSlug / stepImageBase', () => {
 
 describe('validateSteps', () => {
   it('合法的步骤没有问题', () => {
-    expect(validateSteps('a', [{ name: 'rest' }, { name: 'x', run: async () => {}, advance: 10, capture: 'viewport', check: 'info' }, { name: 'y', limit: 0.05 }])).toEqual([])
+    expect(validateSteps('a', [{ name: 'rest' }, { name: 'x', run: async () => {}, advance: 10, capture: 'viewport', check: 'info' }, { name: 'y', limit: 0.05 }, { name: 'z', fresh: true }])).toEqual([])
   })
 
   it('不是数组或是空数组', () => {
@@ -33,8 +33,9 @@ describe('validateSteps', () => {
       { name: 'e', limit: 2 },
       { name: 'f', check: 'info', limit: 0.5 },
       { name: 'g', run: 1 },
+      { name: 'h', fresh: 'yes' },
     ])
-    expect(errors).toHaveLength(8)
+    expect(errors).toHaveLength(9)
     expect(errors[0]).toContain('重复')
   })
 })
@@ -100,13 +101,14 @@ describe('validateStepOptions', () => {
   it('没有 options 或合法的 syncStart 没问题', () => {
     expect(validateStepOptions('demo', undefined)).toEqual([])
     expect(validateStepOptions('demo', { syncStart: { ready } })).toEqual([])
-    expect(validateStepOptions('demo', { syncStart: { ready, maxMs: 5000, sliceMs: 25 } })).toEqual([])
+    expect(validateStepOptions('demo', { syncStart: { ready, maxMs: 5000, sliceMs: 25, staticMs: 3750 } })).toEqual([])
   })
 
   it('不认识的字段、缺 ready、非法数字都报错', () => {
     expect(validateStepOptions('demo', { sync: {} })).toEqual([expect.stringContaining('不认识的字段 sync')])
     expect(validateStepOptions('demo', { syncStart: {} })).toEqual([expect.stringContaining('ready 要是函数')])
     expect(validateStepOptions('demo', { syncStart: { ready, maxMs: 0 } })).toEqual([expect.stringContaining('maxMs')])
+    expect(validateStepOptions('demo', { syncStart: { ready, staticMs: -1 } })).toEqual([expect.stringContaining('staticMs')])
     expect(validateStepOptions('demo', { syncStart: { ready, slice: 1 } })).toEqual([expect.stringContaining('不认识的字段 slice')])
     expect(validateStepOptions('demo', [])).toHaveLength(1)
   })

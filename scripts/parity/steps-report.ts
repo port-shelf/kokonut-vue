@@ -16,7 +16,7 @@ export function stepImageBase(scheme: Scheme, index: number, name: string): stri
 
 /** 检查一个步骤文件导出的内容，返回问题列表（空数组表示没问题）。 */
 /** Step 允许的字段，见 step.ts。 */
-const STEP_FIELDS = new Set(['name', 'run', 'advance', 'capture', 'check', 'limit'])
+const STEP_FIELDS = new Set(['name', 'run', 'advance', 'capture', 'check', 'limit', 'fresh'])
 
 export function validateSteps(slug: string, steps: unknown): string[] {
   if (!Array.isArray(steps))
@@ -56,6 +56,8 @@ export function validateSteps(slug: string, steps: unknown): string[] {
       errors.push(`${label}：check 只能是 'strict' 或 'info'`)
     if (step.limit !== undefined && !(Number.isFinite(step.limit) && step.limit > 0 && step.limit <= 1))
       errors.push(`${label}：limit 要在 0 到 1 之间`)
+    if (step.fresh !== undefined && typeof step.fresh !== 'boolean')
+      errors.push(`${label}：fresh 要是 true 或 false`)
     if (step.limit !== undefined && step.check === 'info')
       errors.push(`${label}：info 步骤不判定，不需要 limit`)
   })
@@ -96,15 +98,15 @@ export function validateStepOptions(slug: string, options: unknown): string[] {
       errors.push(`${slug}：syncStart 要是对象`)
     }
     else {
-      const { ready, maxMs, sliceMs, ...rest } = sync as Record<string, unknown>
+      const { ready, maxMs, sliceMs, staticMs, ...rest } = sync as Record<string, unknown>
       if (typeof ready !== 'function')
         errors.push(`${slug}：syncStart.ready 要是函数`)
-      for (const [name, value] of [['maxMs', maxMs], ['sliceMs', sliceMs]] as const) {
+      for (const [name, value] of [['maxMs', maxMs], ['sliceMs', sliceMs], ['staticMs', staticMs]] as const) {
         if (value !== undefined && !(typeof value === 'number' && Number.isFinite(value) && value > 0))
           errors.push(`${slug}：syncStart.${name} 要是大于 0 的数字`)
       }
       for (const key of Object.keys(rest))
-        errors.push(`${slug}：syncStart 里不认识的字段 ${key}（可用：ready、maxMs、sliceMs）`)
+        errors.push(`${slug}：syncStart 里不认识的字段 ${key}（可用：ready、maxMs、sliceMs、staticMs）`)
     }
   }
   return errors

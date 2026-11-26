@@ -5,6 +5,7 @@ import type { Component } from 'vue'
 import { renderToString } from '@vue/server-renderer'
 import { describe, expect, it } from 'vitest'
 import { createSSRApp, h } from 'vue'
+import { AiCodeRun } from './kokonut-vue/AiCodeRun'
 import { BackgroundPaths } from './kokonut-vue/BackgroundPaths'
 import { CausticsBackground } from './kokonut-vue/CausticsBackground'
 import { CommandButton } from './kokonut-vue/CommandButton'
@@ -103,5 +104,14 @@ describe('空插槽表示不显示', () => {
   it('scroll-index：没传默认插槽显示示例文章，传空插槽不显示', async () => {
     expect(await render(ScrollIndex)).toContain('Building a component library')
     expect(await render(ScrollIndex, { default: () => [] })).not.toContain('Building a component library')
+  })
+
+  it('ai-code-run：传了 answer 属性显示回答，传空的 answer 插槽（上游 answer={null}）不显示', async () => {
+    const props = { status: 'done' as const, code: 'print(1)', stdout: '1', answer: 'Hello answer' }
+    const html = (slots?: Record<string, () => unknown>): Promise<string> =>
+      renderToString(createSSRApp({ render: () => h(AiCodeRun, props, slots ?? {}) }))
+    expect(await html()).toContain('Hello answer')
+    expect(await html({ answer: () => [] })).not.toContain('Hello answer')
+    expect(await html({ answer: () => ['Slot answer'] })).toContain('Slot answer')
   })
 })

@@ -46,13 +46,15 @@ const STATIC_SYNC_MS = 3000
 const DIST = resolve(ROOT, 'apps/docs/dist')
 const OUT = resolve(ROOT, 'parity-out')
 
-async function scanA11y(context: BrowserContext, url: string, include?: string): Promise<A11yViolation[]> {
+async function scanA11y(context: BrowserContext, url: string, include?: string, exclude: string[] = []): Promise<A11yViolation[]> {
   const page = await context.newPage()
   try {
     await page.goto(url, { waitUntil: 'networkidle', timeout: 60_000 })
     let builder = new AxeBuilder({ page })
     // 扫单个组件时只看演示区；整页扫描文档站界面时跳过演示区（演示由各组件自己的扫描负责）。
     builder = include ? builder.include(include) : builder.exclude('.stage').exclude('.spot-stage')
+    for (const selector of exclude)
+      builder = builder.exclude(`${include ?? ''} ${selector}`.trim())
     const { violations } = await builder.analyze()
     return violations.map(v => ({ id: v.id, impact: v.impact ?? 'unknown', help: v.help, nodes: v.nodes.length, samples: v.nodes.slice(0, 3).map(node => node.target.join(' ')) }))
   }
@@ -167,7 +169,7 @@ async function main(): Promise<void> {
       // 步骤文件里的选项对静止截图也生效：repaint 照用；有 syncStart 的（自动播放、循环的组件）加载期间暂停假时钟，
       // 两边在同一假时刻挂载，再一起推进 STATIC_SYNC_MS 截图，不受各自加载快慢影响。
       const stepOptions = stepSlugs.has(slug) ? (await loadSteps(slug)).options : {}
-      const open = { repaint: stepOptions.repaint, syncStart: !!stepOptions.syncStart, advanceMs: stepOptions.syncStart ? STATIC_SYNC_MS : 0, box: stepBox(stepOptions), earlyBox: stepOptions.earlyBox }
+      const open = { repaint: stepOptions.repaint, syncStart: !!stepOptions.syncStart, advanceMs: stepOptions.syncStart ? (stepOptions.syncStart.staticMs ?? STATIC_SYNC_MS) : 0, box: stepBox(stepOptions), earlyBox: stepOptions.earlyBox }
       for (const scheme of schemes) {
         const context = await browser.newContext({ viewport: viewportFor(open.box), deviceScaleFactor: 1, colorScheme: scheme, reducedMotion: 'reduce', locale: 'en-US' })
         try {
@@ -191,7 +193,7 @@ async function main(): Promise<void> {
       }
       const context = await browser.newContext({ viewport: VIEWPORT, locale: 'en-US' })
       try {
-        result.a11y = await scanA11y(context, ours(`docs/${category}/${slug}/`), SELECTORS.ours)
+        result.a11y = await scanA11y(context, ours(`docs/${category}/${slug}/`), SELECTORS.ours, falsePositives[slug]?.exclude)
       }
       finally {
         await context.close()

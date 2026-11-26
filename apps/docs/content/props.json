@@ -105,6 +105,1010 @@
     "events": [],
     "slots": []
   },
+  "ai-agent-lanes": {
+    "props": [
+      {
+        "name": "task",
+        "type": "string",
+        "default": "DEMO_TASK",
+        "required": false,
+        "description": "The question the lead agent is working on, shown as the title."
+      },
+      {
+        "name": "lanes",
+        "type": "AgentLane[]",
+        "default": "DEMO_LANES",
+        "required": false,
+        "description": "The first lane is the lead; the others are sub-agents it starts."
+      },
+      {
+        "name": "answer",
+        "type": "string",
+        "default": "DEMO_ANSWER",
+        "required": false,
+        "description": "The lead's final answer. Played back, it types out as the lead's last step runs; live, it shows as you pass it, so stream it straight in."
+      },
+      {
+        "name": "elapsed",
+        "type": "number",
+        "required": false,
+        "description": "Seconds since the run started, from your own clock. Pass it to draw a run as it happens; leave it out and the lanes play back on their own."
+      },
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": "Extra classes merged onto the root element."
+      }
+    ],
+    "events": [],
+    "slots": []
+  },
+  "ai-attachment": {
+    "props": [
+      {
+        "name": "file",
+        "type": "AttachedFile",
+        "default": "DEMO_FILE",
+        "required": false,
+        "description": "The file being uploaded and read. A demo file when omitted."
+      },
+      {
+        "name": "prompt",
+        "type": "string",
+        "required": false,
+        "description": "The user's message under the file. Only the demo draws one by default."
+      },
+      {
+        "name": "answer",
+        "type": "AnswerPart[]",
+        "required": false,
+        "description": "The answer, with page citations. Shown once the file is read; it can stream."
+      },
+      {
+        "name": "status",
+        "type": "'done' | 'error' | 'uploading' | 'reading'",
+        "required": false,
+        "description": "Pass it to drive the card from your upload and parser; leave it out and the demo plays on `uploadMs` and `pageMs`."
+      },
+      {
+        "name": "uploaded",
+        "type": "number",
+        "required": false,
+        "description": "Share of the file uploaded, 0 to 1, while `uploading`."
+      },
+      {
+        "name": "pagesRead",
+        "type": "number",
+        "required": false,
+        "description": "Pages read so far, while `reading`."
+      },
+      {
+        "name": "duration",
+        "type": "number",
+        "required": false,
+        "description": "Seconds the reading took, shown once it's done."
+      },
+      {
+        "name": "error",
+        "type": "string",
+        "required": false,
+        "description": "Why it failed, when `status` is `error`."
+      },
+      {
+        "name": "uploadMs",
+        "type": "number",
+        "default": "1400",
+        "required": false,
+        "description": "Demo only: how long the upload takes, in ms."
+      },
+      {
+        "name": "pageMs",
+        "type": "number",
+        "default": "260",
+        "required": false,
+        "description": "Demo only: how long each page takes to read, in ms."
+      },
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": "Extra classes merged onto the root element."
+      }
+    ],
+    "events": [],
+    "slots": []
+  },
+  "ai-autocomplete": {
+    "props": [
+      {
+        "name": "value",
+        "type": "string",
+        "required": false,
+        "description": "The text, for controlled use (`v-model:value`)."
+      },
+      {
+        "name": "defaultValue",
+        "type": "string",
+        "default": "''",
+        "required": false,
+        "description": "The text the box starts with, for uncontrolled use."
+      },
+      {
+        "name": "suggest",
+        "type": "((text: string) => string | Promise<string | null> | null)",
+        "default": "demoSuggest",
+        "required": false,
+        "description": "Returns how the text could go on, or null for no suggestion. Called once typing pauses, only while the caret is at the end. Demo completer when omitted."
+      },
+      {
+        "name": "delay",
+        "type": "number",
+        "default": "400",
+        "required": false,
+        "description": "How long typing has to pause before asking for a suggestion, in ms."
+      },
+      {
+        "name": "placeholder",
+        "type": "string",
+        "default": "'Start writing…'",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "'Message'",
+        "required": false,
+        "description": "Accessible name for the text box."
+      },
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": "Extra classes merged onto the root element."
+      }
+    ],
+    "events": [
+      {
+        "name": "valueChange",
+        "payload": "value: string",
+        "description": "Called with the new text whenever it changes."
+      },
+      {
+        "name": "update:value",
+        "payload": "value: string",
+        "description": "Same value as `valueChange`, for `v-model:value`."
+      }
+    ],
+    "slots": []
+  },
+  "ai-branches": {
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "default": "'Trip planning'",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "messages",
+        "type": "BranchMessage[]",
+        "default": "DEMO_MESSAGES",
+        "required": false,
+        "description": "Every message on every branch, read once on mount. Siblings form a fork."
+      },
+      {
+        "name": "reply",
+        "type": "(prompt: string, history: BranchMessage[], signal: AbortSignal) => BranchReply",
+        "required": false,
+        "description": "Writes the reply to an edited message. It gets the edit and the messages above it on that branch, and returns the reply, a Promise of it, or a stream of deltas (like the AI SDK's `textStream`). Throw and the reply shows the error's message. Demo text when omitted."
+      },
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": "Extra classes merged onto the root element."
+      }
+    ],
+    "events": [
+      {
+        "name": "change",
+        "payload": "messages: BranchMessage[]",
+        "description": "Every message on every branch, once a new branch's reply is in."
+      }
+    ],
+    "slots": []
+  },
+  "ai-checkout": {
+    "props": [
+      {
+        "name": "prompt",
+        "type": "string",
+        "required": false,
+        "description": "The user's message, drawn as a bubble. Only the demo draws one by default."
+      },
+      {
+        "name": "message",
+        "type": "string",
+        "required": false,
+        "description": "What the assistant says before the order."
+      },
+      {
+        "name": "confirmation",
+        "type": "string",
+        "required": false,
+        "description": "What it says once paid."
+      },
+      {
+        "name": "checkout",
+        "type": "CheckoutDetails",
+        "required": false,
+        "description": "The order, usually a tool's output. Leave it out for the demo."
+      },
+      {
+        "name": "onPay",
+        "type": "(quantity: number, total: number) => Promise<string>",
+        "required": false,
+        "description": "Charges the card for this many items, with the total in cents. Resolve with an order number for the receipt. Throw and the order comes back with the error's message under it, so they can try again. The demo waits a moment and resolves."
+      },
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": "Extra classes merged onto the root element."
+      }
+    ],
+    "events": [
+      {
+        "name": "quantityChange",
+        "payload": "quantity: number",
+        "description": "Called when they change how many."
+      }
+    ],
+    "slots": []
+  },
+  "ai-citations": {
+    "props": [
+      {
+        "name": "parts",
+        "type": "AnswerPart[]",
+        "default": "DEMO_PARTS",
+        "required": false,
+        "description": "The answer, split where citations go. Demo content when omitted."
+      },
+      {
+        "name": "sources",
+        "type": "CitationSource[]",
+        "default": "DEMO_SOURCES",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": "Extra classes merged onto the root element."
+      }
+    ],
+    "events": [],
+    "slots": []
+  },
+  "ai-code-run": {
+    "props": [
+      {
+        "name": "prompt",
+        "type": "string",
+        "required": false,
+        "description": "The user's message, drawn as a bubble. Only the demo draws one by default."
+      },
+      {
+        "name": "message",
+        "type": "string",
+        "required": false,
+        "description": "What the assistant says before the code."
+      },
+      {
+        "name": "filename",
+        "type": "string",
+        "required": false,
+        "description": "The script's file name."
+      },
+      {
+        "name": "code",
+        "type": "string",
+        "required": false,
+        "description": "The script. While `writing`, pass it as it streams in."
+      },
+      {
+        "name": "stdout",
+        "type": "string",
+        "required": false,
+        "description": "What the script prints, or the error when it fails."
+      },
+      {
+        "name": "bars",
+        "type": "CodeRunBar[]",
+        "required": false,
+        "description": "The chart the script draws, shown once it's done."
+      },
+      {
+        "name": "answer",
+        "type": "string",
+        "required": false,
+        "description": "The reply under the run, shown once it's done. Use the `answer` slot for rich content."
+      },
+      {
+        "name": "status",
+        "type": "'done' | 'error' | 'running' | 'writing'",
+        "required": false,
+        "description": "Pass it to drive the card from your run; leave it out and the code plays through line by line on `lineMs`."
+      },
+      {
+        "name": "activeLine",
+        "type": "number",
+        "required": false,
+        "description": "The line running now, from 1, while `running`."
+      },
+      {
+        "name": "duration",
+        "type": "number",
+        "required": false,
+        "description": "How long the run took, in seconds, shown once it's done."
+      },
+      {
+        "name": "onRunAgain",
+        "type": "() => void",
+        "required": false,
+        "description": "Shows Run again once the run is over. The demo replays by itself."
+      },
+      {
+        "name": "lineMs",
+        "type": "number",
+        "default": "320",
+        "required": false,
+        "description": "Demo only: how long each line takes, in ms."
+      },
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": "Extra classes merged onto the root element."
+      }
+    ],
+    "events": [],
+    "slots": [
+      {
+        "name": "answer",
+        "description": "The reply under the run, shown once it's done. Replaces the `answer` prop; an empty slot shows nothing."
+      }
+    ]
+  },
+  "ai-connect": {
+    "props": [
+      {
+        "name": "prompt",
+        "type": "string",
+        "required": false,
+        "description": "The user's message, drawn as a bubble. Only the demo draws one by default."
+      },
+      {
+        "name": "agent",
+        "type": "string",
+        "default": "'Kokonut'",
+        "required": false,
+        "description": "Your product's name, as the person knows it."
+      },
+      {
+        "name": "app",
+        "type": "string",
+        "default": "'GitHub'",
+        "required": false,
+        "description": "The app the tool needs, e.g. \"GitHub\"."
+      },
+      {
+        "name": "appColor",
+        "type": "string",
+        "default": "'#1f2328'",
+        "required": false,
+        "description": "Background of the app's tile and button, its brand colour."
+      },
+      {
+        "name": "reason",
+        "type": "string",
+        "default": "'to open a pull request on kokonut/web'",
+        "required": false,
+        "description": "Why it's needed, e.g. \"to open a pull request on acme/web\"."
+      },
+      {
+        "name": "scopes",
+        "type": "ConnectScope[]",
+        "default": "DEMO_SCOPES",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "running",
+        "type": "string",
+        "default": "'Opening a pull request'",
+        "required": false,
+        "description": "The tool call, while running and once done."
+      },
+      {
+        "name": "done",
+        "type": "string",
+        "default": "'Opened a pull request'",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "target",
+        "type": "string",
+        "required": false,
+        "description": "What the call works on, e.g. a repo."
+      },
+      {
+        "name": "result",
+        "type": "string",
+        "required": false,
+        "description": "Shown on the right of the call once done, e.g. \"#142\"."
+      },
+      {
+        "name": "answer",
+        "type": "string",
+        "required": false,
+        "description": "What the assistant says once the call is done. The `answer` slot takes richer content."
+      },
+      {
+        "name": "status",
+        "type": "'done' | 'error' | 'running' | 'needs-access'",
+        "required": false,
+        "description": "Pass it to drive the card from your tool call. Leave it out and the demo plays through by itself."
+      },
+      {
+        "name": "error",
+        "type": "string",
+        "required": false,
+        "description": "Why the call failed, shown when `status` is `error`."
+      },
+      {
+        "name": "onConnect",
+        "type": "() => Promise<void>",
+        "required": false,
+        "description": "Runs your OAuth flow. Resolve once connected, then retry the call and move `status` on. Throw and the card stays, with the error's message."
+      },
+      {
+        "name": "onSkip",
+        "type": "() => void",
+        "required": false,
+        "description": "\"Not now\". Live, it only shows when you pass this."
+      },
+      {
+        "name": "skipped",
+        "type": "string",
+        "required": false,
+        "description": "What the assistant says after \"Not now\". The `skipped` slot takes richer content."
+      },
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": "Extra classes merged onto the root element."
+      }
+    ],
+    "events": [],
+    "slots": [
+      {
+        "name": "agentLogo",
+        "description": "Your product's mark, about 18px. Replaces the first letter of `agent`."
+      },
+      {
+        "name": "appLogo",
+        "description": "The app's mark, about 18px. Defaults to the GitHub mark."
+      },
+      {
+        "name": "answer",
+        "description": "What the assistant says once the call is done."
+      },
+      {
+        "name": "skipped",
+        "description": "What the assistant says after \"Not now\"."
+      }
+    ]
+  },
+  "ai-context-meter": {
+    "props": [
+      {
+        "name": "segments",
+        "type": "ContextSegment[]",
+        "required": false,
+        "description": "What fills the context window, in the order to draw it. When omitted, a demo conversation grows on its own."
+      },
+      {
+        "name": "limit",
+        "type": "number",
+        "default": "200000",
+        "required": false,
+        "description": "The model's context window, in tokens."
+      },
+      {
+        "name": "compactAt",
+        "type": "number",
+        "default": "0.8",
+        "required": false,
+        "description": "Share of the window at which the conversation compacts, 0 to 1."
+      },
+      {
+        "name": "onCompact",
+        "type": "() => void",
+        "required": false,
+        "description": "Shows a Compact button in the panel. The demo compacts by itself."
+      },
+      {
+        "name": "model",
+        "type": "string",
+        "default": "'Claude Opus'",
+        "required": false,
+        "description": "Shown beside the meter, like the footer of a prompt box."
+      },
+      {
+        "name": "defaultOpen",
+        "type": "boolean",
+        "default": "false",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": "Extra classes merged onto the root element."
+      }
+    ],
+    "events": [],
+    "slots": []
+  },
+  "ai-diff-review": {
+    "props": [
+      {
+        "name": "files",
+        "type": "FileChange[]",
+        "required": false,
+        "description": "The agent's edits. When omitted, a demo edit streams in, file by file, then waits for review."
+      },
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": "Extra classes merged onto the root element."
+      }
+    ],
+    "events": [
+      {
+        "name": "decision",
+        "payload": "path: string, decision: FileDecision",
+        "description": "Called when a file is accepted, rejected or put back to pending."
+      }
+    ],
+    "slots": []
+  },
+  "ai-handoff": {
+    "props": [
+      {
+        "name": "prompt",
+        "type": "string",
+        "required": false,
+        "description": "The user's message, drawn as a bubble. Only the demo draws one by default."
+      },
+      {
+        "name": "message",
+        "type": "string",
+        "required": false,
+        "description": "What the assistant says before handing over."
+      },
+      {
+        "name": "team",
+        "type": "string",
+        "default": "'Billing'",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "shared",
+        "type": "string[]",
+        "default": "DEMO_SHARED",
+        "required": false,
+        "description": "What the person taking over gets, so nobody asks twice."
+      },
+      {
+        "name": "agents",
+        "type": "HandoffAgent[]",
+        "default": "DEMO_AGENTS",
+        "required": false,
+        "description": "The team. The first one is who picks it up, so put them first."
+      },
+      {
+        "name": "position",
+        "type": "number",
+        "default": "3",
+        "required": false,
+        "description": "Place in line. Live, pass each new place; the demo counts down from it."
+      },
+      {
+        "name": "status",
+        "type": "'waiting' | 'joined'",
+        "required": false,
+        "description": "Pass it to drive the card from your queue: `waiting` shows `position`, `joined` brings the first agent in. Leave it out and the demo plays on `stepMs`."
+      },
+      {
+        "name": "reply",
+        "type": "string",
+        "required": false,
+        "description": "The agent's first message. Live, they show as typing until you pass it; the demo types for a moment, then shows it."
+      },
+      {
+        "name": "waitHint",
+        "type": "string",
+        "default": "'Usually replies in about 2 min'",
+        "required": false,
+        "description": "One line under the team while waiting."
+      },
+      {
+        "name": "stepMs",
+        "type": "number",
+        "default": "1300",
+        "required": false,
+        "description": "Demo only: ms per place in line."
+      },
+      {
+        "name": "onStay",
+        "type": "() => void",
+        "required": false,
+        "description": "Shows \"Keep chatting with AI\" while waiting."
+      },
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": "Extra classes merged onto the root element."
+      }
+    ],
+    "events": [],
+    "slots": []
+  },
+  "ai-inline-edit": {
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "default": "'Billing launch update'",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "paragraphs",
+        "type": "string[]",
+        "default": "DEMO_PARAGRAPHS",
+        "required": false,
+        "description": "The document, one string per paragraph. Read once, on mount."
+      },
+      {
+        "name": "rewrite",
+        "type": "(text: string, instruction: string, attempt: number, signal: AbortSignal) => InlineEditRewrite",
+        "required": false,
+        "description": "Rewrites the selected text. Return the text, a Promise of it, or a stream of deltas (like the AI SDK's `textStream`); the bar shows it working until the text is complete, then writes the changes in. `attempt` counts up with each Try again, so you can ask for a different take. `signal` aborts when the person presses Stop. Throw and the bar shows the error's message. Demo takes when omitted."
+      },
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": "Extra classes merged onto the root element."
+      }
+    ],
+    "events": [
+      {
+        "name": "change",
+        "payload": "paragraphs: string[]",
+        "description": "Every paragraph, once a rewrite is accepted."
+      }
+    ],
+    "slots": []
+  },
+  "ai-input-search": {
+    "props": [
+      {
+        "name": "placeholder",
+        "type": "string",
+        "default": "'Ask anything, or type / for tools'",
+        "required": false,
+        "description": "Placeholder of the message box while no tool with its own placeholder is picked."
+      },
+      {
+        "name": "tools",
+        "type": "SearchTool[]",
+        "default": "DEFAULT_TOOLS",
+        "required": false,
+        "description": "Tools offered in the Tools menu, in display order."
+      },
+      {
+        "name": "defaultTool",
+        "type": "string | null",
+        "default": "'browse'",
+        "required": false,
+        "description": "Tool picked at first. Pass null to start with none."
+      },
+      {
+        "name": "models",
+        "type": "string[]",
+        "default": "DEFAULT_MODELS",
+        "required": false,
+        "description": "Models offered in the model menu."
+      },
+      {
+        "name": "defaultModel",
+        "type": "string",
+        "default": "'Sonnet 5.5'",
+        "required": false,
+        "description": "Model selected at first."
+      },
+      {
+        "name": "onSearch",
+        "type": "((query: string, options: SearchOptions) => void | Promise<void>)",
+        "required": false,
+        "description": "Runs the request. Call `onSource` for each source as it is read, and resolve when the answer is ready; `signal` aborts on Stop. Without it, the component plays a pretend run so the demo feels alive."
+      },
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": "Extra classes merged onto the root element."
+      }
+    ],
+    "events": [],
+    "slots": []
+  },
+  "ai-loading": {
+    "props": [
+      {
+        "name": "steps",
+        "type": "AgentStep[]",
+        "required": false,
+        "description": "The agent's steps, in order. Update them as work progresses. When omitted, a demo run plays on a loop."
+      },
+      {
+        "name": "collapseWhenDone",
+        "type": "boolean",
+        "default": "true",
+        "required": false,
+        "description": "Collapse the list once every step is done. Defaults to true."
+      },
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": "Extra classes merged onto the root element."
+      }
+    ],
+    "events": [],
+    "slots": []
+  },
+  "ai-memory": {
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "default": "'Assistant'",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "greeting",
+        "type": "string",
+        "default": "DEMO_GREETING",
+        "required": false,
+        "description": "What the assistant opens with."
+      },
+      {
+        "name": "initialMemories",
+        "type": "MemoryItem[]",
+        "default": "DEMO_MEMORIES",
+        "required": false,
+        "description": "Your saved memories, read once on mount."
+      },
+      {
+        "name": "suggestions",
+        "type": "string[]",
+        "default": "DEMO_SUGGESTIONS",
+        "required": false,
+        "description": "Messages offered as one-tap replies."
+      },
+      {
+        "name": "remember",
+        "type": "((text: string, memories: MemoryItem[]) => MemoryChange | Promise<MemoryChange>)",
+        "required": false,
+        "description": "Answers a message and decides what to remember, from the memories in the panel. Return the change or a Promise of it; the assistant shows it thinking until it resolves. Throw and the reply shows the error's message. Demo when omitted."
+      },
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": "Extra classes merged onto the root element."
+      }
+    ],
+    "events": [
+      {
+        "name": "save",
+        "payload": "memory: MemoryItem, replaced?: MemoryItem",
+        "description": "A memory was saved. With `replaced`, it took that one's place."
+      },
+      {
+        "name": "edit",
+        "payload": "memory: MemoryItem",
+        "description": "A memory was edited by hand."
+      },
+      {
+        "name": "forget",
+        "payload": "memory: MemoryItem",
+        "description": "A memory was forgotten, once its Undo has passed."
+      }
+    ],
+    "slots": []
+  },
+  "ai-message-queue": {
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "default": "'Auth refactor'",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "initialPrompt",
+        "type": "string",
+        "required": false,
+        "description": "The message the agent is working on when the component mounts. The demo's when `respond` is left out."
+      },
+      {
+        "name": "initialQueue",
+        "type": "string[]",
+        "required": false,
+        "description": "Follow-ups already waiting in the queue."
+      },
+      {
+        "name": "respond",
+        "type": "((text: string, signal: AbortSignal) => AgentResponse | AsyncIterable<AgentUpdate>)",
+        "required": false,
+        "description": "Runs the agent on a message. Return a stream of updates (steps as they start, reply text as it comes) and the run follows it, ending when the stream does. Stop and Send now abort `signal`; a throw ends the run with the error's message. Or return fixed steps and a reply, played on `stepMs`. Demo when omitted."
+      },
+      {
+        "name": "stepMs",
+        "type": "number",
+        "default": "1700",
+        "required": false,
+        "description": "Milliseconds per step of a run with fixed steps."
+      },
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": "Extra classes merged onto the root element."
+      }
+    ],
+    "events": [
+      {
+        "name": "queueChange",
+        "payload": "queue: QueuedMessage[]",
+        "description": "Called with the queue whenever it changes, to keep it across reloads."
+      }
+    ],
+    "slots": []
+  },
+  "ai-model-selector": {
+    "props": [
+      {
+        "name": "models",
+        "type": "ModelOption[]",
+        "default": "DEMO_MODELS",
+        "required": false,
+        "description": "The models to choose from. Defaults to a demo list."
+      },
+      {
+        "name": "value",
+        "type": "ModelSelection",
+        "required": false,
+        "description": "Controlled selection. Pair with `@change`, or use `v-model:value`."
+      },
+      {
+        "name": "defaultValue",
+        "type": "ModelSelection",
+        "required": false,
+        "description": "Selection to start from when uncontrolled."
+      },
+      {
+        "name": "defaultOpen",
+        "type": "boolean",
+        "default": "false",
+        "required": false,
+        "description": "Whether the panel starts open."
+      },
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": "Extra classes merged onto the root element."
+      }
+    ],
+    "events": [
+      {
+        "name": "change",
+        "payload": "value: ModelSelection",
+        "description": "Called when the user picks a model or an effort."
+      },
+      {
+        "name": "update:value",
+        "payload": "value: ModelSelection",
+        "description": "Same value as `change`, for `v-model:value`."
+      }
+    ],
+    "slots": []
+  },
+  "ai-order-status": {
+    "props": [
+      {
+        "name": "prompt",
+        "type": "string",
+        "required": false,
+        "description": "The user's message, drawn as a bubble. Only the demo draws one by default."
+      },
+      {
+        "name": "message",
+        "type": "string",
+        "required": false,
+        "description": "What the assistant says above the card."
+      },
+      {
+        "name": "order",
+        "type": "DeliveryOrder",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "status",
+        "type": "'delivered' | 'on-the-way'",
+        "required": false,
+        "description": "Pass it to drive the card from your tracking updates: the courier glides to each new `progress` and the ETA shows `minutes` as given. Leave it out and the ETA counts down on `minuteMs`."
+      },
+      {
+        "name": "delivered",
+        "type": "string",
+        "required": false,
+        "description": "Shown once it has arrived."
+      },
+      {
+        "name": "minuteMs",
+        "type": "number",
+        "default": "700",
+        "required": false,
+        "description": "Demo only: real ms per minute of ETA."
+      },
+      {
+        "name": "onMessage",
+        "type": "() => void",
+        "required": false,
+        "description": "Shows a Message button for reaching the courier. Also usable as `@message`."
+      },
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": "Extra classes merged onto the root element."
+      }
+    ],
+    "events": [],
+    "slots": []
+  },
   "ai-prompt": {
     "props": [
       {
@@ -178,6 +1182,347 @@
         "name": "attach",
         "payload": "files: FileList | File[]",
         "description": "Called with the files picked, dropped or pasted into the prompt."
+      }
+    ],
+    "slots": []
+  },
+  "ai-redact": {
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "default": "'Support assistant'",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "defaultValue",
+        "type": "string",
+        "default": "DEMO_TEXT",
+        "required": false,
+        "description": "Text already in the composer when it mounts."
+      },
+      {
+        "name": "names",
+        "type": "string[]",
+        "default": "DEMO_NAMES",
+        "required": false,
+        "description": "Names to mask, e.g. contacts from your CRM. Regexes cover the rest."
+      },
+      {
+        "name": "respond",
+        "type": "(masked: string, signal: AbortSignal) => Reply",
+        "required": false,
+        "description": "Answers the masked prompt. It only ever sees placeholders like `EMAIL_1`; any it writes back are filled in on this side. Return the reply, a Promise of it, or a stream of text deltas (like the AI SDK's `textStream`). Throw and the reply shows the error's message."
+      },
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": "Extra classes merged onto the root element."
+      }
+    ],
+    "events": [],
+    "slots": []
+  },
+  "ai-schedule": {
+    "props": [
+      {
+        "name": "prompt",
+        "type": "string",
+        "required": false,
+        "description": "The user's message, drawn as a bubble. Only the demo draws one by default."
+      },
+      {
+        "name": "message",
+        "type": "string",
+        "required": false,
+        "description": "What the assistant says above the times."
+      },
+      {
+        "name": "confirmation",
+        "type": "((slot: ScheduleSlot) => string | VNode<RendererNode, RendererElement, { [key: string]: any; }>)",
+        "required": false,
+        "description": "What it says once booked, from the slot that was booked."
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "default": "'Roadmap sync'",
+        "required": false,
+        "description": "The event's name, on each slot."
+      },
+      {
+        "name": "duration",
+        "type": "string",
+        "default": "'30 min'",
+        "required": false,
+        "description": "How long the meeting is, as shown above the times."
+      },
+      {
+        "name": "timezone",
+        "type": "string",
+        "default": "'CET'",
+        "required": false,
+        "description": "The time zone the times are shown in."
+      },
+      {
+        "name": "with",
+        "type": "SchedulePerson",
+        "default": "{ name: 'Priya Shah', initials: 'PS' }",
+        "required": false,
+        "description": "The person you are meeting."
+      },
+      {
+        "name": "me",
+        "type": "SchedulePerson",
+        "default": "{ name: 'You', initials: 'M' }",
+        "required": false,
+        "description": "You, shown on the invite once it is booked."
+      },
+      {
+        "name": "slots",
+        "type": "ScheduleSlot[]",
+        "required": false,
+        "description": "The free times, usually a tool's output. Leave it out for the demo."
+      },
+      {
+        "name": "onBook",
+        "type": "(slot: ScheduleSlot) => Promise<void>",
+        "default": "new Promise<void>(r => setTimeout(r, 900))",
+        "required": false,
+        "description": "Books the slot. Resolve once the invite is out. Throw and the times come back with the error's message, e.g. when the slot was just taken."
+      },
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": "Extra classes merged onto the root element."
+      }
+    ],
+    "events": [],
+    "slots": []
+  },
+  "ai-send": {
+    "props": [
+      {
+        "name": "prompt",
+        "type": "string",
+        "required": false,
+        "description": "The user's message, drawn as a bubble. Only the demo draws one by default."
+      },
+      {
+        "name": "message",
+        "type": "string",
+        "required": false,
+        "description": "What the assistant says above the draft."
+      },
+      {
+        "name": "draft",
+        "type": "DraftEmail",
+        "required": false,
+        "description": "The email, usually a tool's input. It can stream in: the body follows it until the person edits it. Leave it out for the demo."
+      },
+      {
+        "name": "writing",
+        "type": "boolean",
+        "default": "false",
+        "required": false,
+        "description": "The model is still writing the draft, so Send waits."
+      },
+      {
+        "name": "undoSeconds",
+        "type": "number",
+        "default": "5",
+        "required": false,
+        "description": "Seconds you have to undo before it really sends."
+      },
+      {
+        "name": "onSend",
+        "type": "((draft: DraftEmail) => void | Promise<void>)",
+        "required": false,
+        "description": "Called once the undo window has passed, with the final text. Return a Promise to show it sending until it resolves; throw and the draft comes back with the error's message."
+      },
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": "Extra classes merged onto the root element."
+      }
+    ],
+    "events": [],
+    "slots": []
+  },
+  "ai-text-loading": {
+    "props": [
+      {
+        "name": "texts",
+        "type": "string[]",
+        "default": "[\n    'Thinking...',\n    'Processing...',\n    'Analyzing...',\n    'Computing...',\n    'Almost...',\n]",
+        "required": false,
+        "description": "The words to cycle through, in order."
+      },
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": "Extra classes merged onto the root element."
+      },
+      {
+        "name": "interval",
+        "type": "number",
+        "default": "1500",
+        "required": false,
+        "description": "Milliseconds each word stays before the next one swaps in."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "'Loading'",
+        "required": false,
+        "description": "Stable status for screen readers; the cycling words are hidden from them."
+      },
+      {
+        "name": "showElapsed",
+        "type": "boolean",
+        "default": "false",
+        "required": false,
+        "description": "Show the seconds spent so far next to the words."
+      }
+    ],
+    "events": [],
+    "slots": []
+  },
+  "ai-token-alternatives": {
+    "props": [
+      {
+        "name": "prompt",
+        "type": "string",
+        "required": false,
+        "description": "The user's message, drawn as a bubble. Only the demo draws one by default."
+      },
+      {
+        "name": "slots",
+        "type": "TokenSlot[]",
+        "required": false,
+        "description": "The words with alternatives. `compose` can return new ones instead."
+      },
+      {
+        "name": "compose",
+        "type": "((choice: Record<string, string>, signal: AbortSignal) => ComposedAnswer | Promise<ComposedAnswer>)",
+        "required": false,
+        "description": "Builds the answer from the word picked in each slot. Return it or a Promise of it: after a pick, the words up to that one stay and the rest is written again once it arrives. `signal` aborts when another pick replaces this one. Throw and the answer shows the error's message."
+      },
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": "Extra classes merged onto the root element."
+      }
+    ],
+    "events": [],
+    "slots": []
+  },
+  "ai-tool-approval": {
+    "props": [
+      {
+        "name": "calls",
+        "type": "ToolCall[]",
+        "required": false,
+        "description": "The conversation's tool calls, oldest first. When omitted, a demo run plays with three calls to approve."
+      },
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": "Extra classes merged onto the root element."
+      }
+    ],
+    "events": [
+      {
+        "name": "respond",
+        "payload": "id: string, approved: boolean, always: boolean",
+        "description": "Called when the user allows or denies a call. `always` is true when they chose to stop asking for this tool."
+      }
+    ],
+    "slots": []
+  },
+  "ai-tool-calls": {
+    "props": [
+      {
+        "name": "prompt",
+        "type": "string",
+        "required": false,
+        "description": "The user's message, drawn as a bubble. Only the demo draws one by default."
+      },
+      {
+        "name": "calls",
+        "type": "ToolCallItem[]",
+        "required": false,
+        "description": "The calls in this reply, oldest first. Demo calls when omitted."
+      },
+      {
+        "name": "answer",
+        "type": "string",
+        "required": false,
+        "description": "The reply under the calls, shown once every call has ended. Use the `answer` slot for rich content."
+      },
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": "Extra classes merged onto the root element."
+      }
+    ],
+    "events": [],
+    "slots": [
+      {
+        "name": "answer",
+        "description": "The reply under the calls, shown once every call has ended."
+      }
+    ]
+  },
+  "ai-voice": {
+    "props": [
+      {
+        "name": "class",
+        "type": "HTMLAttributes['class']",
+        "required": false,
+        "description": "Extra classes merged onto the root element."
+      },
+      {
+        "name": "demo",
+        "type": "boolean",
+        "default": "true",
+        "required": false,
+        "description": "Plays a record, review and send loop until the first click."
+      },
+      {
+        "name": "level",
+        "type": "number",
+        "required": false,
+        "description": "Live input level from 0 to 1, e.g. from your own audio analyser. When omitted, the waveform plays a simulated voice."
+      }
+    ],
+    "events": [
+      {
+        "name": "stop",
+        "payload": "duration: number",
+        "description": "Called with the take's length in seconds when recording stops."
+      },
+      {
+        "name": "send",
+        "payload": "duration: number",
+        "description": "Called when the user sends the reviewed take."
+      },
+      {
+        "name": "listeningChange",
+        "payload": "listening: boolean",
+        "description": "Called with the new state when the user starts or stops recording."
+      },
+      {
+        "name": "discard",
+        "description": "Called when the user throws the take away."
       }
     ],
     "slots": []
